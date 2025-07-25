@@ -5,6 +5,8 @@ import { createContext, useContext, useState } from "react";
 interface AuthContextType {
   email: string;
   setEmail: (email: string) => void;
+  otpCode: string;
+  setOtpCode: (otp: string) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -15,12 +17,15 @@ export default function AuthProvider({
   children: React.ReactNode;
 }) {
   const [email, setEmail] = useState("");
+  const [otpCode, setOtpCode] = useState("");
 
   return (
     <AuthContext.Provider
       value={{
         email,
         setEmail,
+        otpCode,
+        setOtpCode,
       }}
     >
       {children}

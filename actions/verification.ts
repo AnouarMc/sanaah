@@ -1,22 +1,42 @@
-import { signIn } from "@/auth";
-import { EmailSchema } from "@/schemas";
-import { TooManyRequests, UknownError } from "@/types";
+"use server";
 
-export const sendVerification = async (email: string) => {
+import {
+  ExpiredToken,
+  InvalidToken,
+  TooManyRequests,
+  UknownError,
+} from "@/types";
+import z from "zod";
+import { OtpSchema } from "@/schemas";
+import { redirect } from "next/navigation";
+import { verifyTokenOrThrow } from "@/db/verification";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
+
+export const verifyOTPCode = async (email: string, otpCode: string) => {
   try {
-    const validatedEmail = EmailSchema.safeParse(email);
-    if (!validatedEmail.success) {
-      return new UknownError();
+    const validatedCode = OtpSchema.safeParse(otpCode);
+    if (!validatedCode.success) {
+      return {
+        success: false,
+        error: {
+          name: "field",
+          message: z.treeifyError(validatedCode.error).errors[0],
+        },
+      };
     }
 
-    await signIn("verification", {
-      email,
-      redirect: false,
-    });
-
-    return { success: true, error: null };
+    await verifyTokenOrThrow(email, otpCode, false);
+    redirect("/sign-up/password");
   } catch (error) {
-    if (error instanceof TooManyRequests) {
+    if (isRedirectError(error)) {
+      throw error;
+    }
+
+    if (
+      error instanceof TooManyRequests ||
+      error instanceof InvalidToken ||
+      error instanceof ExpiredToken
+    ) {
       return { success: false, error };
     }
 

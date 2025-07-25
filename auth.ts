@@ -1,12 +1,15 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import { prisma } from "./db";
-import { tokenTTLInSeconds } from "./constants";
+import bcrypt from "bcrypt";
+import { prisma } from "@/db";
 import crypto from "node:crypto";
-import { TooManyRequests } from "./types";
-import { shouldRateLimit } from "./lib/rate-limiter";
-import { sendEmail } from "./lib/email";
+import { sendEmail } from "@/lib/email";
+import { TooManyRequests } from "@/types";
+import { getUserByEmail } from "@/db/user";
+import { tokenTTLInSeconds } from "@/constants";
+import { shouldRateLimit } from "@/lib/rate-limiter";
+import { PrismaAdapter } from "@auth/prisma-adapter";
+import Credentials from "next-auth/providers/credentials";
 
 export const {
   handlers,
@@ -18,6 +21,30 @@ export const {
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
   providers: [
+    Credentials({
+      async authorize({ email, password }) {
+        debugger;
+        const { success } = await shouldRateLimit("credentials");
+        if (success) {
+          throw new TooManyRequests();
+        }
+
+        const user = await getUserByEmail(email as string);
+        if (!user) {
+          throw new CredentialsSignin();
+        }
+
+        const passwordMatch = await bcrypt.compare(
+          password as string,
+          user.password
+        );
+        if (!passwordMatch) {
+          throw new CredentialsSignin();
+        }
+
+        return user;
+      },
+    }),
     {
       id: "verification",
       name: "verification",
@@ -27,8 +54,8 @@ export const {
         const token = crypto.randomInt(100_000, 1_000_000).toString();
         return token;
       },
-      async sendVerificationRequest({ identifier: email, token, request }) {
-        const { success } = shouldRateLimit("verification", request);
+      async sendVerificationRequest({ identifier: email, token }) {
+        const { success } = await shouldRateLimit("send-verification");
         if (success) {
           throw new TooManyRequests();
         }

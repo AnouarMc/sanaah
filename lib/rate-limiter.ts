@@ -2,6 +2,7 @@
 // To address this limitation, we can consider using Upstash or a similar solution
 
 import "server-only";
+import { headers } from "next/headers";
 
 interface RateLimit {
   key: string;
@@ -10,8 +11,8 @@ interface RateLimit {
 }
 const storage = new Map<string, RateLimit>();
 
-export const shouldRateLimit = (method: string, request: Request) => {
-  const key = getIp(request) + method;
+export const shouldRateLimit = async (method: string) => {
+  const key = (await getIp()) + method;
   const data = storage.get(key);
   const now = Date.now();
   const window = 60;
@@ -45,14 +46,11 @@ export const shouldRateLimit = (method: string, request: Request) => {
   return { success: false };
 };
 
-export function getIp(req: Request) {
-  const keys = ["x-forwarded-for", "x-client-ip"];
-  for (const key of keys) {
-    const value = req.headers.get(key);
-    if (typeof value === "string") {
-      const ip = value.split(",")[0].trim();
-      if (ip) return ip;
-    }
-  }
-  return null;
+export async function getIp() {
+  const headersList = await headers();
+  const forwardedFor = headersList.get("x-forwarded-for");
+  const clientIp = headersList.get("x-client-ip");
+
+  const ip = forwardedFor?.split(",")[0].trim() || clientIp;
+  return ip;
 }

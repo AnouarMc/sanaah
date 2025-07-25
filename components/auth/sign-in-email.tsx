@@ -1,12 +1,12 @@
 "use client";
 
-import { checkEmail } from "@/actions/user";
-import { useAuthContext } from "@/providers/auth";
-import { EmailSchema } from "@/schemas";
-import { FormEvent, useState } from "react";
-import toast from "react-hot-toast";
-import AuthCard from "./auth-card";
 import z from "zod";
+import toast from "react-hot-toast";
+import { EmailSchema } from "@/schemas";
+import { checkEmail } from "@/actions/user";
+import { FormEvent, useState } from "react";
+import { useAuthContext } from "@/providers/auth";
+import AuthCard from "@/components/auth/auth-card";
 
 const SignInEmail = () => {
   const { email, setEmail } = useAuthContext();
@@ -14,15 +14,15 @@ const SignInEmail = () => {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const checkEmailExist = async (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     try {
       e.preventDefault();
       setError("");
-      // const validatedEmail = EmailSchema.safeParse(email);
-      // if (!validatedEmail.success) {
-      //   setError(z.treeifyError(validatedEmail.error).errors[0]);
-      //   return;
-      // }
+      const validatedEmail = EmailSchema.safeParse(email);
+      if (!validatedEmail.success) {
+        setError(z.treeifyError(validatedEmail.error).errors[0]);
+        return;
+      }
 
       setIsSubmitting(true);
       const { success, error } = await checkEmail(email);
@@ -45,7 +45,7 @@ const SignInEmail = () => {
       title="Welcome to Sanaah"
       subtitle="Enter your email address to log in or create a Sanaah account"
     >
-      <form onSubmit={(e) => checkEmailExist(e)}>
+      <form onSubmit={(e) => onSubmit(e)}>
         <div>
           <label
             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"

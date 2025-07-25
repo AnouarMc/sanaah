@@ -1,5 +1,17 @@
 import { AuthError } from "next-auth";
 
+export class InvalidToken extends AuthError {
+  static type = "InvalidToken";
+  name = "field";
+  message = "Invalid code.";
+}
+
+export class ExpiredToken extends AuthError {
+  static type = "InvalidToken";
+  name = "field";
+  message = "This code has expired.";
+}
+
 export class TooManyRequests extends AuthError {
   static type = "TooManyRequests";
   name = "root";
