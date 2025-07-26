@@ -18,6 +18,12 @@ export class TooManyRequests extends AuthError {
   message = "Too many requests, try again later.";
 }
 
+export class SignInError extends AuthError {
+  static type = "SignInError";
+  name = "field";
+  message = "Invalid password.";
+}
+
 export class UknownError extends Error {
   static type = "UknownError";
   name = "root";

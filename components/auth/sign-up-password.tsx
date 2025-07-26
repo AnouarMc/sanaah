@@ -29,14 +29,14 @@ const SignupPassword = () => {
         password,
         confirmPassword,
       });
-      // if (!validatedInput.success) {
-      //   const formattedErrors = z.formatError(validatedInput.error);
-      //   setErrors({
-      //     password: formattedErrors.password?._errors?.[0],
-      //     confirmPassword: formattedErrors.confirmPassword?._errors?.[0],
-      //   });
-      //   return;
-      // }
+      if (!validatedInput.success) {
+        const formattedErrors = z.formatError(validatedInput.error);
+        setErrors({
+          password: formattedErrors.password?._errors?.[0],
+          confirmPassword: formattedErrors.confirmPassword?._errors?.[0],
+        });
+        return;
+      }
 
       setIsSubmitting(true);
       const response = await signup({

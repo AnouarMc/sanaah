@@ -5,9 +5,10 @@ import { signIn } from "@/auth";
 import { redirect } from "next/navigation";
 import { EmailSchema, SignupSchema } from "@/schemas";
 import { createUser, getUserByEmail } from "@/db/user";
-import { TooManyRequests, UknownError } from "@/types";
+import { SignInError, TooManyRequests, UknownError } from "@/types";
 import { verifyTokenOrThrow } from "@/db/verification";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { CredentialsSignin } from "next-auth";
 
 export const checkEmail = async (email: string) => {
   try {
@@ -72,6 +73,34 @@ export const signup = async (input: SignupInput) => {
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;
+    }
+
+    console.error(error);
+    return { success: false, error: new UknownError() };
+  }
+};
+
+interface SigninInput {
+  email: string;
+  password: string;
+}
+
+export const signin = async (input: SigninInput) => {
+  try {
+    const { success } = EmailSchema.safeParse(input.email);
+    if (!success) {
+      return { success: false, error: new UknownError() };
+    }
+
+    await signIn("credentials", { ...input, redirect: false });
+    redirect("/");
+  } catch (error) {
+    if (isRedirectError(error)) {
+      throw error;
+    }
+
+    if (error instanceof SignInError) {
+      return { success: false, error };
     }
 
     console.error(error);

@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 import { prisma } from "@/db";
 import crypto from "node:crypto";
 import { sendEmail } from "@/lib/email";
-import { TooManyRequests } from "@/types";
+import { SignInError, TooManyRequests } from "@/types";
 import { getUserByEmail } from "@/db/user";
 import { tokenTTLInSeconds } from "@/constants";
 import { shouldRateLimit } from "@/lib/rate-limiter";
@@ -31,7 +31,7 @@ export const {
 
         const user = await getUserByEmail(email as string);
         if (!user) {
-          throw new CredentialsSignin();
+          throw new SignInError();
         }
 
         const passwordMatch = await bcrypt.compare(
@@ -39,7 +39,7 @@ export const {
           user.password
         );
         if (!passwordMatch) {
-          throw new CredentialsSignin();
+          throw new SignInError();
         }
 
         return user;
