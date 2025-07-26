@@ -7,6 +7,7 @@ import { checkEmail } from "@/actions/user";
 import { FormEvent, useState } from "react";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
+import { signIn } from "next-auth/react";
 
 const SignInEmail = () => {
   const { email, setEmail } = useAuthContext();
@@ -42,17 +43,12 @@ const SignInEmail = () => {
 
   return (
     <AuthCard
-      title="Welcome to Sanaah"
+      title="Sign in to Sanaah"
       subtitle="Enter your email address to log in or create a Sanaah account"
     >
       <form onSubmit={(e) => onSubmit(e)}>
         <div>
-          <label
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            htmlFor="email"
-          >
-            Email Address
-          </label>
+          <label htmlFor="email">Email Address</label>
           <input
             id="email"
             placeholder="Email"
@@ -69,6 +65,12 @@ const SignInEmail = () => {
         >
           Continue
         </button>
+
+        <div>
+          <button type="button" onClick={() => signIn("google")}>
+            Google
+          </button>
+        </div>
       </form>
     </AuthCard>
   );

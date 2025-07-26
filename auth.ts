@@ -1,14 +1,14 @@
-import NextAuth, { CredentialsSignin } from "next-auth";
-
 import bcrypt from "bcrypt";
 import { prisma } from "@/db";
+import NextAuth from "next-auth";
 import crypto from "node:crypto";
 import { sendEmail } from "@/lib/email";
-import { SignInError, TooManyRequests } from "@/types";
 import { getUserByEmail } from "@/db/user";
 import { tokenTTLInSeconds } from "@/constants";
+import Google from "next-auth/providers/google";
 import { shouldRateLimit } from "@/lib/rate-limiter";
 import { PrismaAdapter } from "@auth/prisma-adapter";
+import { SignInError, TooManyRequests } from "@/types";
 import Credentials from "next-auth/providers/credentials";
 
 export const {
@@ -21,9 +21,14 @@ export const {
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
   providers: [
+    Google({
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+      allowDangerousEmailAccountLinking: true,
+    }),
+
     Credentials({
       async authorize({ email, password }) {
-        debugger;
         const { success } = await shouldRateLimit("credentials");
         if (success) {
           throw new TooManyRequests();
