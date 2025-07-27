@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import z from "zod";
 import AuthCard from "./auth-card";
 import Button from "../ui/button";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SignUpVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
@@ -54,7 +55,9 @@ const SignUpVerification = () => {
         }
       }
     } catch (error) {
-      toast.error("Check your connection and try again");
+      if (!isRedirectError(error)) {
+        toast.error("Something went wrong. Please try again later.");
+      }
     } finally {
       setIsSubmitting(false);
     }

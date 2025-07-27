@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { EmailSchema, SignupSchema } from "@/schemas";
 import { verifyTokenOrThrow } from "@/db/verification";
 import { createUser, getUserByEmail, updateUserPassword } from "@/db/user";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 import {
   ExpiredToken,
   InvalidToken,
@@ -13,7 +14,6 @@ import {
   TooManyRequests,
   UknownError,
 } from "@/types";
-import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 export const checkEmail = async (email: string) => {
   try {

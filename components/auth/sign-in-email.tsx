@@ -4,13 +4,14 @@ import z from "zod";
 import toast from "react-hot-toast";
 import { EmailSchema } from "@/schemas";
 import { signIn } from "next-auth/react";
+import Input from "@/components/ui/input";
+import Button from "@/components/ui/button";
 import { checkEmail } from "@/actions/user";
 import { FormEvent, useState } from "react";
 import Google from "@/components/icons/google";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
-import Button from "../ui/button";
-import Input from "../ui/input";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SignInEmail = () => {
   const { email, setEmail } = useAuthContext();
@@ -38,7 +39,9 @@ const SignInEmail = () => {
         }
       }
     } catch (error) {
-      toast.error("Check your connection and try again");
+      if (!isRedirectError(error)) {
+        toast.error("Something went wrong. Please try again later.");
+      }
     } finally {
       setIsSubmitting(false);
     }

@@ -16,6 +16,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import Button from "../ui/button";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const ResetPasswordVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
@@ -54,7 +55,9 @@ const ResetPasswordVerification = () => {
         }
       }
     } catch (error) {
-      toast.error("Check your connection and try again");
+      if (!isRedirectError(error)) {
+        toast.error("Something went wrong. Please try again later.");
+      }
     } finally {
       setIsSubmitting(false);
     }

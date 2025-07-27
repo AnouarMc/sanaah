@@ -3,12 +3,13 @@
 import z from "zod";
 import toast from "react-hot-toast";
 import { SignupSchema } from "@/schemas";
+import Input from "@/components/ui/input";
 import { FormEvent, useState } from "react";
+import Button from "@/components/ui/button";
 import { updatePassword } from "@/actions/user";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
-import Input from "../ui/input";
-import Button from "../ui/button";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SignupPassword = () => {
   const { email, otpCode } = useAuthContext();
@@ -58,7 +59,9 @@ const SignupPassword = () => {
         }
       }
     } catch (error) {
-      toast.error("Check your connection and try again");
+      if (!isRedirectError(error)) {
+        toast.error("Something went wrong. Please try again later.");
+      }
     } finally {
       setIsSubmitting(false);
     }

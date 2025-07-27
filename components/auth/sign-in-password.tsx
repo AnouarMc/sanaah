@@ -2,13 +2,14 @@
 
 import toast from "react-hot-toast";
 import { signin } from "@/actions/user";
+import Input from "@/components/ui/input";
+import Button from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
 import { FormEvent, useEffect, useState } from "react";
 import { sendVerification } from "@/actions/verification";
-import Button from "../ui/button";
-import Input from "../ui/input";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SignInPassword = () => {
   const { email } = useAuthContext();
@@ -51,7 +52,9 @@ const SignInPassword = () => {
         }
       }
     } catch (error) {
-      toast.error("Check your internet connection and try again");
+      if (!isRedirectError(error)) {
+        toast.error("Something went wrong. Please try again later.");
+      }
     } finally {
       setIsSubmitting(false);
     }
