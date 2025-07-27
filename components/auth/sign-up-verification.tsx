@@ -1,22 +1,23 @@
 "use client";
 
+import z from "zod";
 import toast from "react-hot-toast";
 import { OtpSchema } from "@/schemas";
+import { useRouter } from "next/navigation";
+import Button from "@/components/ui/button";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useAuthContext } from "@/providers/auth";
+import AuthCard from "@/components/auth/auth-card";
 import { verifyOTPCode } from "@/actions/verification";
 import { FormEvent, useEffect, useState } from "react";
+import VerificationCountdown from "@/components/auth/verification-countdown";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { useRouter } from "next/navigation";
-import z from "zod";
-import AuthCard from "./auth-card";
-import Button from "../ui/button";
-import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SignUpVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
@@ -85,6 +86,8 @@ const SignUpVerification = () => {
           ))}
         </InputOTP>
         {error && <p className="text-red-500">{error}</p>}
+
+        <VerificationCountdown isSubmitting={isSubmitting} />
 
         <Button isSubmitting={isSubmitting}>Continue</Button>
       </form>

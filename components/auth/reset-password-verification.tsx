@@ -4,19 +4,20 @@ import z from "zod";
 import toast from "react-hot-toast";
 import { OtpSchema } from "@/schemas";
 import { useRouter } from "next/navigation";
+import Button from "@/components/ui/button";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
 import { verifyOTPCode } from "@/actions/verification";
 import { FormEvent, useEffect, useState } from "react";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import Button from "../ui/button";
-import { isRedirectError } from "next/dist/client/components/redirect-error";
+import VerificationCountdown from "./verification-countdown";
 
 const ResetPasswordVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
@@ -89,6 +90,8 @@ const ResetPasswordVerification = () => {
             {error}
           </p>
         )}
+
+        <VerificationCountdown isSubmitting={isSubmitting} />
 
         <Button isSubmitting={isSubmitting}>Continue</Button>
       </form>

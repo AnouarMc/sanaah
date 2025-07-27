@@ -19,7 +19,7 @@ export const sendVerification = async (email: string) => {
       email,
       redirect: false,
     });
-    return { success: true };
+    return { success: true, error: { name: "", message: "" } };
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;
