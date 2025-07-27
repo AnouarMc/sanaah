@@ -12,10 +12,10 @@ export const verifyTokenOrThrow = async (
   token: string,
   shouldDelete: boolean = true
 ) => {
-  // const { success } = await shouldRateLimit("verify-otp");
-  // if (success) {
-  //   throw new TooManyRequests();
-  // }
+  const { success } = await shouldRateLimit("verify-otp");
+  if (success) {
+    throw new TooManyRequests();
+  }
 
   const hashedToken = createHash("sha256")
     .update(`${token}${authSecret}`)

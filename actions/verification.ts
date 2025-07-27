@@ -7,12 +7,44 @@ import {
   UknownError,
 } from "@/types";
 import z from "zod";
+import { signIn } from "@/auth";
 import { OtpSchema } from "@/schemas";
 import { redirect } from "next/navigation";
 import { verifyTokenOrThrow } from "@/db/verification";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
-export const verifyOTPCode = async (email: string, otpCode: string) => {
+export const sendVerification = async (email: string) => {
+  try {
+    await signIn("verification", {
+      email,
+      redirect: false,
+    });
+    return { success: true };
+  } catch (error) {
+    if (isRedirectError(error)) {
+      throw error;
+    }
+
+    if (error instanceof TooManyRequests) {
+      return { success: false, error };
+    }
+
+    console.log(error);
+    return { success: false, error: new UknownError() };
+  }
+};
+
+interface VerifyOTPParams {
+  email: string;
+  otpCode: string;
+  redirectTo: string;
+}
+
+export const verifyOTPCode = async ({
+  email,
+  otpCode,
+  redirectTo,
+}: VerifyOTPParams) => {
   try {
     const validatedCode = OtpSchema.safeParse(otpCode);
     if (!validatedCode.success) {
@@ -26,7 +58,7 @@ export const verifyOTPCode = async (email: string, otpCode: string) => {
     }
 
     await verifyTokenOrThrow(email, otpCode, false);
-    redirect("/sign-up/password");
+    redirect(redirectTo);
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;

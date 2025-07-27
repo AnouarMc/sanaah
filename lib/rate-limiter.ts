@@ -11,7 +11,8 @@ interface RateLimit {
 }
 const storage = new Map<string, RateLimit>();
 
-export const shouldRateLimit = async (method: string) => {
+type RateLimitMethod = "send-verification" | "credentials" | "verify-otp";
+export const shouldRateLimit = async (method: RateLimitMethod) => {
   const key = (await getIp()) + method;
   const data = storage.get(key);
   const now = Date.now();

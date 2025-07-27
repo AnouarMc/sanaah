@@ -2,7 +2,7 @@ import "server-only";
 
 import bcrypt from "bcrypt";
 import { prisma } from "@/db";
-import { SignupInput } from "@/actions/user";
+import { SignupParams } from "@/actions/user";
 
 export const getUserByEmail = async (email: string) => {
   return await prisma.user.findUnique({
@@ -10,9 +10,17 @@ export const getUserByEmail = async (email: string) => {
   });
 };
 
-export const createUser = async ({ email, password }: SignupInput) => {
+export const createUser = async ({ email, password }: SignupParams) => {
   const hashed = await bcrypt.hash(password, 10);
   return await prisma.user.create({
     data: { email, password: hashed },
+  });
+};
+
+export const updateUserPassword = async ({ email, password }: SignupParams) => {
+  const hashed = await bcrypt.hash(password, 10);
+  return await prisma.user.update({
+    data: { password: hashed },
+    where: { email },
   });
 };

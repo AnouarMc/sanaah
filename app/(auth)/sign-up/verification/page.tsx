@@ -1,5 +1,5 @@
-import SignInVerification from "@/components/auth/sign-up-verification";
+import SignUpVerification from "@/components/auth/sign-up-verification";
 
 export default function VerificationPage() {
-  return <SignInVerification />;
+  return <SignUpVerification />;
 }

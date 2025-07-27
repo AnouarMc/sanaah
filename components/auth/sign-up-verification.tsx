@@ -16,7 +16,7 @@ import { useRouter } from "next/navigation";
 import z from "zod";
 import AuthCard from "./auth-card";
 
-const SignInVerification = () => {
+const SignUpVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,7 +40,11 @@ const SignInVerification = () => {
       }
 
       setIsSubmitting(true);
-      const { success, error } = await verifyOTPCode(email, otpCode);
+      const { success, error } = await verifyOTPCode({
+        email,
+        otpCode,
+        redirectTo: "/sign-up/password",
+      });
       if (!success) {
         if (error.name === "root") {
           toast.error(error.message);
@@ -86,4 +90,4 @@ const SignInVerification = () => {
   );
 };
 
-export default SignInVerification;
+export default SignUpVerification;

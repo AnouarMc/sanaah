@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
 import { FormEvent, useEffect, useState } from "react";
+import { sendVerification } from "@/actions/verification";
 
 const SignInPassword = () => {
   const { email } = useAuthContext();
@@ -20,6 +21,18 @@ const SignInPassword = () => {
       router.push("/sign-in");
     }
   }, [email, router]);
+
+  const onForgotPassword = async () => {
+    const { success, error } = await sendVerification(email);
+    debugger;
+    if (success) {
+      router.push("/sign-in/verification");
+    } else {
+      if (error?.name === "root") {
+        toast.error(error.message);
+      }
+    }
+  };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -47,6 +60,11 @@ const SignInPassword = () => {
       subtitle="Reconnectez-vous à votre compte Sanaah."
     >
       <form onSubmit={(e) => onSubmit(e)}>
+        <div>
+          <button type="button" onClick={() => onForgotPassword()}>
+            Forgot password
+          </button>
+        </div>
         <div>
           <input
             value={password}
