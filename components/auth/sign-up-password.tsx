@@ -7,6 +7,8 @@ import { SignupSchema } from "@/schemas";
 import { FormEvent, useState } from "react";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
+import Button from "../ui/button";
+import Input from "../ui/input";
 
 const SignupPassword = () => {
   const { email, otpCode } = useAuthContext();
@@ -65,35 +67,62 @@ const SignupPassword = () => {
   return (
     <AuthCard
       title="Create your account"
-      subtitle="Enter your email address to log in or create a Sanaah account"
+      subtitle="Set your password to proceed"
     >
-      <form onSubmit={(e) => onSubmit(e)}>
-        <div>
-          <input
-            placeholder="Password"
-            value={password}
-            type="password"
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full border focus-visible:ring-2 focus-visible:outline-none focus-visible:border-black/3 h-9 py-1 px-3"
-          />
-          {errors.password && <div>{errors.password}</div>}
+      <form onSubmit={(e) => onSubmit(e)} className="space-y-5 px-6 pb-6">
+        <div className="flex flex-col justify-start">
+          <div className="flex justify-between items-center">
+            <label
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              htmlFor="password"
+            >
+              Password
+            </label>
+          </div>
 
-          <input
-            placeholder="Confirm Password"
-            value={confirmPassword}
+          <Input
             type="password"
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full border focus-visible:ring-2 focus-visible:outline-none focus-visible:border-black/3 h-9 py-1 px-3"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={isSubmitting}
+            className="mt-2"
           />
-          {errors.confirmPassword && <div>{errors.confirmPassword}</div>}
+
+          {errors.password && (
+            <p className="text-[0.8rem] mt-1 font-medium text-red-600">
+              {errors.password}
+            </p>
+          )}
         </div>
 
-        <button
-          className="w-full transition cursor-pointer border-black hover:bg-black hover:text-white border pb-3 pl-9 pr-9 pt-3 uppercase"
-          type="submit"
-        >
-          Continue
-        </button>
+        <div className="flex flex-col justify-start">
+          <div className="flex justify-between items-center">
+            <label
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              htmlFor="confirm-password"
+            >
+              Confirm password
+            </label>
+          </div>
+
+          <Input
+            type="password"
+            id="confirm-password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            disabled={isSubmitting}
+            className="mt-2"
+          />
+
+          {errors.confirmPassword && (
+            <p className="text-[0.8rem] mt-1 font-medium text-red-600">
+              {errors.confirmPassword}
+            </p>
+          )}
+        </div>
+
+        <Button isSubmitting={isSubmitting}>Continue</Button>
       </form>
     </AuthCard>
   );

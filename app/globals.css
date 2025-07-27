@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-roboto-sans);
+  --color-primary: #730f1c;
 }
 
 @media (prefers-color-scheme: dark) {

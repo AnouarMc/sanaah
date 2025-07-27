@@ -80,6 +80,17 @@ export const signup = async (params: SignupParams) => {
       throw error;
     }
 
+    if (error instanceof TooManyRequests) {
+      return { success: false, error };
+    }
+
+    if (error instanceof InvalidToken || error instanceof ExpiredToken) {
+      return {
+        success: false,
+        error: { name: "root", message: "Session has expired" },
+      };
+    }
+
     console.error(error);
     return { success: false, error: new UknownError() };
   }

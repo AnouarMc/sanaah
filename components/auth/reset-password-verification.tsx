@@ -15,8 +15,9 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
+import Button from "../ui/button";
 
-const SignUpVerification = () => {
+const ResetPasswordVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,8 +61,11 @@ const SignUpVerification = () => {
   };
 
   return (
-    <AuthCard title="Reset password" subtitle="">
-      <form onSubmit={(e) => onSubmit(e)}>
+    <AuthCard
+      title="Reset password"
+      subtitle={`First, enter the code sent to your email address ${email}`}
+    >
+      <form onSubmit={(e) => onSubmit(e)} className="space-y-5 px-6 pb-6">
         <InputOTP
           value={otpCode}
           onChange={(code) => setOtpCode(code)}
@@ -73,18 +77,20 @@ const SignUpVerification = () => {
         >
           {[...Array(6)].map((_, index) => (
             <InputOTPGroup key={index}>
-              <InputOTPSlot index={index} error={error} />
+              <InputOTPSlot index={index} />
             </InputOTPGroup>
           ))}
         </InputOTP>
-        {error && <p className="text-red-500">{error}</p>}
+        {error && (
+          <p className="text-[0.8rem] font-medium text-red-500 text-center">
+            {error}
+          </p>
+        )}
 
-        <button disabled={isSubmitting} type="submit">
-          {isSubmitting ? "Checking..." : "Continue"}
-        </button>
+        <Button isSubmitting={isSubmitting}>Continue</Button>
       </form>
     </AuthCard>
   );
 };
 
-export default SignUpVerification;
+export default ResetPasswordVerification;

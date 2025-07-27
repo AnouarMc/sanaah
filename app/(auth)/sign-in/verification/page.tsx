@@ -1,5 +1,5 @@
-import SignInVerification from "@/components/auth/sign-in-verification";
+import ResetPasswordVerification from "@/components/auth/reset-password-verification";
 
 export default function VerificationPage() {
-  return <SignInVerification />;
+  return <ResetPasswordVerification />;
 }

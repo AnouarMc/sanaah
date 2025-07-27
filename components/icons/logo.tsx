@@ -1,10 +1,12 @@
+import { cn } from "@/lib/utils";
+
 const Logo = ({ className }: { className?: string }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 139.65 139.64"
       fill="#730f1c"
-      className={className}
+      className={cn("fill-primary", className)}
     >
       <path d="m65.32.02c-1.16.03-2.31.1-3.46.19v29.65l3.46,2.67V.02Z" />
       <path d="m29.86,77.11l2.67-3.46H0c.02,1.16.08,2.31.16,3.46h29.55c.05,0,.11,0,.16,0Z" />

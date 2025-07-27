@@ -3,11 +3,14 @@
 import z from "zod";
 import toast from "react-hot-toast";
 import { EmailSchema } from "@/schemas";
+import { signIn } from "next-auth/react";
 import { checkEmail } from "@/actions/user";
 import { FormEvent, useState } from "react";
+import Google from "@/components/icons/google";
 import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
-import { signIn } from "next-auth/react";
+import Button from "../ui/button";
+import Input from "../ui/input";
 
 const SignInEmail = () => {
   const { email, setEmail } = useAuthContext();
@@ -44,30 +47,49 @@ const SignInEmail = () => {
   return (
     <AuthCard
       title="Sign in to Sanaah"
-      subtitle="Enter your email address to log in or create a Sanaah account"
+      subtitle="Welcome back! Please sign in to continue"
     >
-      <form onSubmit={(e) => onSubmit(e)}>
-        <div>
-          <label htmlFor="email">Email Address</label>
-          <input
+      <form onSubmit={(e) => onSubmit(e)} className="space-y-5 px-6 pb-6">
+        <div className="flex flex-col justify-start">
+          <label
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            htmlFor="email"
+          >
+            Email Address
+          </label>
+
+          <Input
+            type="text"
             id="email"
-            placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border focus-visible:ring-2 focus-visible:outline-none focus-visible:border-black/3 h-9 py-1 px-3"
+            disabled={isSubmitting}
+            className="mt-2"
           />
-          {error && <div>{error}</div>}
+
+          {error && (
+            <p className="text-[0.8rem] mt-1 font-medium text-red-600">
+              {error}
+            </p>
+          )}
         </div>
 
-        <button
-          className="w-full transition cursor-pointer border-black hover:bg-black hover:text-white border pb-3 pl-9 pr-9 pt-3 uppercase"
-          type="submit"
-        >
-          Continue
-        </button>
+        <Button isSubmitting={isSubmitting}>Continue</Button>
+
+        <div className="flex items-center gap-x-4 py-2">
+          <div className="bg-black/20 h-[1px] w-full shrink" />
+          <span className="text-sm text-gray-500">or</span>
+          <div className="bg-black/20 h-[1px] w-full shrink" />
+        </div>
 
         <div>
-          <button type="button" onClick={() => signIn("google")}>
+          <button
+            disabled={isSubmitting}
+            type="button"
+            className="cursor-pointer w-full rounded-md border border-gray-300 hover:bg-gray-100 transition h-9 px-4 py-2 flex items-center justify-center gap-2 disabled:opacity-50"
+            onClick={() => signIn("google")}
+          >
+            <Google className="w-4" />
             Google
           </button>
         </div>

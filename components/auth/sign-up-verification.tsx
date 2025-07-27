@@ -2,10 +2,10 @@
 
 import toast from "react-hot-toast";
 import { OtpSchema } from "@/schemas";
-import { FormEvent, useEffect, useState } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useAuthContext } from "@/providers/auth";
 import { verifyOTPCode } from "@/actions/verification";
+import { FormEvent, useEffect, useState } from "react";
 
 import {
   InputOTP,
@@ -15,6 +15,7 @@ import {
 import { useRouter } from "next/navigation";
 import z from "zod";
 import AuthCard from "./auth-card";
+import Button from "../ui/button";
 
 const SignUpVerification = () => {
   const { email, otpCode, setOtpCode } = useAuthContext();
@@ -25,7 +26,7 @@ const SignUpVerification = () => {
   const router = useRouter();
   useEffect(() => {
     if (!email) {
-      // router.push("/sign-in");
+      router.push("/sign-in");
     }
   }, [email, router]);
 
@@ -62,9 +63,9 @@ const SignUpVerification = () => {
   return (
     <AuthCard
       title="Verify your email"
-      subtitle="Enter the verification code sent to your email"
+      subtitle={`Enter the verification code sent to your email ${email}`}
     >
-      <form onSubmit={(e) => onSubmit(e)}>
+      <form onSubmit={(e) => onSubmit(e)} className="space-y-5 px-6 pb-6">
         <InputOTP
           value={otpCode}
           onChange={(code) => setOtpCode(code)}
@@ -76,15 +77,13 @@ const SignUpVerification = () => {
         >
           {[...Array(6)].map((_, index) => (
             <InputOTPGroup key={index}>
-              <InputOTPSlot index={index} error={error} />
+              <InputOTPSlot index={index} />
             </InputOTPGroup>
           ))}
         </InputOTP>
         {error && <p className="text-red-500">{error}</p>}
 
-        <button disabled={isSubmitting} type="submit">
-          {isSubmitting ? "Checking..." : "Continue"}
-        </button>
+        <Button isSubmitting={isSubmitting}>Continue</Button>
       </form>
     </AuthCard>
   );

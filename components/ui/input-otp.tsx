@@ -27,13 +27,11 @@ const InputOTPGroup = ({
 );
 
 const InputOTPSlot = ({
-  error,
   index,
   className,
   ...props
 }: React.ComponentPropsWithoutRef<"div"> & {
   index: number;
-  error: string;
 }) => {
   const inputOTPContext = React.useContext(OTPInputContext);
   const { char, isActive } = inputOTPContext.slots[index];
@@ -41,9 +39,8 @@ const InputOTPSlot = ({
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center border-y border-r border-input shadow-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md font-semibold w-10 h-10 text-lg duration-200",
-        isActive && "z-10 ring-2 ring-ring border-black/30",
-        error && "border-destructive/40 hover:border-destructive/60",
+        "relative flex items-center justify-center border-y border-r border-gray-300 shadow-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md font-semibold w-10 h-10 text-lg duration-200",
+        isActive && "z-10 ring-2 ring-black/5 border-black/30",
         className
       )}
       {...props}
