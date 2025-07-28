@@ -1,5 +1,5 @@
-import SignInEmail from "@/components/auth/sign-in-email";
+import Signin from "@/components/auth/signin";
 
-export default function AuthLayout() {
-  return <SignInEmail />;
+export default function SigninPage() {
+  return <Signin />;
 }

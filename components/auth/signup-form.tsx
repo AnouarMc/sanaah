@@ -1,0 +1,127 @@
+import z from "zod";
+import toast from "react-hot-toast";
+import { SignupSchema } from "@/schemas";
+import Input from "@/components/ui/input";
+import { FormEvent, useState } from "react";
+import Button from "@/components/ui/button";
+import AuthCard from "@/components/auth/auth-card";
+import { validateSignupParams } from "@/actions/user";
+import SignInSocial from "@/components/auth/signin-social";
+
+interface Props {
+  email: string;
+  password: string;
+  setEmail: (value: string) => void;
+  setPassword: (value: string) => void;
+  onSuccess: () => void;
+}
+
+export default function SignupForm({
+  email,
+  password,
+  setEmail,
+  setPassword,
+  onSuccess,
+}: Props) {
+  const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>(
+    {}
+  );
+  const disabled = loading || googleLoading;
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setErrors({});
+
+    try {
+      const schema = SignupSchema.omit({ otpCode: true });
+      const result = schema.safeParse({ email, password });
+      if (!result.success) {
+        const formattedErrors = z.formatError(result.error);
+        setErrors({
+          email: formattedErrors.email?._errors?.[0],
+          password: formattedErrors.password?._errors?.[0],
+        });
+        return;
+      }
+
+      setLoading(true);
+      const { success, fieldErrors, error } = await validateSignupParams(
+        email,
+        password
+      );
+
+      if (success) {
+        onSuccess();
+      } else if (fieldErrors) {
+        setErrors(fieldErrors);
+      } else if (error) {
+        toast.error(error.message);
+      }
+    } catch (error) {
+      toast.error("Something went wrong. Please try again later");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <AuthCard
+      title="Create your account"
+      subtitle="Welcome! Please fill in the details to get started."
+    >
+      <form onSubmit={onSubmit} className="space-y-5 px-6 pb-6">
+        <div className="flex flex-col justify-start">
+          <label htmlFor="email" className="text-sm font-medium leading-none">
+            Email Address
+          </label>
+          <Input
+            type="text"
+            id="email"
+            placeholder="Enter your email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={disabled}
+            className="mt-2"
+          />
+          {errors.email && (
+            <p className="text-sm text-red-600 mt-1">{errors.email}</p>
+          )}
+        </div>
+
+        <div className="flex flex-col justify-start">
+          <label
+            htmlFor="password"
+            className="text-sm font-medium leading-none"
+          >
+            Password
+          </label>
+          <Input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={disabled}
+            className="mt-2"
+          />
+          {errors.password && (
+            <p className="text-sm text-red-600 mt-1">{errors.password}</p>
+          )}
+        </div>
+
+        <Button loading={loading} disabled={disabled}>
+          Continue
+        </Button>
+
+        <SignInSocial
+          disabled={disabled}
+          googleLoading={googleLoading}
+          setGoogleLoading={setGoogleLoading}
+        />
+      </form>
+    </AuthCard>
+  );
+}

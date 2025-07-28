@@ -1,3 +1,8 @@
+import {
+  SignInEmailError,
+  SignInPasswordError,
+  TooManyRequests,
+} from "@/types";
 import bcrypt from "bcrypt";
 import { prisma } from "@/db";
 import NextAuth from "next-auth";
@@ -8,7 +13,6 @@ import { tokenTTLInSeconds } from "@/constants";
 import Google from "next-auth/providers/google";
 import { shouldRateLimit } from "@/lib/rate-limiter";
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import { SignInError, TooManyRequests } from "@/types";
 import Credentials from "next-auth/providers/credentials";
 
 export const {
@@ -36,15 +40,20 @@ export const {
 
         const user = await getUserByEmail(email as string);
         if (!user) {
-          throw new SignInError();
+          throw new SignInEmailError();
+        }
+
+        if (!user.password) {
+          throw new SignInPasswordError();
         }
 
         const passwordMatch = await bcrypt.compare(
           password as string,
           user.password
         );
+
         if (!passwordMatch) {
-          throw new SignInError();
+          throw new SignInPasswordError();
         }
 
         return user;

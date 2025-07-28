@@ -8,71 +8,73 @@ import {
 } from "@/types";
 import z from "zod";
 import { signIn } from "@/auth";
-import { OtpSchema } from "@/schemas";
-import { redirect } from "next/navigation";
+import { EmailSchema, OtpSchema } from "@/schemas";
 import { verifyTokenOrThrow } from "@/db/verification";
-import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 export const sendVerification = async (email: string) => {
   try {
+    const result = EmailSchema.safeParse(email);
+    if (!result.success) {
+      return {
+        success: false,
+        fieldErrors: { email: z.treeifyError(result.error).errors[0] },
+      };
+    }
+
     await signIn("verification", {
       email,
       redirect: false,
     });
-    return { success: true, error: { name: "", message: "" } };
+    return { success: true };
   } catch (error) {
-    if (isRedirectError(error)) {
-      throw error;
-    }
-
     if (error instanceof TooManyRequests) {
-      return { success: false, error };
+      return {
+        success: false,
+        error: { messsage: error.message },
+      };
     }
 
     console.log(error);
-    return { success: false, error: new UknownError() };
+    return {
+      success: false,
+      error: { message: new UknownError().message },
+    };
   }
 };
 
-interface VerifyOTPParams {
-  email: string;
-  otpCode: string;
-  redirectTo: string;
-}
-
-export const verifyOTPCode = async ({
-  email,
-  otpCode,
-  redirectTo,
-}: VerifyOTPParams) => {
+export const verifyOTPCode = async (email: string, otpCode: string) => {
   try {
-    const validatedCode = OtpSchema.safeParse(otpCode);
-    if (!validatedCode.success) {
+    const result = OtpSchema.safeParse(otpCode);
+    if (!result.success) {
       return {
         success: false,
-        error: {
-          name: "field",
-          message: z.treeifyError(validatedCode.error).errors[0],
+        fieldErrors: {
+          otpCode: z.treeifyError(result.error).errors[0],
         },
       };
     }
 
     await verifyTokenOrThrow(email, otpCode, false);
-    redirect(redirectTo);
+    return { success: true };
   } catch (error) {
-    if (isRedirectError(error)) {
-      throw error;
+    if (error instanceof TooManyRequests) {
+      return {
+        success: false,
+        error: { message: error.message },
+      };
     }
 
-    if (
-      error instanceof TooManyRequests ||
-      error instanceof InvalidToken ||
-      error instanceof ExpiredToken
-    ) {
-      return { success: false, error };
+    if (error instanceof InvalidToken || error instanceof ExpiredToken) {
+      return {
+        success: false,
+        fieldErrors: { otpCode: error.message },
+      };
     }
 
     console.error(error);
-    return { success: false, error: new UknownError() };
+    return {
+      success: false,
+      error: { message: new UknownError().message },
+    };
   }
 };

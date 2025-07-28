@@ -3,13 +3,13 @@
 import Link from "next/link";
 import Logo from "@/components/icons/logo";
 
-interface AuthCardProps {
+interface Props {
   title: string;
   subtitle: string;
   children: React.ReactNode;
 }
 
-const AuthCard = ({ title, subtitle, children }: AuthCardProps) => {
+const AuthCard = ({ title, subtitle, children }: Props) => {
   return (
     <div className="min-h-screen flex items-center">
       <div className="rounded-xl border border-black/20 bg-white w-[360px] max-w-full mx-auto shadow-xl">

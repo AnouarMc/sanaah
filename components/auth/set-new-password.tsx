@@ -1,81 +1,53 @@
 "use client";
 
 import z from "zod";
-import toast from "react-hot-toast";
-import { SignupSchema } from "@/schemas";
 import Input from "@/components/ui/input";
+import { PasswordSchema } from "@/schemas";
 import { FormEvent, useState } from "react";
 import Button from "@/components/ui/button";
-import { updatePassword } from "@/actions/user";
-import { useAuthContext } from "@/providers/auth";
 import AuthCard from "@/components/auth/auth-card";
-import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { resetPassword } from "@/actions/user";
 
-const SignupPassword = () => {
-  const { email, otpCode } = useAuthContext();
+const SetNewPassword = ({
+  email,
+  otpCode,
+}: {
+  email: string;
+  otpCode: string;
+}) => {
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState<{
-    password?: string;
-    confirmPassword?: string;
-  }>({});
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError("");
     try {
-      e.preventDefault();
-      setErrors({});
-      const validatedInput = SignupSchema.safeParse({
-        email,
-        otpCode,
-        password,
-        confirmPassword,
-      });
-      if (!validatedInput.success) {
-        const formattedErrors = z.formatError(validatedInput.error);
-        setErrors({
-          password: formattedErrors.password?._errors?.[0],
-          confirmPassword: formattedErrors.confirmPassword?._errors?.[0],
-        });
+      const result = PasswordSchema.safeParse(password);
+      if (!result.success) {
+        setError(z.treeifyError(result.error).errors[0]);
         return;
       }
 
-      setIsSubmitting(true);
-      const response = await updatePassword({
-        email,
-        password,
-        confirmPassword,
-        otpCode,
-      });
-
-      if (!response.success) {
-        if (response.errors) {
-          setErrors(response.errors);
-        }
-
-        if (response.error?.name === "root") {
-          toast.error(response.error.message);
-        }
+      setLoading(true);
+      const { success } = await resetPassword({ email, password, otpCode });
+      if (!success) {
       }
     } catch (error) {
-      if (!isRedirectError(error)) {
-        toast.error("Something went wrong. Please try again later.");
-      }
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
     }
   };
 
   return (
-    <AuthCard title="Set new password" subtitle="">
+    <AuthCard
+      title="Change your password"
+      subtitle="Welcome back! Choose a new strong password and save it to proceed"
+    >
       <form onSubmit={(e) => onSubmit(e)} className="space-y-5 px-6 pb-6">
         <div className="flex flex-col justify-start">
           <div className="flex justify-between items-center">
-            <label
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              htmlFor="password"
-            >
+            <label className="text-sm font-medium" htmlFor="password">
               Password
             </label>
           </div>
@@ -83,49 +55,26 @@ const SignupPassword = () => {
           <Input
             type="password"
             id="password"
+            placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            disabled={isSubmitting}
+            disabled={loading}
             className="mt-2"
           />
 
-          {errors.password && (
+          {error && (
             <p className="text-[0.8rem] mt-1 font-medium text-red-600">
-              {errors.password}
+              {error}
             </p>
           )}
         </div>
 
-        <div className="flex flex-col justify-start">
-          <div className="flex justify-between items-center">
-            <label
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              htmlFor="confirm-password"
-            >
-              Confirm password
-            </label>
-          </div>
-
-          <Input
-            type="password"
-            id="confirm-password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            disabled={isSubmitting}
-            className="mt-2"
-          />
-
-          {errors.confirmPassword && (
-            <p className="text-[0.8rem] mt-1 font-medium text-red-600">
-              {errors.confirmPassword}
-            </p>
-          )}
-        </div>
-
-        <Button isSubmitting={isSubmitting}>Continue</Button>
+        <Button loading={loading} disabled={loading}>
+          Continue
+        </Button>
       </form>
     </AuthCard>
   );
 };
 
-export default SignupPassword;
+export default SetNewPassword;

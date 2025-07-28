@@ -1,68 +1,75 @@
 "use server";
 
+import {
+  UknownError,
+  ExpiredToken,
+  InvalidToken,
+  TooManyRequests,
+  SignInEmailError,
+  SignInPasswordError,
+} from "@/types";
 import z from "zod";
 import { signIn } from "@/auth";
 import { redirect } from "next/navigation";
 import { EmailSchema, SignupSchema } from "@/schemas";
 import { verifyTokenOrThrow } from "@/db/verification";
 import { createUser, getUserByEmail, updateUserPassword } from "@/db/user";
+import { sendVerification } from "@/actions/verification";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
-import {
-  ExpiredToken,
-  InvalidToken,
-  SignInError,
-  TooManyRequests,
-  UknownError,
-} from "@/types";
 
-export const checkEmail = async (email: string) => {
+export const validateSignupParams = async (email: string, password: string) => {
   try {
-    const { success, error } = EmailSchema.safeParse(email);
+    const schema = SignupSchema.omit({ otpCode: true });
+    const { success, error } = schema.safeParse({
+      email,
+      password,
+    });
     if (!success) {
+      const formattedErrors = z.formatError(error);
       return {
         success: false,
-        error: { name: "", message: z.treeifyError(error).errors[0] },
+        fieldErrors: {
+          email: formattedErrors.email?._errors?.[0],
+          password: formattedErrors.password?._errors?.[0],
+        },
       };
     }
 
     const existingAccount = await getUserByEmail(email);
     if (existingAccount) {
-      redirect("/sign-in/password");
-    } else {
-      await signIn("verification", { email, redirect: false });
-      redirect("/sign-up/verification");
+      return {
+        success: false,
+        fieldErrors: {
+          email: "That email address is taken. Please try another.",
+        },
+      };
     }
+
+    await sendVerification(email);
+    return { success: true };
   } catch (error) {
-    if (isRedirectError(error)) {
-      throw error;
-    }
-
-    if (error instanceof TooManyRequests) {
-      return { success: false, error };
-    }
-
     console.error(error);
-    return { success: false, error: new UknownError() };
+    return {
+      success: false,
+      error: { message: new UknownError().message },
+    };
   }
 };
 
 export interface SignupParams {
   email: string;
   password: string;
-  confirmPassword: string;
   otpCode: string;
 }
 
 export const signup = async (params: SignupParams) => {
   try {
-    const { success, error } = SignupSchema.safeParse(params);
-    if (!success) {
-      const formattedErrors = z.formatError(error);
+    const result = SignupSchema.safeParse(params);
+    if (!result.success) {
       return {
         success: false,
-        errors: {
-          password: formattedErrors.password?._errors?.[0],
-          confirmPassword: formattedErrors.confirmPassword?._errors?.[0],
+        fieldErrors: {
+          otpCode: z.treeifyError(result.error).errors,
         },
       };
     }
@@ -81,64 +88,85 @@ export const signup = async (params: SignupParams) => {
     }
 
     if (error instanceof TooManyRequests) {
-      return { success: false, error };
+      return {
+        success: false,
+        error: { message: error.message },
+      };
     }
 
     if (error instanceof InvalidToken || error instanceof ExpiredToken) {
       return {
         success: false,
-        error: { name: "root", message: "Session has expired" },
+        fieldErrors: { otpCode: error.message },
       };
     }
 
     console.error(error);
-    return { success: false, error: new UknownError() };
+    return {
+      success: false,
+      error: { message: new UknownError().message },
+    };
   }
 };
 
-interface SigninParams {
-  email: string;
-  password: string;
-}
-
-export const signin = async (params: SigninParams) => {
+export const signin = async (email: string, password: string) => {
   try {
-    const { success } = EmailSchema.safeParse(params.email);
+    const { success } = EmailSchema.safeParse(email);
     if (!success) {
       return { success: false, error: new UknownError() };
     }
 
-    await signIn("credentials", { ...params, redirect: false });
+    await signIn("credentials", { email, password, redirect: false });
     redirect("/");
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;
     }
 
-    if (error instanceof SignInError) {
-      return { success: false, error };
+    if (error instanceof TooManyRequests) {
+      return {
+        success: false,
+        error: { message: error.message },
+      };
+    }
+
+    if (error instanceof SignInEmailError) {
+      return {
+        success: false,
+        fieldErrors: { email: error.message },
+      };
+    }
+
+    if (error instanceof SignInPasswordError) {
+      return {
+        success: false,
+        fieldErrors: { password: error.message },
+      };
     }
 
     console.error(error);
-    return { success: false, error: new UknownError() };
+    return {
+      success: false,
+      error: { message: new UknownError().message },
+    };
   }
 };
 
-export const updatePassword = async (params: SignupParams) => {
+export const resetPassword = async (params: SignupParams) => {
   try {
-    const { success, error } = SignupSchema.safeParse(params);
-    if (!success) {
-      const formattedErrors = z.formatError(error);
+    const result = SignupSchema.safeParse(params);
+    if (!result.success) {
+      const formattedErrors = z.treeifyError(result.error);
       return {
         success: false,
-        errors: {
-          password: formattedErrors.password?._errors?.[0],
-          confirmPassword: formattedErrors.confirmPassword?._errors?.[0],
+        fieldErrors: {
+          password: formattedErrors.properties?.password?.errors[0],
         },
       };
     }
 
-    await verifyTokenOrThrow(params.email, params.otpCode);
+    const { email, otpCode } = params;
+    await verifyTokenOrThrow(email, otpCode);
     await updateUserPassword(params);
     redirect("/sign-in");
   } catch (error) {
@@ -147,17 +175,23 @@ export const updatePassword = async (params: SignupParams) => {
     }
 
     if (error instanceof TooManyRequests) {
-      return { success: false, error };
+      return {
+        success: false,
+        error: { message: error.message },
+      };
     }
 
     if (error instanceof InvalidToken || error instanceof ExpiredToken) {
       return {
         success: false,
-        error: { name: "root", message: "Session has expired" },
+        fieldErrors: { otpCode: error.message },
       };
     }
 
     console.error(error);
-    return { success: false, error: new UknownError() };
+    return {
+      success: false,
+      error: { message: new UknownError().message },
+    };
   }
 };

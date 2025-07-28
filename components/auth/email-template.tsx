@@ -1,10 +1,10 @@
-interface EmailProps {
+interface Props {
   title: string;
   subtitle: string;
   code: string;
 }
 
-const EmailTemplate = ({ title, subtitle, code }: EmailProps) => `
+const EmailTemplate = ({ title, subtitle, code }: Props) => `
   <table style="width: 600px; margin: 0 auto; max-width: 100%;">
     <tbody>
       <tr>
