@@ -1,16 +1,16 @@
 import NextAuth from "next-auth";
+import authConfig from "@/auth.config";
 import { NextResponse } from "next/server";
 
-const { auth } = NextAuth({ providers: [] });
+const authRoutes = ["/sign-in", "/sign-up", "/forgot-password", "/admin"];
+
+const { auth } = NextAuth(authConfig);
 
 export default auth((request) => {
   const { pathname } = request.nextUrl;
   const isLoggedIn = !!request.auth;
 
-  if (
-    isLoggedIn &&
-    (pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up"))
-  ) {
+  if (isLoggedIn && authRoutes.some((route) => pathname.startsWith(route))) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 

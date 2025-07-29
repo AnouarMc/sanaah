@@ -8,7 +8,7 @@ import { useState } from "react";
 type Step = "email" | "verification" | "set-new";
 
 const ForgotPassword = () => {
-  const [step, setStep] = useState<Step>("set-new");
+  const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
 
@@ -25,6 +25,8 @@ const ForgotPassword = () => {
       {step === "verification" && (
         <ResetPasswordVerification
           email={email}
+          setOtpCode={setOtpCode}
+          otpCode={otpCode}
           onSuccess={() => setStep("set-new")}
         />
       )}

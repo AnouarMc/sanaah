@@ -1,12 +1,14 @@
 "use client";
 
 import z from "zod";
+import toast from "react-hot-toast";
 import Input from "@/components/ui/input";
 import { PasswordSchema } from "@/schemas";
 import { FormEvent, useState } from "react";
 import Button from "@/components/ui/button";
-import AuthCard from "@/components/auth/auth-card";
 import { resetPassword } from "@/actions/user";
+import AuthCard from "@/components/auth/auth-card";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SetNewPassword = ({
   email,
@@ -30,10 +32,22 @@ const SetNewPassword = ({
       }
 
       setLoading(true);
-      const { success } = await resetPassword({ email, password, otpCode });
+      const { success, fieldErrors, error } = await resetPassword({
+        email,
+        password,
+        otpCode,
+      });
       if (!success) {
+        if (fieldErrors?.password) {
+          setError(fieldErrors.password);
+        } else if (error?.message) {
+          toast.error(error.message);
+        }
       }
     } catch (error) {
+      if (!isRedirectError(error)) {
+        toast.error("Something went wrong. Please try again later.");
+      }
     } finally {
       setLoading(false);
     }

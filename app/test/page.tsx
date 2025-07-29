@@ -1,28 +1,21 @@
 "use client";
 
-import { EmailSchema, SignupSchema } from "@/schemas";
-import z from "zod";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/input-otp";
 
-const page = () => {
+export default function InputOTPDemo() {
   return (
-    <button
-      onClick={() => {
-        const result = EmailSchema.safeParse("email");
-        if (!result.success) {
-          const tree1 = z.treeifyError(result.error);
-          debugger;
-        }
+    <InputOTP maxLength={6}>
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
 
-        const result2 = SignupSchema.safeParse({ email: "email" });
-        if (!result2.success) {
-          const tree2 = z.treeifyError(result2.error);
-          debugger;
-        }
-      }}
-    >
-      Click
-    </button>
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
   );
-};
-
-export default page;
+}

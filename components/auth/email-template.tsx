@@ -70,3 +70,27 @@ const EmailTemplate = ({ title, subtitle, code }: Props) => `
   </table>
 `;
 export default EmailTemplate;
+
+export const PasswordResetTemplate = ({ email }: { email: string }) => `
+  <table align="center" width="570" cellpadding="0" cellspacing="0" role="presentation" style="width:570px;margin:0 auto;padding:0;background-color:#ffffff">
+    <tbody>
+      <tr>
+        <td style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';font-size:16px;padding:15px">
+          <div>
+            <h1 style="margin:0;color:#1c1c1c;font-size:22px;font-weight:600">
+              Reset your password
+            </h1>
+            <br />
+            <p style="margin:0.4em 0 1.1875em;font-size:16px;line-height:1.625;color:#687076">
+              We've received a request to reset the password for the <strong>${process.env.NEXT_PUBLIC_APP_NAME}</strong> account associated with <a href="mailto:${email}" target="_blank">${email}</a>. Your account is linked to Google, so you can only sign in with the Google login option.
+              If you need to reset your password, you’ll need to do so directly through Google by following their password reset process.
+            </p>
+            <p style="margin:0.4em 0 1.1875em;font-size:16px;line-height:1.625;color:#687076">
+              If you didn't request a password reset, you can safely ignore this email.
+            </p>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+`;

@@ -68,9 +68,7 @@ export const signup = async (params: SignupParams) => {
     if (!result.success) {
       return {
         success: false,
-        fieldErrors: {
-          otpCode: z.treeifyError(result.error).errors,
-        },
+        fieldErrors: { otpCode: z.treeifyError(result.error).errors[0] },
       };
     }
 

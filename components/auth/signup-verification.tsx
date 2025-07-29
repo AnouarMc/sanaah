@@ -29,10 +29,10 @@ const SignupVerification = ({ email, password }: Props) => {
     setError("");
 
     try {
-      const validatedInput = OtpSchema.safeParse(otpCode);
-      if (!validatedInput.success) {
-        const formattedErrors = z.formatError(validatedInput.error);
-        setError(formattedErrors.password?._errors?.[0]);
+      const result = OtpSchema.safeParse(otpCode);
+      if (!result.success) {
+        const formattedErrors = z.treeifyError(result.error);
+        setError(formattedErrors.errors[0]);
         return;
       }
 

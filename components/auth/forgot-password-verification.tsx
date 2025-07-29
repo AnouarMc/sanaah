@@ -14,12 +14,18 @@ import VerificationCountdown from "@/components/auth/verification-countdown";
 import { verifyOTPCode } from "@/actions/verification";
 
 interface Props {
+  otpCode: string;
+  setOtpCode: (state: string) => void;
   email: string;
   onSuccess: () => void;
 }
 
-const ResetPasswordVerification = ({ email, onSuccess }: Props) => {
-  const [otpCode, setOtpCode] = useState("");
+const ResetPasswordVerification = ({
+  otpCode,
+  setOtpCode,
+  email,
+  onSuccess,
+}: Props) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -29,11 +35,11 @@ const ResetPasswordVerification = ({ email, onSuccess }: Props) => {
 
     try {
       const result = OtpSchema.safeParse(otpCode);
-      // if (!result.success) {
-      //   const formattedError = z.formatError(result.error);
-      //   setError(formattedError._errors?.[0]);
-      //   return;
-      // }
+      if (!result.success) {
+        const formattedError = z.formatError(result.error);
+        setError(formattedError._errors?.[0]);
+        return;
+      }
 
       setLoading(true);
       const { success, fieldErrors, error } = await verifyOTPCode(
