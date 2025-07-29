@@ -2,12 +2,12 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 const PRODUCT_CATEGORIES = [
-  { name: "Azilal Rugs" },
-  { name: "Zagora Ceramic Art" },
-  { name: "Boucherouite Rugs" },
-  { name: "Vintage Rugs" },
-  { name: "Floor Pillow Poufs" },
-  { name: "Funny Kids Rugs" },
+  { name: "Azilal Rugs", path: "azilal-rugs" },
+  { name: "Zagora Ceramic Art", path: "zagora-ceramic-art" },
+  { name: "Boucherouite Rugs", path: "boucherouite-rugs" },
+  { name: "Vintage Rugs", path: "vintage-rugs" },
+  { name: "Floor Pillow Poufs", path: "floor-pillow-poufs" },
+  { name: "Funny Kids Rugs", path: "funny-kids-rugs" },
 ];
 
 const PRODUCT_SIZES = [
@@ -70,7 +70,7 @@ async function main() {
     await prisma.category.upsert({
       where: { name: category.name },
       update: {},
-      create: { name: category.name },
+      create: { name: category.name, path: category.path },
     });
   }
 
