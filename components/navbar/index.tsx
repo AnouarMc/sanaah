@@ -19,7 +19,7 @@ const Navbar = async () => {
           <Link className="hover:underline" href="/shop">
             Shop
           </Link>
-          <div className="opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute top-full left-0 z-10 bg-background">
+          <div className="px-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute top-full -left-4 z-10 bg-background">
             <ul>
               {categories.map((category) => (
                 <li
