@@ -8,7 +8,7 @@ export default async function StoreLayout({
 }) {
   return (
     <>
-      <div className="min-h-screen px-6 md:px-14 pb-12">
+      <div className="max-w-7xl mx-auto min-h-screen px-6 md:px-14 pb-12">
         <Navbar />
         {children}
       </div>
