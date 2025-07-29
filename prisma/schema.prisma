@@ -81,25 +81,6 @@ model Order {
   createdAt DateTime @default(now())
 }
 
-model Product {
-  id             String   @id @default(uuid())
-  name           String
-  description    String
-  slug           String   @unique
-  price          Int
-  discountPrice  Int      @default(0)
-  deleted        Boolean  @default(false)
-  images         String[] @default([])
-  seoKeywords    String   @default("")
-  seoDescription String   @default("")
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-
-  availableColors   Color[]
-  productSizes      Size[]
-  productCategories Category[]
-}
-
 model Category {
   id        String    @id @default(uuid())
   name      String    @unique
@@ -109,19 +90,57 @@ model Category {
   products  Product[]
 }
 
+model Product {
+  id             String   @id @default(uuid())
+  name           String
+  description    String
+  slug           String   @unique
+  discountPrice  Int      @default(0)
+  deleted        Boolean  @default(false)
+  images         String[] @default([])
+  seoKeywords    String   @default("")
+  seoDescription String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  productVariants   ProductVariant[]
+  productCategories Category[]
+}
+
+model ProductVariant {
+  id            String  @id @default(uuid())
+  productId     String
+  colorId       String
+  sizeId        String
+  price         Int
+  discountPrice Int     @default(0)
+  stock         Int     @default(0)
+  sku           String? @unique
+
+  product   Product  @relation(fields: [productId], references: [id])
+  size      Size     @relation(fields: [sizeId], references: [id])
+  color     Color    @relation(fields: [colorId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, colorId, sizeId])
+}
+
 model Color {
-  id        String    @id @default(uuid())
-  name      String    @unique
+  id        String   @id @default(uuid())
+  name      String   @unique
   value     String
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  products  Product[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  productVariants ProductVariant[]
 }
 
 model Size {
-  id        String    @id @default(uuid())
-  name      String    @unique
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  products  Product[]
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  productVariants ProductVariant[]
 }
