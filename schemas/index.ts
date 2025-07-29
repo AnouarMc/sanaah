@@ -1,9 +1,8 @@
 import z from "zod";
 
-export const EmailSchema = z
-  .string()
-  .min(1, "Email is a required field")
-  .email("Email address must be a valid email address");
+export const EmailSchema = z.email(
+  "Email address must be a valid email address"
+);
 
 export const OtpSchema = z.string().min(6, "Enter code").max(6, "Invalid code");
 

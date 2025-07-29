@@ -7,9 +7,10 @@ interface Props {
   title: string;
   subtitle: string;
   children: React.ReactNode;
+  footer?: React.ReactNode;
 }
 
-const AuthCard = ({ title, subtitle, children }: Props) => {
+const AuthCard = ({ title, subtitle, children, footer }: Props) => {
   return (
     <div className="min-h-screen flex items-center">
       <div className="rounded-xl border border-black/20 bg-white w-[360px] max-w-full mx-auto shadow-xl">
@@ -26,6 +27,12 @@ const AuthCard = ({ title, subtitle, children }: Props) => {
         </div>
 
         {children}
+
+        {footer && (
+          <div className="bg-gray-100 text-sm text-center py-3 rounded-b-xl border-t border-gray-300">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );

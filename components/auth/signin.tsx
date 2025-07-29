@@ -23,6 +23,28 @@ const SignIn = () => {
   const [googleLoading, setGoogleLoading] = useState(false);
   const disabled = loading || googleLoading;
 
+  const [touched, setTouched] = useState<{ email: boolean; password: boolean }>(
+    {
+      email: false,
+      password: false,
+    }
+  );
+
+  const schema = SignupSchema.omit({ otpCode: true });
+
+  const validateField = (field: "email" | "password", value: string) => {
+    const result = schema.safeParse({ email, password, [field]: value });
+    if (!result.success) {
+      const formattedErrors = z.formatError(result.error);
+      setErrors((prev) => ({
+        ...prev,
+        [field]: formattedErrors[field]?._errors?.[0],
+      }));
+    } else {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrors({});
@@ -62,6 +84,17 @@ const SignIn = () => {
     <AuthCard
       title="Sign in to Sanaah"
       subtitle="Welcome back! Please sign in to continue"
+      footer={
+        <div className="text-sm text-gray-600 text-center">
+          Don't have an account?{" "}
+          <Link
+            href="/sign-up"
+            className="hover:underline text-primary font-medium"
+          >
+            Sign up
+          </Link>
+        </div>
+      }
     >
       <form onSubmit={(e) => onSubmit(e)} className="space-y-5 px-6 pb-6">
         <div className="flex flex-col justify-start">
@@ -74,7 +107,16 @@ const SignIn = () => {
             id="email"
             placeholder="Enter your email address"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (touched.email) {
+                validateField("email", e.target.value);
+              }
+            }}
+            onBlur={() => {
+              setTouched((prev) => ({ ...prev, email: true }));
+              validateField("email", email);
+            }}
             disabled={disabled}
             className="mt-2"
           />
@@ -105,7 +147,16 @@ const SignIn = () => {
             id="password"
             placeholder="Enter your password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (touched.password) {
+                validateField("password", e.target.value);
+              }
+            }}
+            onBlur={() => {
+              setTouched((prev) => ({ ...prev, password: true }));
+              validateField("password", password);
+            }}
             disabled={disabled}
             className="mt-2"
           />

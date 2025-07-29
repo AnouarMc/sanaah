@@ -16,14 +16,24 @@ interface Props {
 const ForgotPasswordEmail = ({ email, setEmail, onSuccess }: Props) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [touched, setTouched] = useState(false);
+
+  const validateEmail = () => {
+    const result = EmailSchema.safeParse(email);
+    if (!result.success) {
+      const error = z.treeifyError(result.error).errors[0];
+      setError(error);
+      return false;
+    } else {
+      setError("");
+      return true;
+    }
+  };
+
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError("");
     try {
-      const result = EmailSchema.safeParse(email);
-      if (!result.success) {
-        const formattedError = z.formatError(result.error);
-        setError(formattedError._errors?.[0]);
+      if (!validateEmail()) {
         return;
       }
 
@@ -59,7 +69,14 @@ const ForgotPasswordEmail = ({ email, setEmail, onSuccess }: Props) => {
             id="email"
             placeholder="Enter your email address"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (touched) validateEmail();
+            }}
+            onBlur={() => {
+              setTouched(true);
+              validateEmail();
+            }}
             disabled={loading}
             className="mt-2"
           />

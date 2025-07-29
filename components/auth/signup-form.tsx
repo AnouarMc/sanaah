@@ -1,4 +1,5 @@
 import z from "zod";
+import Link from "next/link";
 import toast from "react-hot-toast";
 import { SignupSchema } from "@/schemas";
 import Input from "@/components/ui/input";
@@ -29,7 +30,28 @@ export default function SignupForm({
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
     {}
   );
+  const [touched, setTouched] = useState<{ email: boolean; password: boolean }>(
+    {
+      email: false,
+      password: false,
+    }
+  );
+
   const disabled = loading || googleLoading;
+
+  const schema = SignupSchema.omit({ otpCode: true });
+  const validateField = (field: "email" | "password", value: string) => {
+    const result = schema.safeParse({ email, password, [field]: value });
+    if (!result.success) {
+      const formattedErrors = z.formatError(result.error);
+      setErrors((prev) => ({
+        ...prev,
+        [field]: formattedErrors[field]?._errors?.[0],
+      }));
+    } else {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -71,6 +93,17 @@ export default function SignupForm({
     <AuthCard
       title="Create your account"
       subtitle="Welcome! Please fill in the details to get started."
+      footer={
+        <div className="text-sm text-gray-600 text-center">
+          Already have an account?{" "}
+          <Link
+            href="/sign-in"
+            className="hover:underline text-primary font-medium"
+          >
+            Sign in
+          </Link>
+        </div>
+      }
     >
       <form onSubmit={onSubmit} className="space-y-5 px-6 pb-6">
         <div className="flex flex-col justify-start">
@@ -82,7 +115,16 @@ export default function SignupForm({
             id="email"
             placeholder="Enter your email address"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (touched.email) {
+                validateField("email", e.target.value);
+              }
+            }}
+            onBlur={() => {
+              setTouched((prev) => ({ ...prev, email: true }));
+              validateField("email", email);
+            }}
             disabled={disabled}
             className="mt-2"
           />
@@ -103,7 +145,16 @@ export default function SignupForm({
             id="password"
             placeholder="Enter your password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (touched.password) {
+                validateField("password", e.target.value);
+              }
+            }}
+            onBlur={() => {
+              setTouched((prev) => ({ ...prev, password: true }));
+              validateField("password", password);
+            }}
             disabled={disabled}
             className="mt-2"
           />
