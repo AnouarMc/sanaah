@@ -10,7 +10,7 @@ import crypto from "node:crypto";
 import authConfig from "@/auth.config";
 import { sendEmail } from "@/lib/email";
 import { getUserByEmail } from "@/db/user";
-import { tokenTTLInSeconds } from "@/constants";
+import { TOKEN_TTL_IN_SECONDS } from "@/constants";
 import { shouldRateLimit } from "@/lib/rate-limiter";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import Credentials from "next-auth/providers/credentials";
@@ -58,7 +58,7 @@ export const {
       id: "verification",
       name: "verification",
       type: "email",
-      maxAge: tokenTTLInSeconds,
+      maxAge: TOKEN_TTL_IN_SECONDS,
       async generateVerificationToken() {
         const token = crypto.randomInt(100_000, 1_000_000).toString();
         return token;

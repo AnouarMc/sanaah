@@ -7,7 +7,7 @@ const Navbar = async () => {
   const categories = await getCategories();
 
   return (
-    <nav className="flex h-20 items-center justify-between md:h-28 lg:h-36 text-xs uppercase">
+    <nav className="flex items-center justify-between h-28 lg:h-36 text-xs uppercase">
       <Link href="/">
         <Logo2 className="w-40" />
       </Link>
