@@ -1,14 +1,14 @@
 "use server";
 
 import {
-  UknownError,
+  UnknownError,
   ExpiredToken,
   InvalidToken,
   TooManyRequests,
   SignInEmailError,
   SignInPasswordError,
 } from "@/types";
-import z from "zod";
+import z, { success } from "zod";
 import { signIn } from "@/auth";
 import { redirect } from "next/navigation";
 import { EmailSchema, SignupSchema } from "@/schemas";
@@ -51,7 +51,7 @@ export const validateSignupParams = async (email: string, password: string) => {
     console.error(error);
     return {
       success: false,
-      error: { message: new UknownError().message },
+      error: { message: new UnknownError().message },
     };
   }
 };
@@ -79,7 +79,7 @@ export const signup = async (params: SignupParams) => {
       password: params.password,
       redirect: false,
     });
-    redirect("/");
+    return { success: true };
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;
@@ -102,7 +102,7 @@ export const signup = async (params: SignupParams) => {
     console.error(error);
     return {
       success: false,
-      error: { message: new UknownError().message },
+      error: { message: new UnknownError().message },
     };
   }
 };
@@ -111,11 +111,18 @@ export const signin = async (email: string, password: string) => {
   try {
     const { success } = EmailSchema.safeParse(email);
     if (!success) {
-      return { success: false, error: new UknownError() };
+      return {
+        success: false,
+        error: { message: new UnknownError().message },
+      };
     }
 
-    await signIn("credentials", { email, password, redirect: false });
-    redirect("/");
+    await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
+    return { success: true };
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;
@@ -145,7 +152,7 @@ export const signin = async (email: string, password: string) => {
     console.error(error);
     return {
       success: false,
-      error: { message: new UknownError().message },
+      error: { message: new UnknownError().message },
     };
   }
 };
@@ -189,7 +196,7 @@ export const resetPassword = async (params: SignupParams) => {
     console.error(error);
     return {
       success: false,
-      error: { message: new UknownError().message },
+      error: { message: new UnknownError().message },
     };
   }
 };

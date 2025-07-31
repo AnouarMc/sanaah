@@ -25,3 +25,14 @@ export const getProductBySlug = async (slug: string) => {
     },
   });
 };
+
+export const getProductVariantsByIds = async (variantIds: string[]) => {
+  return await prisma.productVariant.findMany({
+    include: { product: true, size: true, color: true },
+    where: {
+      id: {
+        in: variantIds,
+      },
+    },
+  });
+};

@@ -16,15 +16,3 @@ export const SignupSchema = z.object({
   password: PasswordSchema,
   otpCode: OtpSchema,
 });
-
-export const OrderProductSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  price: z.number(),
-  discountPrice: z.number(),
-  size: z.string(),
-  color: z.string(),
-  imageUrl: z.string(),
-  quantity: z.number(),
-});
-export type OrderProduct = z.infer<typeof OrderProductSchema>;

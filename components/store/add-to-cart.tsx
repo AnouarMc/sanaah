@@ -1,20 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { CartItem } from "@/types";
+import { useCart } from "@/hooks";
 import { Product } from "@/db/product";
 import Button from "@/components/ui/button";
-import { useCart } from "@/hooks";
 import { useRouter } from "next/navigation";
 import { compareCartProducts } from "@/lib/utils";
-import { OrderProduct } from "@/schemas";
 
 interface Props {
   product: NonNullable<Product>;
 }
 
-const AddToCart = ({
-  product: { id, name, images, productVariants },
-}: Props) => {
+const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
@@ -30,38 +28,40 @@ const AddToCart = ({
   );
 
   const router = useRouter();
-  const [, setCart] = useCart();
+
+  const [cartState, setCartState] = useCart();
+  const { items: cart } = cartState;
 
   const handleAddToCart = () => {
-    if (!selectedColor || !selectedSize || !selectedVariant) {
-      return;
+    if (!selectedColor || !selectedSize || !selectedVariant) return;
+
+    const newProduct: CartItem = {
+      id: selectedVariant.id,
+      name,
+      price: selectedVariant.price,
+      discountPrice: selectedVariant.discountPrice,
+      size: selectedSize,
+      color: selectedColor,
+      imageUrl: images[0],
+      quantity: 1,
+    };
+
+    const updatedItems = [...cart];
+    const existingProduct = updatedItems.find((p) =>
+      compareCartProducts(p, newProduct)
+    );
+
+    if (existingProduct) {
+      existingProduct.quantity += 1;
+    } else {
+      updatedItems.push(newProduct);
     }
 
-    setCart((prevState) => {
-      const newCart = [...prevState];
+    setCartState((prev) => ({
+      ...prev,
+      items: updatedItems,
+    }));
 
-      const newProduct = {
-        id,
-        name,
-        price: selectedVariant.price,
-        discountPrice: selectedVariant.discountPrice,
-        size: selectedSize,
-        color: selectedColor,
-        imageUrl: images[0],
-        quantity: 1,
-      } satisfies OrderProduct;
-
-      const existingProduct = newCart.find((p) =>
-        compareCartProducts(p, newProduct)
-      );
-
-      if (existingProduct) {
-        existingProduct.quantity += 1;
-      } else {
-        newCart.push(newProduct);
-      }
-      return newCart;
-    });
     router.push("/cart");
   };
 

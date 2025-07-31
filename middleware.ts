@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import authConfig from "@/auth.config";
 import { NextResponse } from "next/server";
 
-const authRoutes = ["/sign-in", "/sign-up", "/forgot-password", "/admin"];
+const authRoutes = ["/sign-in", "/sign-up", "/forgot-password"];
 
 const { auth } = NextAuth(authConfig);
 
@@ -23,9 +23,14 @@ export default auth((request) => {
 
 export const config = {
   matcher: [
-    // Skip Next.js internals and all static files, unless found in search params
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|avif|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|favicon.ico|sitemap.xml|robots.txt)).*)",
-    // Always run for API routes
-    "/(api|trpc)(.*)",
+    {
+      source:
+        "/((?!api|_next/static|_next/image|media|fonts|favicon.ico|favicon.png).*)",
+      missing: [{ type: "header", key: "next-action" }],
+    },
+    {
+      source: "/(api|trpc)(.*)",
+      missing: [{ type: "header", key: "next-action" }],
+    },
   ],
 };

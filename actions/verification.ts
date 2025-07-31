@@ -4,7 +4,7 @@ import {
   ExpiredToken,
   InvalidToken,
   TooManyRequests,
-  UknownError,
+  UnknownError,
 } from "@/types";
 import z from "zod";
 import { signIn } from "@/auth";
@@ -37,7 +37,7 @@ export const sendVerification = async (email: string) => {
     console.log(error);
     return {
       success: false,
-      error: { message: new UknownError().message },
+      error: { message: new UnknownError().message },
     };
   }
 };
@@ -74,7 +74,7 @@ export const verifyOTPCode = async (email: string, otpCode: string) => {
     console.error(error);
     return {
       success: false,
-      error: { message: new UknownError().message },
+      error: { message: new UnknownError().message },
     };
   }
 };

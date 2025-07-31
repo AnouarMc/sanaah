@@ -2,7 +2,9 @@
 
 import z from "zod";
 import Link from "next/link";
+import { useCart } from "@/hooks";
 import toast from "react-hot-toast";
+import getStripe from "@/lib/stripe";
 import { signin } from "@/actions/user";
 import { SignupSchema } from "@/schemas";
 import Input from "@/components/ui/input";
@@ -10,9 +12,15 @@ import { FormEvent, useState } from "react";
 import Button from "@/components/ui/button";
 import AuthCard from "@/components/auth/auth-card";
 import SignInSocial from "@/components/auth/signin-social";
+import { createCheckoutSession } from "@/actions/checkout";
+import { useRouter, useSearchParams } from "next/navigation";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 const SignIn = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [{ items: cart, delivery }] = useCart();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
@@ -63,17 +71,37 @@ const SignIn = () => {
 
       setLoading(true);
       const { success, fieldErrors, error } = await signin(email, password);
-      if (!success) {
+
+      if (success) {
+        const redirectToCheckout = searchParams.get("redirect") === "checkout";
+        if (redirectToCheckout) {
+          const { success, sessionId, error } = await createCheckoutSession({
+            cart: cart.map(({ id, quantity }) => ({ id, quantity })),
+            delivery,
+          });
+          if (!success) {
+            toast.error(error.message);
+          } else {
+            const stripe = await getStripe();
+            const { error } = await stripe!.redirectToCheckout({ sessionId });
+            if (error) {
+              throw error;
+            }
+          }
+        } else {
+          router.push("/");
+        }
+      } else {
         if (fieldErrors) {
-          console.log(JSON.stringify(fieldErrors));
           setErrors(fieldErrors);
         } else if (error) {
           toast.error(error.message);
         }
       }
     } catch (error) {
+      console.log(error);
       if (!isRedirectError(error)) {
-        toast.error("Something went wrong. Please try again later");
+        toast.error("Something went wrong. Please try again later.");
       }
     } finally {
       setLoading(false);
@@ -88,7 +116,10 @@ const SignIn = () => {
         <div className="text-sm text-gray-600 text-center">
           Don't have an account?{" "}
           <Link
-            href="/sign-up"
+            href={{
+              pathname: "/sign-up",
+              query: searchParams.toString(),
+            }}
             className="hover:underline text-primary font-medium"
           >
             Sign up
@@ -136,7 +167,10 @@ const SignIn = () => {
 
             <Link
               className="text-xs font-semibold text-primary cursor-pointer hover:underline"
-              href="/forgot-password"
+              href={{
+                pathname: "/forgot-password",
+                query: searchParams.toString(),
+              }}
             >
               Forgot password
             </Link>

@@ -4,31 +4,66 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/hooks";
 import toast from "react-hot-toast";
+import { Session } from "next-auth";
 import getStripe from "@/lib/stripe";
-import { OrderProduct } from "@/schemas";
-import { useEffect, useState } from "react";
 import Button from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { getDeliveryPrice } from "@/lib/utils";
+import { CartItem, DeliveryOption } from "@/types";
 import { createCheckoutSession } from "@/actions/checkout";
-import QuantitySelector from "./quantity-selector";
+import QuantitySelector from "@/components/store/quantity-selector";
 
-export type DeliveryOption = "standard" | "express";
-
-const Cart = () => {
+const Cart = ({ session }: { session: Session | null }) => {
   const [hasMounted, setHasMounted] = useState(false);
+  const router = useRouter();
 
-  const [cart, setCart] = useCart();
-  const [delivery, setDelivery] = useState<DeliveryOption>("standard");
+  const [loading, setLoading] = useState(false);
+  const [cartState, setCartState] = useCart();
+  const { items: cart, delivery } = cartState;
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
 
-  const removeProductFromCart = (product: OrderProduct) => {
-    setCart(cart.filter((p) => p.id !== product.id));
+  const setCartItems = (items: CartItem[]) =>
+    setCartState((prev) => ({ ...prev, items }));
+
+  const setDelivery = (option: DeliveryOption) =>
+    setCartState((prev) => ({ ...prev, delivery: option }));
+
+  const removeProductFromCart = (product: CartItem) => {
+    setCartItems(cart.filter((p) => p.id !== product.id));
   };
 
-  const handleCheckout = async () => {};
+  const handleCheckout = async () => {
+    try {
+      if (!session) {
+        router.push("/sign-in?redirect=checkout");
+        return;
+      }
+
+      setLoading(true);
+      const { success, sessionId, error } = await createCheckoutSession({
+        cart: cart.map(({ id, quantity }) => ({ id, quantity })),
+        delivery,
+      });
+
+      if (!success) {
+        toast.error(error.message);
+      } else {
+        const stripe = await getStripe();
+        const { error } = await stripe!.redirectToCheckout({ sessionId });
+        if (error) {
+          throw error;
+        }
+      }
+    } catch {
+      toast.error("Something went wrong. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (!hasMounted) return null;
 
@@ -78,8 +113,8 @@ const Cart = () => {
                   <QuantitySelector
                     quantity={product.quantity}
                     onChange={(newQty) => {
-                      setCart((prev) =>
-                        prev.map((p) =>
+                      setCartItems(
+                        cart.map((p) =>
                           p.id === product.id ? { ...p, quantity: newQty } : p
                         )
                       );
@@ -102,16 +137,14 @@ const Cart = () => {
             <h3 className="uppercase">Order overview</h3>
             <div className="space-y-4">
               <div className="grid grid-cols-[1fr_3fr] gap-24 items-center">
-                <span className="text-xs uppercase text-inherit whitespace-nowrap">
+                <span className="text-xs uppercase whitespace-nowrap">
                   {cart.length} {cart.length > 1 ? "items" : "item"}
                 </span>
-                <span className="text-right text-sm font-bold text-inherit">
-                  ${price}
-                </span>
+                <span className="text-right text-sm font-bold">${price}</span>
               </div>
 
               <div className="grid grid-cols-[1fr_3fr] gap-x-5 gap-y-2 items-center col-span-2">
-                <span className="text-xs uppercase text-inherit">delivery</span>
+                <span className="text-xs uppercase">delivery</span>
                 <div className="flex gap-8 place-self-end">
                   <span
                     onClick={() => setDelivery("standard")}
@@ -131,20 +164,25 @@ const Cart = () => {
                     Express
                   </span>
                 </div>
-                <span className="col-start-2 text-sm  justify-self-end font-bold uppercase text-inherit">
+                <span className="col-start-2 text-sm justify-self-end font-bold uppercase">
                   {`$${deliveryPrice}`}
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2">
-              <span className="text-xs uppercase text-inherit">total</span>
-              <span className="text-right text-sm font-bold text-inherit">
+              <span className="text-xs uppercase">total</span>
+              <span className="text-right text-sm font-bold">
                 ${price + deliveryPrice}
               </span>
             </div>
 
-            <Button className="rounded-none" onClick={() => handleCheckout()}>
+            <Button
+              loading={loading}
+              disabled={loading}
+              className="rounded-none"
+              onClick={() => handleCheckout()}
+            >
               Checkout
             </Button>
           </div>
@@ -158,7 +196,7 @@ export default Cart;
 
 const EmptyCart = () => {
   return (
-    <div className="flex flex-col items-center justify-center gap-20 h-[calc(100vh-5.5rem)] md:h-[calc(100vh-7.5rem)] lg:h-[calc(100vh-18rem)]">
+    <div className="flex flex-col items-center justify-center">
       <h1 className="uppercase">Your cart is empty</h1>
       <Link href="/shop/all">Continue Shopping</Link>
     </div>

@@ -1,6 +1,9 @@
-import { OrderProduct } from "@/schemas";
+import { CartState } from "@/types";
 import { useLocalStorage } from "usehooks-ts";
 
 export const useCart = () => {
-  return useLocalStorage<OrderProduct[]>("sanaah-cart", []);
+  return useLocalStorage<CartState>("sanaah-cart", {
+    items: [],
+    delivery: "standard",
+  });
 };

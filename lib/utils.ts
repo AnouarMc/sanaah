@@ -1,14 +1,13 @@
-import { OrderProduct } from "@/schemas";
 import { twMerge } from "tailwind-merge";
 import { clsx, type ClassValue } from "clsx";
-import { DeliveryOption } from "@/components/store/cart";
+import { CartItem, DeliveryOption } from "@/types";
 import { EXPRESS_DELIVERY_PRICE, STANDARD_DELIVERY_PRICE } from "@/constants";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function compareCartProducts(p1: OrderProduct, p2: OrderProduct) {
+export function compareCartProducts(p1: CartItem, p2: CartItem) {
   const { quantity: _, ...product1 } = p1;
   const { quantity: __, ...product2 } = p2;
   return JSON.stringify(product1) === JSON.stringify(product2);

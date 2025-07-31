@@ -8,6 +8,7 @@ import Button from "@/components/ui/button";
 import AuthCard from "@/components/auth/auth-card";
 import { validateSignupParams } from "@/actions/user";
 import SignInSocial from "@/components/auth/signin-social";
+import { useSearchParams } from "next/navigation";
 
 interface Props {
   email: string;
@@ -24,6 +25,8 @@ export default function SignupForm({
   setPassword,
   onSuccess,
 }: Props) {
+  const searchParams = useSearchParams();
+
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -97,7 +100,10 @@ export default function SignupForm({
         <div className="text-sm text-gray-600 text-center">
           Already have an account?{" "}
           <Link
-            href="/sign-in"
+            href={{
+              pathname: "/sign-in",
+              query: searchParams.toString(),
+            }}
             className="hover:underline text-primary font-medium"
           >
             Sign in

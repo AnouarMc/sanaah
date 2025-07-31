@@ -25,7 +25,25 @@ export class TooManyRequests extends AuthError {
   message = "Too many requests, try again later.";
 }
 
-export class UknownError extends Error {
-  static type = "UknownError";
+export class UnknownError extends Error {
+  static type = "UnknownError";
   message = "Something went wrong. Please try again later";
+}
+
+export type DeliveryOption = "standard" | "express";
+
+export interface CartItem {
+  id: string;
+  name: string;
+  price: number;
+  discountPrice: number;
+  size: string;
+  color: string;
+  imageUrl: string;
+  quantity: number;
+}
+
+export interface CartState {
+  items: CartItem[];
+  delivery: DeliveryOption;
 }
