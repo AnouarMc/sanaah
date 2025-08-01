@@ -21,8 +21,8 @@ export const createCheckoutSession = async ({
 }: CreateCheckoutProps) => {
   try {
     const user = (await auth())?.user;
-    if (!user?.email) {
-      throw new Error(`Error creating checkout session not authorizd`);
+    if (!user?.email || !user.id) {
+      throw new Error(`Error creating checkout session not authorized`);
     }
 
     const ids = cart.map((item) => item.id);
@@ -46,9 +46,10 @@ export const createCheckoutSession = async ({
       }
 
       return {
+        id: variant.id,
         name: variant.product.name,
         imageUrl: variant.product.images[0],
-        price: variant.discountPrice ?? variant.price,
+        price: variant.discountPrice || variant.price,
         size: variant.size.name,
         color: variant.color.name,
         quantity: cartItem.quantity,
@@ -57,24 +58,35 @@ export const createCheckoutSession = async ({
 
     const deliveryPrice = getDeliveryPrice(delivery);
     const session = await stripe.checkout.sessions.create({
+      metadata: {
+        userId: user.id,
+        cart: JSON.stringify(verifiedVariants.map((item) => item.id)),
+      },
       customer_email: user.email,
       mode: "payment",
       invoice_creation: { enabled: true },
       billing_address_collection: "required",
       phone_number_collection: { enabled: true },
-
-      line_items: verifiedVariants.map((variant) => ({
-        price_data: {
-          product_data: {
-            name: variant.name,
-            images: [variant.imageUrl],
-            description: `${variant.quantity} x ${variant.name}; Color: ${variant.color}, Size: ${variant.size}`,
+      line_items: verifiedVariants.map(
+        ({ name, color, size, imageUrl, quantity, price, id }) => ({
+          price_data: {
+            product_data: {
+              name,
+              images: [imageUrl],
+              description: `${quantity} x ${name}; Color: ${color}, Size: ${size}`,
+              metadata: {
+                color,
+                size,
+                imageUrl,
+                variantId: id,
+              },
+            },
+            currency: "usd",
+            unit_amount: price * 100,
           },
-          currency: "usd",
-          unit_amount: variant.price * 100,
-        },
-        quantity: variant.quantity,
-      })),
+          quantity,
+        })
+      ),
 
       shipping_options: [
         {

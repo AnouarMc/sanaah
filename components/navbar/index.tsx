@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCategories } from "@/db/category";
 import { Logo2 } from "@/components/icons/logo";
 import MobileNavbar from "@/components/navbar/mobile-navbar";
+import CartLink from "./cart-link";
 
 const Navbar = async () => {
   const categories = await getCategories();
@@ -41,9 +42,7 @@ const Navbar = async () => {
           Contact
         </Link>
 
-        <Link className="uppercase" href="/cart">
-          CART
-        </Link>
+        <CartLink />
       </div>
     </nav>
   );
