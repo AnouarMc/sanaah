@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getCategories } from "@/db/category";
 import { Logo2 } from "@/components/icons/logo";
+import CartLink from "@/components/navbar/cart-link";
 import MobileNavbar from "@/components/navbar/mobile-navbar";
-import CartLink from "./cart-link";
 
 const Navbar = async () => {
   const categories = await getCategories();
@@ -17,7 +17,7 @@ const Navbar = async () => {
 
       <div className="hidden md:flex items-center gap-10">
         <div className="group relative whitespace-nowrap">
-          <Link className="hover:underline" href="/shop">
+          <Link className="hover:underline" href="/shop/all">
             Shop
           </Link>
           <div className="px-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute top-full -left-4 z-10 bg-background">

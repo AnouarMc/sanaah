@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import Logo from "@/components/icons/logo";
-import { ChevronRight, X } from "lucide-react";
 import { Category } from "@prisma/client";
+import Logo from "@/components/icons/logo";
+import { useEffect, useState } from "react";
+import { ChevronRight, X } from "lucide-react";
+import CartLink from "@/components/navbar/cart-link";
 
 const MobileNavbar = ({
   categories,
@@ -34,9 +35,7 @@ const MobileNavbar = ({
       >
         Menu
       </button>
-      <Link className=" uppercase" href="/cart">
-        CART
-      </Link>
+      <CartLink />
 
       {isOpen && (
         <div className="fixed inset-0 bg-white px-6">
