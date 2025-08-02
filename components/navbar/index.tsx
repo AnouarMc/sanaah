@@ -3,8 +3,11 @@ import { getCategories } from "@/db/category";
 import { Logo2 } from "@/components/icons/logo";
 import CartLink from "@/components/navbar/cart-link";
 import MobileNavbar from "@/components/navbar/mobile-navbar";
+import UserButton from "./user-button";
+import { auth } from "@/auth";
 
 const Navbar = async () => {
+  const user = (await auth())?.user;
   const categories = await getCategories();
 
   return (
@@ -13,19 +16,19 @@ const Navbar = async () => {
         <Logo2 className="w-40" />
       </Link>
 
-      <MobileNavbar categories={categories} />
+      <MobileNavbar categories={categories} user={user} />
 
       <div className="hidden md:flex items-center gap-10">
         <div className="group relative whitespace-nowrap">
           <Link className="hover:underline" href="/shop/all">
             Shop
           </Link>
-          <div className="px-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute top-full -left-4 z-10 bg-background">
-            <ul>
+          <div className="opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute top-full -left-4 z-10">
+            <ul className="bg-[#f8f6f1] shadow-md space-y-4 p-4 mt-4">
               {categories.map((category) => (
                 <li
                   key={category.path}
-                  className="transition-color hover:text-gray-600 relative my-4"
+                  className="transition-color hover:text-gray-600 relative"
                 >
                   <Link href={`/shop/${category.path}`}>{category.name}</Link>
                 </li>
@@ -43,6 +46,8 @@ const Navbar = async () => {
         </Link>
 
         <CartLink />
+
+        <UserButton user={user} />
       </div>
     </nav>
   );

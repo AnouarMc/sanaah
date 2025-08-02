@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { User } from "next-auth";
 import { Category } from "@prisma/client";
 import Logo from "@/components/icons/logo";
 import { useEffect, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import CartLink from "@/components/navbar/cart-link";
+import UserButton from "@/components/navbar/user-button";
 
-const MobileNavbar = ({
-  categories,
-}: {
+interface Props {
   categories: Omit<Category, "createdAt" | "updatedAt" | "id">[];
-}) => {
+  user?: User;
+}
+
+const MobileNavbar = ({ categories, user }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [submenuOpen, setSubmenuOpen] = useState(false);
 
@@ -35,7 +38,10 @@ const MobileNavbar = ({
       >
         Menu
       </button>
+
       <CartLink />
+
+      <UserButton user={user} />
 
       {isOpen && (
         <div className="fixed inset-0 bg-background px-6 z-50">
