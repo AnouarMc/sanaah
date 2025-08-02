@@ -9,7 +9,7 @@ const Button = ({ className, loading, children, ...props }: ButtonProps) => {
   return (
     <button
       className={cn(
-        "flex justify-center items-center cursor-pointer rounded-md text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 bg-primary hover:bg-primary/95 transition text-white h-9 px-4 py-2 w-full",
+        "flex justify-center items-center cursor-pointer text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 bg-primary hover:bg-primary/95 transition text-white h-9 px-4 py-2 w-full",
         className
       )}
       {...props}

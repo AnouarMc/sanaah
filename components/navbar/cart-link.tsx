@@ -2,14 +2,20 @@
 
 import Link from "next/link";
 import { useCart } from "@/hooks";
+import { useEffect, useState } from "react";
 
 const CartLink = () => {
   const [cart] = useCart();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <Link className="relative uppercase" href="/cart">
       CART
-      {cart.items.length > 0 && (
+      {cart.items.length > 0 && mounted && (
         <div className="size-1.5 bg-primary rounded-full absolute left-full -top-0.5" />
       )}
     </Link>
