@@ -107,7 +107,7 @@ const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
           {selectedVariant ? `$${selectedVariant.price}` : "--"}
         </div>
         <Button
-          className="rounded-none w-48"
+          className="w-48"
           disabled={!selectedVariant}
           onClick={() => handleAddToCart()}
         >

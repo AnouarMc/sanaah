@@ -43,10 +43,10 @@ const SignIn = () => {
   const validateField = (field: "email" | "password", value: string) => {
     const result = schema.safeParse({ email, password, [field]: value });
     if (!result.success) {
-      const formattedErrors = z.formatError(result.error);
+      const errors = z.treeifyError(result.error);
       setErrors((prev) => ({
         ...prev,
-        [field]: formattedErrors[field]?._errors?.[0],
+        [field]: errors.properties?.[field]?.errors[0],
       }));
     } else {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -61,10 +61,10 @@ const SignIn = () => {
       const schema = SignupSchema.omit({ otpCode: true });
       const result = schema.safeParse({ email, password });
       if (!result.success) {
-        const formattedErrors = z.formatError(result.error);
+        const errors = z.treeifyError(result.error);
         setErrors({
-          email: formattedErrors.email?._errors?.[0],
-          password: formattedErrors.password?._errors?.[0],
+          email: errors.properties?.email?.errors[0],
+          password: errors.properties?.password?.errors[0],
         });
         return;
       }

@@ -8,13 +8,13 @@ import {
   SignInEmailError,
   SignInPasswordError,
 } from "@/types";
-import z, { success } from "zod";
+import z from "zod";
 import { signIn } from "@/auth";
 import { redirect } from "next/navigation";
 import { EmailSchema, SignupSchema } from "@/schemas";
 import { verifyTokenOrThrow } from "@/db/verification";
-import { createUser, getUserByEmail, updateUserPassword } from "@/db/user";
 import { sendVerification } from "@/actions/verification";
+import { createUser, getUserByEmail, updateUserPassword } from "@/db/user";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 export const validateSignupParams = async (email: string, password: string) => {
@@ -25,12 +25,12 @@ export const validateSignupParams = async (email: string, password: string) => {
       password,
     });
     if (!success) {
-      const formattedErrors = z.formatError(error);
+      const errors = z.treeifyError(error);
       return {
         success: false,
         fieldErrors: {
-          email: formattedErrors.email?._errors?.[0],
-          password: formattedErrors.password?._errors?.[0],
+          email: errors.properties?.email?.errors?.[0],
+          password: errors.properties?.password?.errors?.[0],
         },
       };
     }
@@ -157,7 +157,10 @@ export const signin = async (email: string, password: string) => {
   }
 };
 
-export const resetPassword = async (params: SignupParams) => {
+export const resetPassword = async (
+  params: SignupParams,
+  redirecToCheckout = false
+) => {
   try {
     const result = SignupSchema.safeParse(params);
     if (!result.success) {
@@ -173,7 +176,8 @@ export const resetPassword = async (params: SignupParams) => {
     const { email, otpCode } = params;
     await verifyTokenOrThrow(email, otpCode);
     await updateUserPassword(params);
-    redirect("/sign-in");
+    const searchParams = redirecToCheckout ? "?redirect=checkout" : "";
+    redirect(`/sign-in${searchParams}`);
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;

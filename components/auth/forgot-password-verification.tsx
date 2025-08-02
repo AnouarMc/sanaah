@@ -36,8 +36,8 @@ const ResetPasswordVerification = ({
     try {
       const result = OtpSchema.safeParse(otpCode);
       if (!result.success) {
-        const formattedError = z.formatError(result.error);
-        setError(formattedError._errors?.[0]);
+        const error = z.treeifyError(result.error);
+        setError(error.errors?.[0]);
         return;
       }
 
@@ -53,7 +53,7 @@ const ResetPasswordVerification = ({
       } else if (error?.message) {
         toast.error(error.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again later");
     } finally {
       setLoading(false);

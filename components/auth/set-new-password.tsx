@@ -7,16 +7,18 @@ import { PasswordSchema } from "@/schemas";
 import { FormEvent, useState } from "react";
 import Button from "@/components/ui/button";
 import { resetPassword } from "@/actions/user";
+import { useSearchParams } from "next/navigation";
 import AuthCard from "@/components/auth/auth-card";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
-const SetNewPassword = ({
-  email,
-  otpCode,
-}: {
+interface Props {
   email: string;
   otpCode: string;
-}) => {
+}
+
+const SetNewPassword = ({ email, otpCode }: Props) => {
+  const searchParams = useSearchParams();
+
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,11 +34,14 @@ const SetNewPassword = ({
       }
 
       setLoading(true);
-      const { success, fieldErrors, error } = await resetPassword({
-        email,
-        password,
-        otpCode,
-      });
+      const { success, fieldErrors, error } = await resetPassword(
+        {
+          email,
+          password,
+          otpCode,
+        },
+        searchParams.get("redirect") === "checkout"
+      );
       if (!success) {
         if (fieldErrors?.password) {
           setError(fieldErrors.password);

@@ -180,7 +180,6 @@ const Cart = ({ session }: { session: Session | null }) => {
             <Button
               loading={loading}
               disabled={loading}
-              className="rounded-none"
               onClick={() => handleCheckout()}
             >
               Checkout

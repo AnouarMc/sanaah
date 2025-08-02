@@ -4,6 +4,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
+import { useCart } from "@/hooks";
 import toast from "react-hot-toast";
 import { OtpSchema } from "@/schemas";
 import { signup } from "@/actions/user";
@@ -11,8 +12,11 @@ import Button from "@/components/ui/button";
 import { FormEvent, useState } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import AuthCard from "@/components/auth/auth-card";
+import { useRouter, useSearchParams } from "next/navigation";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import VerificationCountdown from "@/components/auth/verification-countdown";
+import { createCheckoutSession } from "@/actions/checkout";
+import getStripe from "@/lib/stripe";
 
 interface Props {
   email: string;
@@ -20,6 +24,10 @@ interface Props {
 }
 
 const SignupVerification = ({ email, password }: Props) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [{ items: cart, delivery }] = useCart();
+
   const [otpCode, setOtpCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -42,6 +50,26 @@ const SignupVerification = ({ email, password }: Props) => {
         password,
         otpCode,
       });
+      if (success) {
+        const redirectToCheckout = searchParams.get("redirect") === "checkout";
+        if (redirectToCheckout) {
+          const { success, sessionId, error } = await createCheckoutSession({
+            cart: cart.map(({ id, quantity }) => ({ id, quantity })),
+            delivery,
+          });
+          if (!success) {
+            toast.error(error.message);
+          } else {
+            const stripe = await getStripe();
+            const { error } = await stripe!.redirectToCheckout({ sessionId });
+            if (error) {
+              throw error;
+            }
+          }
+        } else {
+          router.push("/");
+        }
+      }
       if (!success) {
         if (fieldErrors?.otpCode) {
           setError(fieldErrors.otpCode);
