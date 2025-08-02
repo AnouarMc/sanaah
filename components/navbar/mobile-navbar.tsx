@@ -38,9 +38,9 @@ const MobileNavbar = ({
       <CartLink />
 
       {isOpen && (
-        <div className="fixed inset-0 bg-white px-6">
+        <div className="fixed inset-0 bg-background px-6 z-50">
           <div className="flex justify-between items-center h-20">
-            <Link href="/" onClick={() => setIsOpen(false)}>
+            <Link href="/" onClick={closeMenu}>
               <Logo className="md:h-5 md:w-28" />
             </Link>
 
@@ -84,7 +84,7 @@ const MobileNavbar = ({
                       key={category.path}
                       className="transition-color hover:text-gray-600 relative tracking-wide"
                     >
-                      <Link href={`/shop/${category.path}`}>
+                      <Link href={`/shop/${category.path}`} onClick={closeMenu}>
                         {category.name}
                       </Link>
                     </li>
