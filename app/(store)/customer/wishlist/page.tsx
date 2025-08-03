@@ -1,3 +1,10 @@
+import Link from "next/link";
+
 export default function WishlistPage() {
-  return "Wishlist";
+  return (
+    <div>
+      <Link href="/customer">Back</Link>
+      <div>Wishlist</div>
+    </div>
+  );
 }

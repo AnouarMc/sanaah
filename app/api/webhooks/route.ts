@@ -1,7 +1,6 @@
 import Stripe from "stripe";
 import { createOrder } from "@/db/order";
 import { NextResponse } from "next/server";
-import { Prisma } from "@prisma/client";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: "2025-06-30.basil",
@@ -52,7 +51,6 @@ export async function POST(request: Request) {
         }
 
         return {
-          variantId,
           name: item.description || "",
           imageUrl: productMeta.imageUrl || "",
           color: productMeta.color || "",

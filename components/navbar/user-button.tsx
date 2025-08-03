@@ -4,7 +4,7 @@ import Link from "next/link";
 import { User } from "next-auth";
 import { useOnClickOutside } from "usehooks-ts";
 import { RefObject, useRef, useState } from "react";
-import { Heart, Package, UserRound } from "lucide-react";
+import { Heart, Package, UserRound, UserRoundCheck } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 const UserButton = ({ user }: { user?: User }) => {
@@ -24,7 +24,7 @@ const UserButton = ({ user }: { user?: User }) => {
     <div>
       <div className="hidden md:block relative" ref={dropdownRef}>
         <button className="cursor-pointer" onClick={() => setOpen(!open)}>
-          <UserRound size={18} />
+          {user ? <UserRoundCheck size={18} /> : <UserRound size={18} />}
         </button>
 
         {open && (
@@ -80,8 +80,8 @@ const UserButton = ({ user }: { user?: User }) => {
       </div>
 
       <div className="md:hidden">
-        <Link href="/customer/account">
-          <UserRound size={18} />
+        <Link href="/customer">
+          {user ? <UserRoundCheck size={18} /> : <UserRound size={18} />}
         </Link>
       </div>
     </div>
