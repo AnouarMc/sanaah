@@ -41,7 +41,7 @@ export async function getProducts(category?: string) {
   const isAll = !category || category.toLowerCase() === "all";
   return await prisma.product.findMany({
     where: {
-      deleted: false,
+      archived: false,
       ...(isAll
         ? {}
         : {
@@ -52,9 +52,45 @@ export async function getProducts(category?: string) {
     },
     include: {
       productVariants: {
-        include: { color: true },
+        include: { color: true, size: true },
       },
     },
     orderBy: { createdAt: "desc" },
   });
 }
+
+export type ProductWithMeta = Awaited<
+  ReturnType<typeof getAdminProducts>
+>[number];
+export async function getAdminProducts() {
+  const products = await prisma.product.findMany({
+    include: {
+      productVariants: true,
+      productCategories: {
+        include: { products: true },
+      },
+    },
+  });
+
+  return products.map((product) => {
+    const inventory = product.productVariants.reduce(
+      (sum, variant) => sum + variant.stock,
+      0
+    );
+
+    return {
+      id: product.id,
+      name: product.name,
+      images: product.images,
+      status: product.archived ? "Archived" : "Active",
+      inventory,
+      category: product.productCategories[0]?.name,
+    };
+  });
+}
+
+export const removeProduct = async (productId: string) => {
+  await prisma.product.delete({
+    where: { id: productId },
+  });
+};

@@ -73,9 +73,12 @@ export const {
     },
   ],
   callbacks: {
-    async jwt({ token, session, trigger }) {
+    async jwt({ token, session, user, trigger }) {
       if (trigger === "update") {
         return { ...token, ...session.user };
+      }
+      if (user) {
+        token.role = user.role;
       }
       return token;
     },
@@ -83,6 +86,7 @@ export const {
     async session({ session, token }) {
       if (token.sub) {
         session.user.id = token.sub;
+        session.user.role = token.role;
       }
       return session;
     },
