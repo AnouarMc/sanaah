@@ -12,10 +12,12 @@ export default async function OrdersPage() {
   return (
     <div>
       <div className="md:hidden">
-        <Link href="/customer" className="flex gap-2 items-center">
-          <ArrowLeft size={18} /> <span>Your Orders</span>
-        </Link>
-
+        <div className="flex gap-2 items-center">
+          <Link href="/customer">
+            <ArrowLeft size={18} />
+          </Link>
+          <span>Your Orders</span>
+        </div>
         <div className="space-y-4 mt-4">
           {orderItems.length === 0 ? (
             <p>No orders found.</p>
@@ -44,7 +46,7 @@ export default async function OrdersPage() {
 
 const OrderItem = ({ item }: { item: OrderItem }) => {
   return (
-    <div className="border border-gray-300 p-4 rounded-md">
+    <div className="border border-gray-300 p-4">
       <article className="flex gap-4">
         <div>
           <Image
@@ -52,7 +54,7 @@ const OrderItem = ({ item }: { item: OrderItem }) => {
             width={96}
             height={96}
             alt={item.name}
-            className="object-cover rounded aspect-square min-w-24 w-24"
+            className="object-cover aspect-square min-w-24 w-24"
           />
         </div>
         <div className="flex flex-col justify-between">
@@ -68,15 +70,12 @@ const OrderItem = ({ item }: { item: OrderItem }) => {
 
           <div>
             <span
-              className={cn(
-                "text-white font-medium text-xs px-1 py-0.5 rounded-sm",
-                {
-                  "bg-amber-600": item.order.status === OrderStatus.PENDING,
-                  "bg-green-600": item.order.status === OrderStatus.SHIPPED,
-                  "bg-red-600": item.order.status === OrderStatus.CANCELED,
-                  "bg-blue-600": item.order.status === OrderStatus.REFUNDED,
-                }
-              )}
+              className={cn("text-white font-medium text-xs px-1 py-0.5", {
+                "bg-amber-600": item.order.status === OrderStatus.PENDING,
+                "bg-green-600": item.order.status === OrderStatus.SHIPPED,
+                "bg-red-600": item.order.status === OrderStatus.CANCELED,
+                "bg-blue-600": item.order.status === OrderStatus.REFUNDED,
+              })}
             >
               {item.order.status}
             </span>

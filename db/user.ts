@@ -17,10 +17,28 @@ export const createUser = async ({ email, password }: SignupParams) => {
   });
 };
 
-export const updateUserPassword = async ({ email, password }: SignupParams) => {
+export const removeUser = async (userId: string) => {
+  await prisma.user.delete({
+    where: {
+      id: userId,
+    },
+  });
+};
+
+export const updateUserPassword = async ({
+  email,
+  password,
+}: Omit<SignupParams, "otpCode">) => {
   const hashed = await bcrypt.hash(password, 10);
   return await prisma.user.update({
     data: { password: hashed },
     where: { email },
+  });
+};
+
+export const updateUserName = async (userId: string, name: string) => {
+  await prisma.user.update({
+    data: { name },
+    where: { id: userId },
   });
 };

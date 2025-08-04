@@ -73,6 +73,13 @@ export const {
     },
   ],
   callbacks: {
+    async jwt({ token, session, trigger }) {
+      if (trigger === "update") {
+        return { ...token, ...session.user };
+      }
+      return token;
+    },
+
     async session({ session, token }) {
       if (token.sub) {
         session.user.id = token.sub;

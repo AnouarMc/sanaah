@@ -56,14 +56,6 @@ const UserButton = ({ user }: { user?: User }) => {
               <Package size={16} />
               Orders
             </Link>
-            <Link
-              href="/customer/wishlist"
-              className="flex gap-2 items-center hover:bg-gray-200 px-4 py-2 transition"
-              onClick={() => setOpen(false)}
-            >
-              <Heart size={18} />
-              Wishlist
-            </Link>
 
             {user && (
               <div className="p-2 w-full flex justify-center border-t border-gray-300">
