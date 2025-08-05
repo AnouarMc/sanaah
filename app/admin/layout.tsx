@@ -53,6 +53,29 @@ export default function AdminLayout({
           >
             <Package size={16} /> Orders
           </Link>
+          <Link
+            href="/admin/categories"
+            className="flex items-center gap-2"
+            onClick={() => setOpen(false)}
+          >
+            <Package size={16} /> Categories
+          </Link>
+
+          <Link
+            href="/admin/colors"
+            className="flex items-center gap-2"
+            onClick={() => setOpen(false)}
+          >
+            <Package size={16} /> Colors
+          </Link>
+
+          <Link
+            href="/admin/sizes"
+            className="flex items-center gap-2"
+            onClick={() => setOpen(false)}
+          >
+            <Package size={16} /> Sizes
+          </Link>
         </div>
       </div>
 

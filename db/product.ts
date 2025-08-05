@@ -62,13 +62,12 @@ export async function getProducts(category?: string) {
 export type ProductWithMeta = Awaited<
   ReturnType<typeof getAdminProducts>
 >[number];
+
 export async function getAdminProducts() {
   const products = await prisma.product.findMany({
     include: {
       productVariants: true,
-      productCategories: {
-        include: { products: true },
-      },
+      category: true,
     },
   });
 
@@ -84,7 +83,7 @@ export async function getAdminProducts() {
       images: product.images,
       status: product.archived ? "Archived" : "Active",
       inventory,
-      category: product.productCategories[0]?.name,
+      category: product.category.name,
     };
   });
 }

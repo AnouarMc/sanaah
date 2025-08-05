@@ -1,4 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { Category, Color, Size } from "@prisma/client";
+
+// prisma/seed.js
+const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 
 const PRODUCT_CATEGORIES = [
@@ -39,7 +42,7 @@ const PRODUCTS = [
     ],
     productCategories: ["Boucherouite Rugs"],
     productSizes: ["Small (about 150x100cm)", "Medium (about 250x150cm)"],
-    productColors: ["beige", "gray"], // you can customize
+    productColors: ["beige", "gray"],
   },
   {
     name: "Handmade Azilal Rug, 240 x 145 cm, AZO-503",
@@ -60,88 +63,108 @@ const PRODUCTS = [
 ];
 
 async function main() {
-  // categories
-  for (const category of PRODUCT_CATEGORIES) {
+  for (const c of PRODUCT_CATEGORIES) {
     await prisma.category.upsert({
-      where: { name: category.name },
+      where: { name: c.name },
       update: {},
-      create: { name: category.name, path: category.path },
+      create: { name: c.name, path: c.path },
     });
   }
 
-  // sizes
-  for (const size of PRODUCT_SIZES) {
+  for (const s of PRODUCT_SIZES) {
     await prisma.size.upsert({
-      where: { name: size.name },
+      where: { name: s.name },
       update: {},
-      create: { name: size.name },
+      create: { name: s.name },
     });
   }
 
-  // colors
-  for (const color of PRODUCT_COLORS) {
+  for (const col of PRODUCT_COLORS) {
     await prisma.color.upsert({
-      where: { name: color.name },
+      where: { name: col.name },
       update: {},
-      create: {
-        name: color.name,
-        value: color.value,
-      },
+      create: { name: col.name, value: col.value },
     });
   }
 
   const sizeMap = Object.fromEntries(
-    (await prisma.size.findMany()).map((s) => [s.name, s.id])
+    (await prisma.size.findMany()).map((s: Size) => [s.name, s.id])
   );
-
   const colorMap = Object.fromEntries(
-    (await prisma.color.findMany()).map((c) => [c.name, c.id])
+    (await prisma.color.findMany()).map((c: Color) => [c.name, c.id])
+  );
+  const categoryMap = Object.fromEntries(
+    (await prisma.category.findMany()).map((c: Category) => [c.name, c.id])
   );
 
-  for (const product of PRODUCTS) {
+  for (const p of PRODUCTS) {
+    const categoryName =
+      Array.isArray(p.productCategories) && p.productCategories.length > 0
+        ? p.productCategories[0]
+        : null;
+
+    if (!categoryName || !categoryMap[categoryName]) {
+      console.warn(
+        `Skipping product "${p.name}" because category "${categoryName}" not found.`
+      );
+      continue;
+    }
+
     const createdProduct = await prisma.product.create({
       data: {
-        name: product.name,
-        description: product.description,
-        slug: product.slug,
-        discountPrice: product.discountPrice,
-        deleted: false,
-        images: product.images,
-        seoKeywords: product.seoKeywords,
-        seoDescription: product.seoDescription,
-        productCategories: {
-          connect: product.productCategories.map((name) => ({ name })),
-        },
+        name: p.name,
+        description: p.description,
+        slug: p.slug,
+        discountPrice: p.discountPrice ?? 0,
+        archived: false,
+        images: p.images || [],
+        seoKeywords: p.seoKeywords ?? "",
+        seoDescription: p.seoDescription ?? "",
+        category: { connect: { id: categoryMap[categoryName] } },
       },
     });
 
-    for (const sizeName of product.productSizes) {
-      for (const colorName of product.productColors) {
+    for (const sizeName of p.productSizes || []) {
+      for (const colorName of p.productColors || []) {
+        const sizeId = sizeMap[sizeName];
+        const colorId = colorMap[colorName];
+
+        if (!sizeId) {
+          console.warn(
+            `Size "${sizeName}" not found for product "${p.name}". Skipping variant.`
+          );
+          continue;
+        }
+        if (!colorId) {
+          console.warn(
+            `Color "${colorName}" not found for product "${p.name}". Skipping variant.`
+          );
+          continue;
+        }
+
         await prisma.productVariant.create({
           data: {
             productId: createdProduct.id,
-            sizeId: sizeMap[sizeName],
-            colorId: colorMap[colorName],
-            price: product.price,
-            discountPrice: product.discountPrice,
+            sizeId,
+            colorId,
+            price: p.price,
+            discountPrice: p.discountPrice ?? 0,
             stock: 5,
-            sku: `${createdProduct.slug}-${sizeName}-${colorName}`.replace(
-              /\s+/g,
-              "-"
-            ),
           },
         });
       }
     }
   }
 
-  // featured products
-  const featured = await prisma.product.findMany({ take: 2 });
-  for (const product of featured) {
+  const featured = await prisma.product.findMany({
+    take: 2,
+    orderBy: { createdAt: "desc" },
+  });
+  for (const prod of featured) {
     await prisma.featuredProducts.upsert({
-      where: { path: product.slug },
-      update: { image: product.images[0] },
-      create: { path: product.slug, image: product.images[0] },
+      where: { path: prod.slug },
+      update: { image: prod.images?.[0] ?? "" },
+      create: { path: prod.slug, image: prod.images?.[0] ?? "" },
     });
   }
 }

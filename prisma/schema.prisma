@@ -126,12 +126,13 @@ model Product {
   images         String[] @default([])
   seoKeywords    String   @default("")
   seoDescription String   @default("")
+  categoryId     String
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  productVariants   ProductVariant[]
-  productCategories Category[]
+  category        Category         @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  productVariants ProductVariant[]
 }
 
 model ProductVariant {
