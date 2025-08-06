@@ -41,15 +41,23 @@ export const createCategory = async (category: Prisma.CategoryCreateInput) => {
   });
 };
 
+export const updateCategory = async (category: Prisma.CategoryCreateInput) => {
+  await prisma.category.update({
+    data: category,
+    where: { id: category.id },
+  });
+};
+
 export const getCategory = async ({
+  id,
   name,
   slug,
 }: Prisma.CategoryCreateInput) => {
   const existing = await prisma.category.findFirst({
     where: {
-      OR: [{ name }, { slug }],
+      OR: [{ id }, { name }, { slug }],
     },
-    select: { name: true, slug: true },
+    select: { id: true, name: true, slug: true },
   });
   return existing;
 };

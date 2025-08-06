@@ -35,7 +35,7 @@ export default function AdminProducts({
           <h1 className="text-xl font-semibold text-gray-900">Products</h1>
         </div>
         <Link
-          href="/admin/products/new"
+          href="/admin/products/add"
           className="bg-primary text-white px-4 py-2 font-medium"
         >
           Add product

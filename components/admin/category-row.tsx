@@ -60,7 +60,7 @@ const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
               {dropdownOpen && (
                 <div className="absolute right-0 top-full mt-2 w-40 bg-white border border-gray-200 rounded shadow-md z-10">
                   <Link
-                    href={`/admin/categories/${category.id}`}
+                    href={`/admin/categories/${category.id}/edit`}
                     className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                   >
                     Edit

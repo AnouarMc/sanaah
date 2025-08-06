@@ -23,7 +23,7 @@ export default async function CategoriesPage() {
           <h1 className="text-xl font-semibold text-gray-900">Categories</h1>
         </div>
         <Link
-          href="/admin/categories/new"
+          href="/admin/categories/add"
           className="bg-primary text-white px-4 py-2 font-medium rounded"
         >
           Add category
