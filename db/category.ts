@@ -1,12 +1,13 @@
 import "server-only";
 
 import { prisma } from "@/db";
+import { Prisma } from "@prisma/client";
 
 export const getCategories = async () => {
   return await prisma.category.findMany({
     select: {
       name: true,
-      path: true,
+      slug: true,
     },
   });
 };
@@ -19,7 +20,7 @@ export const getAdminCategories = async () => {
     select: {
       id: true,
       name: true,
-      path: true,
+      slug: true,
       _count: {
         select: { products: true },
       },
@@ -32,4 +33,23 @@ export const removeCategory = async (categoryId: string) => {
   await prisma.category.delete({
     where: { id: categoryId },
   });
+};
+
+export const createCategory = async (category: Prisma.CategoryCreateInput) => {
+  await prisma.category.create({
+    data: category,
+  });
+};
+
+export const getCategory = async ({
+  name,
+  slug,
+}: Prisma.CategoryCreateInput) => {
+  const existing = await prisma.category.findFirst({
+    where: {
+      OR: [{ name }, { slug }],
+    },
+    select: { name: true, slug: true },
+  });
+  return existing;
 };

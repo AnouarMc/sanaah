@@ -27,10 +27,10 @@ const Navbar = async () => {
             <ul className="bg-[#f8f6f1] shadow-md space-y-4 p-4 mt-4">
               {categories.map((category) => (
                 <li
-                  key={category.path}
+                  key={category.slug}
                   className="transition-color hover:text-gray-600 relative"
                 >
-                  <Link href={`/shop/${category.path}`}>{category.name}</Link>
+                  <Link href={`/shop/${category.slug}`}>{category.name}</Link>
                 </li>
               ))}
             </ul>

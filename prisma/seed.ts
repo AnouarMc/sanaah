@@ -5,12 +5,12 @@ const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 
 const PRODUCT_CATEGORIES = [
-  { name: "Azilal Rugs", path: "azilal-rugs" },
-  { name: "Zagora Ceramic Art", path: "zagora-ceramic-art" },
-  { name: "Boucherouite Rugs", path: "boucherouite-rugs" },
-  { name: "Vintage Rugs", path: "vintage-rugs" },
-  { name: "Floor Pillow Poufs", path: "floor-pillow-poufs" },
-  { name: "Funny Kids Rugs", path: "funny-kids-rugs" },
+  { name: "Azilal Rugs", slug: "azilal-rugs" },
+  { name: "Zagora Ceramic Art", slug: "zagora-ceramic-art" },
+  { name: "Boucherouite Rugs", slug: "boucherouite-rugs" },
+  { name: "Vintage Rugs", slug: "vintage-rugs" },
+  { name: "Floor Pillow Poufs", slug: "floor-pillow-poufs" },
+  { name: "Funny Kids Rugs", slug: "funny-kids-rugs" },
 ];
 
 const PRODUCT_SIZES = [
@@ -67,7 +67,7 @@ async function main() {
     await prisma.category.upsert({
       where: { name: c.name },
       update: {},
-      create: { name: c.name, path: c.path },
+      create: { name: c.name, slug: c.slug },
     });
   }
 
@@ -162,9 +162,9 @@ async function main() {
   });
   for (const prod of featured) {
     await prisma.featuredProducts.upsert({
-      where: { path: prod.slug },
+      where: { slug: prod.slug },
       update: { image: prod.images?.[0] ?? "" },
-      create: { path: prod.slug, image: prod.images?.[0] ?? "" },
+      create: { slug: prod.slug, image: prod.images?.[0] ?? "" },
     });
   }
 }

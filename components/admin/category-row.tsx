@@ -42,7 +42,7 @@ const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
               {category.name}
             </div>
           </div>
-          <div className="text-sm text-gray-700">{category.path}</div>
+          <div className="text-sm text-gray-700">{category.slug}</div>
           <div className="text-sm text-gray-700">
             {category._count?.products ?? 0}
           </div>

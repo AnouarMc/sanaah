@@ -19,3 +19,14 @@ export const getDeliveryPrice = (method: DeliveryOption) => {
   }
   return STANDARD_DELIVERY_PRICE;
 };
+
+export function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and") // replace & with "and"
+    .replace(/\s+/g, "-") // replace spaces with -
+    .replace(/[^a-z0-9-]/g, "") // remove non-alphanumeric carachters
+    .replace(/-+/g, "-") // collapse multiple -
+    .replace(/^-|-$/g, ""); // trim - from start/end
+}

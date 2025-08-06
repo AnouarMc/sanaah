@@ -16,3 +16,16 @@ export const SignupSchema = z.object({
   password: PasswordSchema,
   otpCode: OtpSchema,
 });
+
+export const CategorySchema = z.object({
+  name: z.string().trim().min(1, "Enter name"),
+  slug: z
+    .string()
+    .trim()
+    .min(1, "Enter slug")
+    .max(50, "Slug must be 50 characters or fewer")
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      "Slug must be lowercase, alphanumeric and may contain -"
+    ),
+});

@@ -87,10 +87,10 @@ const MobileNavbar = ({ categories, user }: Props) => {
                 <ul className="flex flex-col gap-6">
                   {categories.map((category) => (
                     <li
-                      key={category.path}
+                      key={category.slug}
                       className="transition-color hover:text-gray-600 relative tracking-wide"
                     >
-                      <Link href={`/shop/${category.path}`} onClick={closeMenu}>
+                      <Link href={`/shop/${category.slug}`} onClick={closeMenu}>
                         {category.name}
                       </Link>
                     </li>
