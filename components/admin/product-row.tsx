@@ -3,13 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import toast from "react-hot-toast";
+import Button from "@/components/ui/button";
 import { MoreVertical } from "lucide-react";
 import { ProductWithMeta } from "@/db/product";
 import { useOnClickOutside } from "usehooks-ts";
 import { useState, useRef, RefObject } from "react";
-import { deleteProduct } from "@/actions/admin";
-import toast from "react-hot-toast";
-import Button from "../ui/button";
+import { deleteProduct } from "@/actions/admin/admin";
 
 export default function ProductRow({ product }: { product: ProductWithMeta }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);

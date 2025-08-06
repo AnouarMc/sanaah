@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import Button from "@/components/ui/button";
 import { MoreVertical } from "lucide-react";
 import { useOnClickOutside } from "usehooks-ts";
-import { deleteCategory } from "@/actions/admin";
+import { deleteCategory } from "@/actions/admin/admin";
 import { CategoryWithCount } from "@/db/category";
 import { useState, useRef, RefObject } from "react";
 

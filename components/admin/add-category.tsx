@@ -7,7 +7,7 @@ import Input from "@/components/ui/input";
 import { CategorySchema } from "@/schemas";
 import Button from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { addCategory } from "@/actions/admin";
+import { addCategory } from "@/actions/admin/admin";
 import { FormEvent, useState, useEffect } from "react";
 
 export default function AddCategory() {
