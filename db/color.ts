@@ -49,3 +49,10 @@ export const getColor = async ({
     select: { id: true, name: true, value: true },
   });
 };
+
+export const updateColor = async (color: Prisma.ColorCreateInput) => {
+  await prisma.color.update({
+    data: color,
+    where: { id: color.id },
+  });
+};

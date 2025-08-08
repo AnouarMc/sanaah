@@ -65,8 +65,6 @@ export default function EditCategory({ category }: Props) {
         slug,
       });
 
-      debugger;
-
       if (!success) {
         if (fieldErrors) {
           setErrors(fieldErrors);
