@@ -1,10 +1,17 @@
 "use server";
 
+import {
+  getColor,
+  createColor,
+  removeColor,
+  countVariantsByColor,
+} from "@/db/color";
+import z from "zod";
 import { auth } from "@/auth";
-import { Role } from "@prisma/client";
 import { UnknownError } from "@/types";
-import { countVariantsByColor, removeColor } from "@/db/color";
+import { ColorSchema } from "@/schemas";
 import { revalidatePath } from "next/cache";
+import { Prisma, Role } from "@prisma/client";
 
 export const deleteColor = async (colorId: string) => {
   try {
@@ -28,6 +35,55 @@ export const deleteColor = async (colorId: string) => {
 
     await removeColor(colorId);
     revalidatePath("/admin/colors");
+    return { success: true };
+  } catch (err) {
+    console.error(err);
+    return {
+      success: false,
+      error: { message: new UnknownError().message },
+    };
+  }
+};
+
+export const addColor = async (params: Prisma.ColorCreateInput) => {
+  try {
+    const user = (await auth())?.user;
+    if (user?.role !== Role.ADMIN) {
+      return {
+        success: false,
+        error: { message: "Unauthorized action" },
+      };
+    }
+
+    const { success, error } = ColorSchema.safeParse(params);
+    if (!success) {
+      const errors = z.treeifyError(error);
+      return {
+        success: false,
+        fieldErrors: {
+          name: errors.properties?.name?.errors?.[0],
+          slug: errors.properties?.value?.errors?.[0],
+        },
+      };
+    }
+
+    const existing = await getColor(params);
+    if (existing) {
+      return {
+        success: false,
+        fieldErrors: {
+          ...(existing.name.toLowerCase() ===
+            params.name.toLocaleLowerCase() && {
+            name: "A color with this name already exists",
+          }),
+          ...(existing.value.toLowerCase() === params.value.toLowerCase() && {
+            value: "This value is already in use",
+          }),
+        },
+      };
+    }
+
+    await createColor(params);
     return { success: true };
   } catch (err) {
     console.error(err);

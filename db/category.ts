@@ -55,7 +55,11 @@ export const getCategory = async ({
 }: Prisma.CategoryCreateInput) => {
   const existing = await prisma.category.findFirst({
     where: {
-      OR: [{ id }, { name }, { slug }],
+      OR: [
+        { id },
+        { name: { equals: name, mode: "insensitive" } },
+        { slug: { equals: slug, mode: "insensitive" } },
+      ],
     },
     select: { id: true, name: true, slug: true },
   });

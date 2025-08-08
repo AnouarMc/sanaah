@@ -29,3 +29,11 @@ export const CategorySchema = z.object({
       "Slug must be lowercase, alphanumeric and may contain -"
     ),
 });
+
+export const ColorSchema = z.object({
+  name: z.string().trim().min(1, "Enter name"),
+  value: z
+    .string()
+    .trim()
+    .regex(/^#([0-9a-fA-F]{3}){1,2}$/, "Invalid color code"),
+});

@@ -6,13 +6,10 @@ import { slugify } from "@/lib/utils";
 import Input from "@/components/ui/input";
 import { CategorySchema } from "@/schemas";
 import Button from "@/components/ui/button";
-import { useRouter } from "next/navigation";
 import { addCategory } from "@/actions/admin/admin";
 import { FormEvent, useState, useEffect } from "react";
 
 export default function AddCategory() {
-  const router = useRouter();
-
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [autoSlug, setAutoSlug] = useState(true);
@@ -56,7 +53,10 @@ export default function AddCategory() {
 
       setLoading(true);
       const { success, fieldErrors, error } = await addCategory({ name, slug });
-      if (!success) {
+      if (success) {
+        setName("");
+        setSlug("");
+      } else {
         if (fieldErrors) {
           setErrors(fieldErrors);
         } else if (error) {

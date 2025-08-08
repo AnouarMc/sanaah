@@ -1,4 +1,5 @@
 import { prisma } from "@/db";
+import { Prisma } from "@prisma/client";
 
 export const getColors = async () => {
   return await prisma.color.findMany({
@@ -23,5 +24,28 @@ export const countVariantsByColor = (colorId: string) => {
     where: {
       colorId,
     },
+  });
+};
+
+export const createColor = async (params: Prisma.ColorCreateInput) => {
+  await prisma.color.create({
+    data: params,
+  });
+};
+
+export const getColor = async ({
+  id,
+  name,
+  value,
+}: Prisma.ColorCreateInput) => {
+  return await prisma.color.findFirst({
+    where: {
+      OR: [
+        { id },
+        { name: { equals: name, mode: "insensitive" } },
+        { value: { equals: value, mode: "insensitive" } },
+      ],
+    },
+    select: { id: true, name: true, value: true },
   });
 };
