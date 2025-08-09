@@ -37,3 +37,7 @@ export const ColorSchema = z.object({
     .trim()
     .regex(/^#([0-9a-fA-F]{3}){1,2}$/, "Invalid color code"),
 });
+
+export const SizeSchema = z.object({
+  name: z.string().trim().min(1, "Enter name"),
+});
