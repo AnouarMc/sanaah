@@ -33,7 +33,7 @@ const SignInSocial = ({ disabled, googleLoading, setGoogleLoading }: Props) => {
         type="button"
         disabled={disabled}
         onClick={handleGoogleSignIn}
-        className="cursor-pointer w-full border border-gray-300 hover:bg-gray-100 h-9 px-4 py-2 flex items-center justify-center gap-2 disabled:pointer-events-none disabled:opacity-50 text-gray-600 text-sm font-medium"
+        className="rounded-md cursor-pointer w-full border border-gray-300 hover:bg-gray-100 h-9 px-4 py-2 flex items-center justify-center gap-2 disabled:pointer-events-none disabled:opacity-50 text-gray-600 text-sm font-medium"
       >
         {googleLoading ? (
           <Loader2 className="w-4 animate-spin" />

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import { Heart, Package, UserRound } from "lucide-react";
+import { Package, UserRound } from "lucide-react";
 
 export default function CustomerLayout({
   children,

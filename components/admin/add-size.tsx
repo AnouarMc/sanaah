@@ -3,10 +3,10 @@
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { SizeSchema } from "@/schemas";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
 import { useState, FormEvent } from "react";
+import { Input } from "@/components/ui/input";
 import { addSize } from "@/actions/admin/size";
+import { Button } from "@/components/ui/button";
 
 const AddSize = () => {
   const [name, setName] = useState("");

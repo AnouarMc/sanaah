@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import toast from "react-hot-toast";
-import Button from "@/components/ui/button";
 import { MoreVertical } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useOnClickOutside } from "usehooks-ts";
-import { deleteCategory } from "@/actions/admin/admin";
 import { CategoryWithCount } from "@/db/category";
 import { useState, useRef, RefObject } from "react";
+import { deleteCategory } from "@/actions/admin/admin";
 
 const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

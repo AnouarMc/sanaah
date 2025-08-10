@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { updatePassword } from "@/actions/manage-account";
 
 const UpdatePassword = () => {

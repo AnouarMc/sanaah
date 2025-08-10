@@ -3,8 +3,8 @@
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { Size } from "@prisma/client";
-import Button from "@/components/ui/button";
 import { MoreVertical } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useOnClickOutside } from "usehooks-ts";
 import { deleteSize } from "@/actions/admin/size";
 import { useState, useRef, RefObject } from "react";

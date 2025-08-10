@@ -6,17 +6,17 @@ import {
 } from "@/components/ui/input-otp";
 import { useCart } from "@/hooks";
 import toast from "react-hot-toast";
+import getStripe from "@/lib/stripe";
 import { OtpSchema } from "@/schemas";
 import { signup } from "@/actions/user";
-import Button from "@/components/ui/button";
 import { FormEvent, useState } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { Button } from "@/components/ui/button";
 import AuthCard from "@/components/auth/auth-card";
+import { createCheckoutSession } from "@/actions/checkout";
 import { useRouter, useSearchParams } from "next/navigation";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import VerificationCountdown from "@/components/auth/verification-countdown";
-import { createCheckoutSession } from "@/actions/checkout";
-import getStripe from "@/lib/stripe";
 
 interface Props {
   email: string;

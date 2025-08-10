@@ -4,10 +4,10 @@ import { User } from "next-auth";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
-import { updateName } from "@/actions/manage-account";
 import { useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { updateName } from "@/actions/manage-account";
 
 const UpdateName = ({ user }: { user?: User }) => {
   const [showUpdate, setShowUpdate] = useState(false);

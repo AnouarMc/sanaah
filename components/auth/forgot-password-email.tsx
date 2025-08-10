@@ -1,8 +1,8 @@
 import toast from "react-hot-toast";
 import { EmailSchema } from "@/schemas";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
 import { FormEvent, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import AuthCard from "@/components/auth/auth-card";
 import { sendVerification } from "@/actions/verification";
 import z from "zod";

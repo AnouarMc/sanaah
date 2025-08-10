@@ -2,11 +2,11 @@
 
 import z from "zod";
 import toast from "react-hot-toast";
-import Input from "@/components/ui/input";
 import { PasswordSchema } from "@/schemas";
 import { FormEvent, useState } from "react";
-import Button from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { resetPassword } from "@/actions/user";
+import { Button } from "@/components/ui/button";
 import { useSearchParams } from "next/navigation";
 import AuthCard from "@/components/auth/auth-card";
 import { isRedirectError } from "next/dist/client/components/redirect-error";

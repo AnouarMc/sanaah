@@ -7,9 +7,9 @@ import toast from "react-hot-toast";
 import getStripe from "@/lib/stripe";
 import { signin } from "@/actions/user";
 import { SignupSchema } from "@/schemas";
-import Input from "@/components/ui/input";
 import { FormEvent, useState } from "react";
-import Button from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import AuthCard from "@/components/auth/auth-card";
 import SignInSocial from "@/components/auth/signin-social";
 import { createCheckoutSession } from "@/actions/checkout";
@@ -202,7 +202,7 @@ const SignIn = () => {
           )}
         </div>
 
-        <Button loading={loading} disabled={disabled}>
+        <Button loading={loading} disabled={disabled} className="w-full">
           Continue
         </Button>
 

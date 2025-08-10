@@ -2,13 +2,13 @@ import z from "zod";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { SignupSchema } from "@/schemas";
-import Input from "@/components/ui/input";
 import { FormEvent, useState } from "react";
-import Button from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useSearchParams } from "next/navigation";
 import AuthCard from "@/components/auth/auth-card";
 import { validateSignupParams } from "@/actions/user";
 import SignInSocial from "@/components/auth/signin-social";
-import { useSearchParams } from "next/navigation";
 
 interface Props {
   email: string;
@@ -85,7 +85,7 @@ export default function SignupForm({
       } else if (error) {
         toast.error(error.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again later");
     } finally {
       setLoading(false);

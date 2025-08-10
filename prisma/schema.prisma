@@ -121,7 +121,6 @@ model Product {
   name           String
   description    String
   slug           String   @unique
-  discountPrice  Int      @default(0)
   archived       Boolean  @default(false)
   images         String[] @default([])
   seoKeywords    String   @default("")

@@ -3,10 +3,10 @@
 import z from "zod";
 import toast from "react-hot-toast";
 import { slugify } from "@/lib/utils";
-import Input from "@/components/ui/input";
 import { Category } from "@prisma/client";
 import { CategorySchema } from "@/schemas";
-import Button from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { modifyCategory } from "@/actions/admin/admin";
 import { FormEvent, useEffect, useState } from "react";
 import { isRedirectError } from "next/dist/client/components/redirect-error";

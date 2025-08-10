@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { User } from "next-auth";
+import { signOut } from "next-auth/react";
 import { useOnClickOutside } from "usehooks-ts";
 import { RefObject, useRef, useState } from "react";
-import { Heart, Package, UserRound, UserRoundCheck } from "lucide-react";
-import { signOut } from "next-auth/react";
+import { Package, UserRound, UserRoundCheck } from "lucide-react";
 
 const UserButton = ({ user }: { user?: User }) => {
   const [open, setOpen] = useState(false);

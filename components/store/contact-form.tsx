@@ -4,11 +4,11 @@ import z from "zod";
 import toast from "react-hot-toast";
 import { Mail } from "lucide-react";
 import { EmailSchema } from "@/schemas";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
 import { useState, FormEvent } from "react";
-import Textarea from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { sendMessage } from "@/actions/contact";
+import { Textarea } from "@/components/ui/textarea";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({

@@ -1,13 +1,11 @@
 "use client";
 
-import { deleteUser } from "@/actions/manage-account";
-import { signOut } from "next-auth/react";
 import { useState } from "react";
 import toast from "react-hot-toast";
-
-import { Loader2 } from "lucide-react";
-import Button from "@/components/ui/button";
-import Input from "@/components/ui/input";
+import { signOut } from "next-auth/react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { deleteUser } from "@/actions/manage-account";
 
 const DeleteUser = () => {
   const [showRemove, setShowRemove] = useState(false);
@@ -25,8 +23,8 @@ const DeleteUser = () => {
       if (success) {
         toast.success("Account deleted");
         await signOut();
-      } else {
-        toast.error(error || "Failed to delete account.");
+      } else if (error) {
+        toast.error(error.message);
       }
     } catch (err) {
       toast.error("Something went wrong.");

@@ -6,12 +6,12 @@ import {
 } from "@/components/ui/input-otp";
 import toast from "react-hot-toast";
 import { OtpSchema } from "@/schemas";
-import Button from "@/components/ui/button";
 import { FormEvent, useState } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { Button } from "@/components/ui/button";
 import AuthCard from "@/components/auth/auth-card";
-import VerificationCountdown from "@/components/auth/verification-countdown";
 import { verifyOTPCode } from "@/actions/verification";
+import VerificationCountdown from "@/components/auth/verification-countdown";
 
 interface Props {
   otpCode: string;

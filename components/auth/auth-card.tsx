@@ -13,7 +13,7 @@ interface Props {
 const AuthCard = ({ title, subtitle, children, footer }: Props) => {
   return (
     <div className="min-h-screen flex items-center">
-      <div className="border border-black/20 bg-white w-[360px] max-w-full mx-auto shadow-xl">
+      <div className="rounded-md border border-black/20 bg-white w-[360px] max-w-full mx-auto shadow-xl">
         <div className="flex flex-col space-y-1.5 p-6 text-center">
           <Link href="/">
             <Logo className="w-20 mx-auto" />
@@ -21,15 +21,13 @@ const AuthCard = ({ title, subtitle, children, footer }: Props) => {
           <div className="mt-4 font-semibold leading-none tracking-tight">
             {title}
           </div>
-          <div className="text-sm text-muted-foreground text-gray-500">
-            {subtitle}
-          </div>
+          <div className="text-sm text-muted-foreground">{subtitle}</div>
         </div>
 
         {children}
 
         {footer && (
-          <div className="bg-gray-100 text-sm text-center py-3 border-t border-gray-300">
+          <div className="bg-gray-100 text-sm text-center py-3 border-t border-gray-300 rounded-b-md">
             {footer}
           </div>
         )}

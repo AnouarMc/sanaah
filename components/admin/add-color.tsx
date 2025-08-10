@@ -3,11 +3,11 @@
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { ColorSchema } from "@/schemas";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
 import { useState, FormEvent } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { addColor } from "@/actions/admin/color";
-import ColorPicker from "@/components/ui/color-picker";
+import { ColorPicker } from "@/components/ui/color-picker";
 
 export default function AddColor() {
   const [name, setName] = useState("");

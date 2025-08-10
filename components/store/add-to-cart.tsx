@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CartItem } from "@/types";
 import { useCart } from "@/hooks";
+import { CartItem } from "@/types";
 import { Product } from "@/db/product";
-import Button from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { compareCartProducts } from "@/lib/utils";
 
 interface Props {

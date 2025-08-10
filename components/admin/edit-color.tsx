@@ -4,11 +4,11 @@ import { z } from "zod";
 import toast from "react-hot-toast";
 import { Color } from "@prisma/client";
 import { ColorSchema } from "@/schemas";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
 import { FormEvent, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { modifyColor } from "@/actions/admin/color";
-import ColorPicker from "@/components/ui/color-picker";
+import { ColorPicker } from "@/components/ui/color-picker";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 interface Props {

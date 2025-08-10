@@ -4,9 +4,9 @@ import { z } from "zod";
 import toast from "react-hot-toast";
 import { Size } from "@prisma/client";
 import { SizeSchema } from "@/schemas";
-import Input from "@/components/ui/input";
-import Button from "@/components/ui/button";
 import { FormEvent, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { modifySize } from "@/actions/admin/size";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 

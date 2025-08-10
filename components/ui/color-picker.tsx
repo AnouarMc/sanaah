@@ -5,7 +5,7 @@ interface ColorPickerProps extends React.InputHTMLAttributes<HTMLInputElement> {
   value: string;
 }
 
-const ColorPicker = ({
+export const ColorPicker = ({
   className,
   value,
   loading,
@@ -35,5 +35,3 @@ const ColorPicker = ({
     </div>
   );
 };
-
-export default ColorPicker;

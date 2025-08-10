@@ -3,9 +3,9 @@
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { Color } from "@prisma/client";
-import Button from "@/components/ui/button";
 import { MoreVertical } from "lucide-react";
 import { useOnClickOutside } from "usehooks-ts";
+import { Button } from "@/components/ui/button";
 import { deleteColor } from "@/actions/admin/color";
 import { useState, useRef, RefObject } from "react";
 
