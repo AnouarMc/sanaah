@@ -43,16 +43,10 @@ export const getProductVariantsByIds = async (variantIds: string[]) => {
 
 export async function getProducts(category?: string) {
   const isAll = !category || category.toLowerCase() === "all";
-  return await prisma.product.findMany({
+  const products = await prisma.product.findMany({
     where: {
       archived: false,
-      ...(isAll
-        ? {}
-        : {
-            productCategories: {
-              some: { path: category },
-            },
-          }),
+      ...(isAll ? {} : { category: { slug: category } }),
     },
     include: {
       productVariants: {
@@ -61,6 +55,7 @@ export async function getProducts(category?: string) {
     },
     orderBy: { createdAt: "desc" },
   });
+  return products.length > 0 ? products : [];
 }
 
 export type ProductWithMeta = Awaited<
