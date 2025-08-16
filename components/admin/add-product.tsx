@@ -121,8 +121,6 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
       description,
       slug,
       images: [],
-      seoKeywords: "",
-      seoDescription: "",
       categoryId,
     });
 
@@ -154,11 +152,28 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
         slug,
         description,
         images: [],
-        seoKeywords: "",
-        seoDescription: "",
         category: { connect: { id: categoryId } },
         variants,
       });
+      if (success) {
+        toast.success("Product saved successfully");
+        setName("");
+        setDescription("");
+        setSlug("");
+        setAutoSlug(true);
+        setCategoryId(categories[0].id);
+        setImages([]);
+        setSelectedColors([]);
+        setSelectedSizes([]);
+        setVariants([]);
+        setErrors({});
+      } else {
+        if (fieldErrors) {
+          setErrors(fieldErrors);
+        } else if (error) {
+          toast.error(error.message);
+        }
+      }
     } catch {
       toast.error("Something went wrong. Please try again later.");
     } finally {

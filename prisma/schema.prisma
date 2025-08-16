@@ -117,15 +117,13 @@ model Category {
 }
 
 model Product {
-  id             String   @id @default(uuid())
-  name           String
-  description    String
-  slug           String   @unique
-  archived       Boolean  @default(false)
-  images         String[] @default([])
-  seoKeywords    String   @default("")
-  seoDescription String   @default("")
-  categoryId     String
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  slug        String   @unique
+  archived    Boolean  @default(false)
+  images      String[] @default([])
+  categoryId  String
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

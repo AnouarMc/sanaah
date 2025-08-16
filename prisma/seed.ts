@@ -1,4 +1,5 @@
-import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcrypt";
+import { PrismaClient, Role } from "@prisma/client";
 import { Category, Color, Size } from "@prisma/client";
 
 const prisma = new PrismaClient();
@@ -33,8 +34,6 @@ const PRODUCTS = [
     description: `Embrace the essence of Moroccan heritage with our Azilal Berber rug...`,
     price: 1055,
     discountPrice: 0,
-    seoKeywords: `Azilal rug, Moroccan rug, Berber rug, large Moroccan rug...`,
-    seoDescription: `Authentic large Azilal rug...`,
     images: [
       "https://viz95ru4x3.ufs.sh/f/aSKjyMzZCSv4OUFbpm49MCqZEtOe9V8LTsJR67brASlfh34G",
       "https://viz95ru4x3.ufs.sh/f/aSKjyMzZCSv4GGPN4BtRyOCIceZzwpqWLSfUXtd4Hr72hEm0",
@@ -49,8 +48,6 @@ const PRODUCTS = [
     description: `Embrace the essence of Moroccan heritage with our Azilal Berber rug...`,
     price: 605,
     discountPrice: 0,
-    seoKeywords: `Azilal rug, Moroccan rug, Berber rug, large Moroccan rug...`,
-    seoDescription: `Authentic large Azilal rug...`,
     images: [
       "https://viz95ru4x3.ufs.sh/f/aSKjyMzZCSv4wmD2KfnYUz7hKrTysHmXZxAl6BMnouFIvCRE",
       "https://viz95ru4x3.ufs.sh/f/aSKjyMzZCSv4LNlx5xWgaXOxRv4DAQLGl0VSpwy27fqImbHM",
@@ -62,6 +59,18 @@ const PRODUCTS = [
 ];
 
 async function main() {
+  const hashedPassword = await bcrypt.hash("123456789", 10);
+  await prisma.user.createMany({
+    data: [
+      {
+        email: "mchichou.anouar@gmail.com",
+        password: hashedPassword,
+        role: Role.ADMIN,
+      },
+      { email: "test@gmail.com", password: hashedPassword },
+    ],
+  });
+
   for (const c of PRODUCT_CATEGORIES) {
     await prisma.category.upsert({
       where: { name: c.name },
@@ -114,11 +123,8 @@ async function main() {
         name: p.name,
         description: p.description,
         slug: p.slug,
-        discountPrice: p.discountPrice ?? 0,
         archived: false,
         images: p.images || [],
-        seoKeywords: p.seoKeywords ?? "",
-        seoDescription: p.seoDescription ?? "",
         category: { connect: { id: categoryMap[categoryName] } },
       },
     });

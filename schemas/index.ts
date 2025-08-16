@@ -61,8 +61,6 @@ export const ProductSchema = z.object({
   images: z
     .array(z.url({ message: "Invalid image URL" }))
     .min(1, "No images uploaded"),
-  seoKeywords: z.string(),
-  seoDescription: z.string(),
 });
 
 export const VariantSchema = z.object({

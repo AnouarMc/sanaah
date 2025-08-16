@@ -77,7 +77,7 @@ export default function ProductRow({ product }: { product: ProductWithMeta }) {
               {dropdownOpen && (
                 <div className="absolute right-0 top-full mt-2 w-32 bg-white border border-gray-200 rounded shadow-md z-10">
                   <Link
-                    href={`/admin/products/${product.id}`}
+                    href={`/admin/products/${product.slug}/edit`}
                     className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                   >
                     Edit

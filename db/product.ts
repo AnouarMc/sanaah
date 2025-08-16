@@ -14,13 +14,16 @@ export const getProductBySlug = async (slug: string) => {
       name: true,
       description: true,
       images: true,
+      slug: true,
+      categoryId: true,
       productVariants: {
         select: {
           id: true,
           price: true,
           discountPrice: true,
-          size: { select: { name: true } },
-          color: { select: { name: true, value: true } },
+          size: { select: { id: true, name: true } },
+          color: { select: { id: true, name: true, value: true } },
+          stock: true,
         },
       },
     },
@@ -82,6 +85,7 @@ export async function getAdminProducts() {
       id: product.id,
       name: product.name,
       images: product.images,
+      slug: product.slug,
       status: product.archived ? "Archived" : "Active",
       inventory,
       category: product.category.name,
@@ -104,6 +108,33 @@ export const createProduct = async (
     data: {
       ...productData,
       productVariants: {
+        create: variants.map((v) => ({
+          price: v.price,
+          discountPrice: v.discountPrice,
+          stock: v.stock,
+          color: { connect: { id: v.colorId } },
+          size: { connect: { id: v.sizeId } },
+        })),
+      },
+    },
+    include: {
+      productVariants: true,
+    },
+  });
+};
+
+export const updateProduct = async (
+  id: string,
+  params: Prisma.ProductUpdateInput & { variants: any[] }
+) => {
+  const { variants, ...productData } = params;
+
+  return prisma.product.update({
+    where: { id },
+    data: {
+      ...productData,
+      productVariants: {
+        deleteMany: {},
         create: variants.map((v) => ({
           price: v.price,
           discountPrice: v.discountPrice,

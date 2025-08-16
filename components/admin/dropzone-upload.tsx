@@ -32,6 +32,15 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
     }
   );
 
+  useEffect(() => {
+    setPreviews(
+      images.map((url, i) => ({
+        file: new File([], `image-${i}`),
+        url,
+      }))
+    );
+  }, [images]);
+
   const onDrop = useCallback(
     (accepted: File[]) => {
       const next = accepted.map((file) => ({
