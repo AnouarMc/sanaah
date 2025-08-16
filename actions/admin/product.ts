@@ -1,11 +1,38 @@
 "use server";
 
+import {
+  createProduct,
+  getProductBySlug,
+  removeProduct,
+  updateProduct,
+} from "@/db/product";
 import z from "zod";
 import { auth } from "@/auth";
 import { UnknownError } from "@/types";
+import { revalidatePath } from "next/cache";
 import { Prisma, Role } from "@prisma/client";
 import { ProductSchema, VariantsSchema } from "@/schemas";
-import { createProduct, getProductBySlug, updateProduct } from "@/db/product";
+
+export const deleteProduct = async (productId: string) => {
+  try {
+    const user = (await auth())?.user;
+    if (user?.role !== Role.ADMIN) {
+      return {
+        success: false,
+        error: { message: "Unauthorized action" },
+      };
+    }
+    await removeProduct(productId);
+    revalidatePath("/admin");
+    return { success: true };
+  } catch (error) {
+    console.error(error);
+    return {
+      success: false,
+      error: { message: new UnknownError().message },
+    };
+  }
+};
 
 export const addProduct = async (
   params: Prisma.ProductCreateInput & { variants: any[] }

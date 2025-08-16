@@ -9,7 +9,7 @@ import { ProductWithMeta } from "@/db/product";
 import { Button } from "@/components/ui/button";
 import { useOnClickOutside } from "usehooks-ts";
 import { useState, useRef, RefObject } from "react";
-import { deleteProduct } from "@/actions/admin/admin";
+import { deleteProduct } from "@/actions/admin/product";
 
 export default function ProductRow({ product }: { product: ProductWithMeta }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);

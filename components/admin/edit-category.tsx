@@ -7,8 +7,8 @@ import { Category } from "@prisma/client";
 import { CategorySchema } from "@/schemas";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { modifyCategory } from "@/actions/admin/admin";
 import { FormEvent, useEffect, useState } from "react";
+import { modifyCategory } from "@/actions/admin/category";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 interface Props {

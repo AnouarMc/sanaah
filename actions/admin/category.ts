@@ -1,41 +1,19 @@
 "use server";
 
-import z from "zod";
-import { auth } from "@/auth";
-import { UnknownError } from "@/types";
-import { CategorySchema } from "@/schemas";
-import { revalidatePath } from "next/cache";
-import { removeProduct } from "@/db/product";
-import { Prisma, Role } from "@prisma/client";
 import {
   createCategory,
   getCategory,
   removeCategory,
   updateCategory,
 } from "@/db/category";
+import z from "zod";
+import { auth } from "@/auth";
+import { UnknownError } from "@/types";
 import { redirect } from "next/navigation";
+import { CategorySchema } from "@/schemas";
+import { revalidatePath } from "next/cache";
+import { Prisma, Role } from "@prisma/client";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
-
-export const deleteProduct = async (productId: string) => {
-  try {
-    const user = (await auth())?.user;
-    if (user?.role !== Role.ADMIN) {
-      return {
-        success: false,
-        error: { message: "Unauthorized action" },
-      };
-    }
-    await removeProduct(productId);
-    revalidatePath("/admin");
-    return { success: true };
-  } catch (error) {
-    console.error(error);
-    return {
-      success: false,
-      error: { message: new UnknownError().message },
-    };
-  }
-};
 
 export const deleteCategory = async (categoryId: string) => {
   try {

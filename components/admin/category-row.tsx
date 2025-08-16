@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useOnClickOutside } from "usehooks-ts";
 import { CategoryWithCount } from "@/db/category";
 import { useState, useRef, RefObject } from "react";
-import { deleteCategory } from "@/actions/admin/admin";
+import { deleteCategory } from "@/actions/admin/category";
 
 const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

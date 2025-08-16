@@ -3,10 +3,10 @@
 import z from "zod";
 import toast from "react-hot-toast";
 import { slugify } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
 import { CategorySchema } from "@/schemas";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { addCategory } from "@/actions/admin/admin";
+import { addCategory } from "@/actions/admin/category";
 import { FormEvent, useState, useEffect } from "react";
 
 export default function AddCategory() {
