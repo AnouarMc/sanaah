@@ -1,4 +1,5 @@
 import { prisma } from "@/db";
+import { Prisma } from "@prisma/client";
 
 export const getFeaturedProducts = async () => {
   return await prisma.featuredProducts.findMany({});
@@ -91,5 +92,29 @@ export async function getAdminProducts() {
 export const removeProduct = async (productId: string) => {
   await prisma.product.delete({
     where: { id: productId },
+  });
+};
+
+export const createProduct = async (
+  params: Prisma.ProductCreateInput & { variants: any[] }
+) => {
+  const { variants, ...productData } = params;
+
+  return prisma.product.create({
+    data: {
+      ...productData,
+      productVariants: {
+        create: variants.map((v) => ({
+          price: v.price,
+          discountPrice: v.discountPrice,
+          stock: v.stock,
+          color: { connect: { id: v.colorId } },
+          size: { connect: { id: v.sizeId } },
+        })),
+      },
+    },
+    include: {
+      productVariants: true,
+    },
   });
 };

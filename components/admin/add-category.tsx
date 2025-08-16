@@ -63,7 +63,7 @@ export default function AddCategory() {
           toast.error(error.message);
         }
       }
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again later.");
     } finally {
       setLoading(false);
