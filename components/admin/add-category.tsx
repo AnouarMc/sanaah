@@ -56,6 +56,7 @@ export default function AddCategory() {
       if (success) {
         setName("");
         setSlug("");
+        toast.success("Category created");
       } else {
         if (fieldErrors) {
           setErrors(fieldErrors);

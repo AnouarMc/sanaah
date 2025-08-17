@@ -120,7 +120,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
       name,
       description,
       slug,
-      images: [],
+      images,
       categoryId,
     });
 

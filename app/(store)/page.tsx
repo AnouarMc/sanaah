@@ -7,10 +7,10 @@ export default async function HomePage() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2 lg:gap-7 xl:gap-12">
-      {featured.map(({ image, path }) => (
+      {featured.map(({ image, slug }) => (
         <Link
           key={image}
-          href={`/product/${path}`}
+          href={`/product/${slug}`}
           className="relative flex h-[calc(50vh-5.5rem)] min-h-[232px] items-center justify-center gap-4 overflow-hidden md:h-[calc(50vh-7.5rem)] lg:h-[calc(100vh-18rem)] "
         >
           <Image

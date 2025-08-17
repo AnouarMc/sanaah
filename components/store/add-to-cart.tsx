@@ -26,9 +26,9 @@ const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
     (variant) =>
       variant.size.name === selectedSize && variant.color.name === selectedColor
   );
+  const isSoldOut = selectedVariant && selectedVariant.stock <= 0;
 
   const router = useRouter();
-
   const [cartState, setCartState] = useCart();
   const { items: cart } = cartState;
 
@@ -103,15 +103,33 @@ const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
       </div>
 
       <div className="flex justify-between items-center mt-8">
-        <div className="font-semibold text-black text-lg">
-          {selectedVariant ? `$${selectedVariant.price}` : "--"}
+        <div className="flex items-center gap-2 text-lg">
+          {selectedVariant ? (
+            selectedVariant.discountPrice > 0 &&
+            selectedVariant.discountPrice < selectedVariant.price ? (
+              <>
+                <span className="font-semibold">
+                  ${selectedVariant.discountPrice}
+                </span>
+                <span className="text-gray-500 line-through text-sm">
+                  ${selectedVariant.price}
+                </span>
+              </>
+            ) : (
+              <span className="font-semibold text-black">
+                ${selectedVariant.price}
+              </span>
+            )
+          ) : (
+            "--"
+          )}
         </div>
         <Button
           className="w-48"
-          disabled={!selectedVariant}
-          onClick={() => handleAddToCart()}
+          disabled={!selectedVariant || isSoldOut}
+          onClick={handleAddToCart}
         >
-          Add to cart
+          {isSoldOut ? "Sold Out" : "Add to cart"}
         </Button>
       </div>
     </div>
