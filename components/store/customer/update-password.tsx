@@ -8,29 +8,38 @@ import { updatePassword } from "@/actions/manage-account";
 
 const UpdatePassword = () => {
   const [showUpdate, setShowUpdate] = useState(false);
-  const [password, setPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSave = async () => {
-    if (password.length < 8) {
-      toast.error("Password must be at least 8 characters.");
+    if (!currentPassword) {
+      toast.error("Please enter your current password.");
+      return;
+    }
+    if (newPassword.length < 8) {
+      toast.error("New password must be at least 8 characters.");
       return;
     }
 
     try {
       setLoading(true);
-      const { success, error } = await updatePassword(password);
-      if (!success && error) {
-        toast.error(error.message);
-      } else {
+      const { success, error } = await updatePassword(
+        currentPassword,
+        newPassword
+      );
+      if (success) {
+        setShowUpdate(false);
+        setCurrentPassword("");
+        setNewPassword("");
         toast.success("Password updated successfully.");
+      } else if (error) {
+        toast.error(error.message);
       }
     } catch {
       toast.error("Something went wrong. Please try again later.");
     } finally {
       setLoading(false);
-      setShowUpdate(false);
-      setPassword("");
     }
   };
 
@@ -46,40 +55,58 @@ const UpdatePassword = () => {
             <div className="text-ellipsis overflow-hidden whitespace-nowrap">
               ••••••••
             </div>
-            <button
+            <Button
               onClick={() => setShowUpdate(true)}
-              className="text-sm text-primary font-medium cursor-pointer hover:underline"
+              className="ml-auto"
+              variant="secondary"
             >
               Update Password
-            </button>
+            </Button>
           </div>
         ) : (
-          <div className="flex flex-col gap-2 max-w-sm border p-4 border-gray-200 shadow-md rounded-md mt-2">
+          <div className="flex flex-col gap-2 max-w-sm border p-4 border-gray-200 shadow-md rounded-md mt-2 bg-white">
             <label
-              htmlFor="password"
+              htmlFor="current-password"
               className="text-sm font-medium text-gray-700"
+            >
+              Current Password
+            </label>
+            <Input
+              id="current-password"
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter current password"
+              className="bg-transparent"
+            />
+
+            <label
+              htmlFor="new-password"
+              className="text-sm font-medium text-gray-700 mt-2"
             >
               New Password
             </label>
             <Input
-              id="password"
+              id="new-password"
               type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Enter new password"
               className="bg-transparent"
             />
+
             <div className="flex gap-4 mt-2 justify-end">
-              <button
+              <Button
                 onClick={() => {
                   setShowUpdate(false);
-                  setPassword("");
+                  setCurrentPassword("");
+                  setNewPassword("");
                 }}
+                variant="secondary"
                 disabled={loading}
-                className="text-sm text-primary font-medium cursor-pointer hover:underline"
               >
                 Cancel
-              </button>
+              </Button>
               <Button
                 onClick={handleSave}
                 className="w-auto"

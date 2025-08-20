@@ -44,19 +44,22 @@ const UpdateName = ({ user }: { user?: User }) => {
               "flex items-center gap-x-4 transition-opacity duration-300"
             )}
           >
-            <div className="size-12 rounded-full bg-primary" />
+            <div className="size-12 rounded-full bg-primary flex justify-center items-center text-white">
+              {user?.name?.[0]?.toUpperCase() || user?.email?.[0].toUpperCase()}
+            </div>
             <div className="text-ellipsis overflow-hidden whitespace-nowrap flex-shrink">
               {user?.name}
             </div>
-            <button
+            <Button
               onClick={() => setShowUpdate(true)}
-              className="text-sm text-primary font-medium cursor-pointer hover:bg-gray-200"
+              variant="secondary"
+              className="ml-auto"
             >
               Update Profile
-            </button>
+            </Button>
           </div>
         ) : (
-          <div className="flex flex-col gap-2 max-w-sm border p-4 border-gray-200 shadow-md">
+          <div className="flex flex-col gap-2 max-w-sm border p-4 border-gray-200 shadow-md bg-white rounded-md">
             <label htmlFor="name" className="text-sm font-medium text-gray-700">
               Name
             </label>
@@ -67,22 +70,17 @@ const UpdateName = ({ user }: { user?: User }) => {
               className="bg-transparent"
             />
             <div className="flex gap-4 mt-2 justify-end">
-              <button
+              <Button
                 onClick={() => {
                   setShowUpdate(false);
                   setName(user?.name ?? "");
                 }}
+                variant="secondary"
                 disabled={loading}
-                className="text-sm text-primary font-medium cursor-pointer hover:bg-gray-200"
               >
                 Cancel
-              </button>
-              <Button
-                onClick={handleSave}
-                className="w-auto"
-                loading={loading}
-                disabled={loading}
-              >
+              </Button>
+              <Button onClick={handleSave} loading={loading} disabled={loading}>
                 Save
               </Button>
             </div>

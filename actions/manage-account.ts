@@ -1,7 +1,12 @@
 "use server";
 
 import { UnknownError } from "@/types";
-import { removeUser, updateUserName, updateUserPassword } from "@/db/user";
+import {
+  removeUser,
+  updateUserName,
+  updateUserPassword,
+  verifyUserPassword,
+} from "@/db/user";
 import { auth, updateServerSession } from "@/auth";
 
 export const updateName = async (name: string) => {
@@ -49,7 +54,10 @@ export const deleteUser = async () => {
   }
 };
 
-export const updatePassword = async (password: string) => {
+export const updatePassword = async (
+  currentPassword: string,
+  newPassword: string
+) => {
   try {
     const session = await auth();
     const userId = session?.user?.id;
@@ -61,7 +69,18 @@ export const updatePassword = async (password: string) => {
       };
     }
 
-    await updateUserPassword({ email, password });
+    const valid = await verifyUserPassword({
+      email,
+      password: currentPassword,
+    });
+    if (!valid) {
+      return {
+        success: false,
+        error: { message: "Current password is incorrect" },
+      };
+    }
+    await updateUserPassword({ email, password: newPassword });
+
     return { success: true };
   } catch (error) {
     console.error(error);

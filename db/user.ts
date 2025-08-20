@@ -35,6 +35,22 @@ export const updateUserPassword = async ({
     where: { email },
   });
 };
+export const verifyUserPassword = async ({
+  email,
+  password,
+}: Omit<SignupParams, "otpCode">) => {
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { password: true },
+  });
+
+  if (!user || !user.password) {
+    return false;
+  }
+
+  const isMatch = await bcrypt.compare(password, user.password);
+  return isMatch;
+};
 
 export const updateUserName = async (userId: string, name: string) => {
   await prisma.user.update({

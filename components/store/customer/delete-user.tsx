@@ -40,43 +40,57 @@ const DeleteUser = () => {
           Delete Account
         </h2>
       </div>
-      <div className="grow overflow-hidden">
+      <div className="grow overflow-hidden flex">
         {!showRemove && (
-          <button onClick={() => setShowRemove(true)}>Delete Account</button>
+          <Button
+            onClick={() => setShowRemove(true)}
+            className="ml-auto"
+            variant="secondary"
+          >
+            Delete Account
+          </Button>
         )}
 
         {showRemove && (
-          <div>
-            <p>This action is permanent and cannot be undone.</p>
-            <p>
-              Type <strong>Delete account</strong> below to confirm.
+          <div className="flex flex-col gap-2 max-w-sm border p-4 border-gray-200 shadow-md bg-white rounded-md">
+            <p className="text-sm text-gray-700">
+              This action is permanent and cannot be undone.
             </p>
+            <label
+              htmlFor="delete-confirm"
+              className="text-sm font-medium text-gray-700"
+            >
+              Type <strong>Delete account</strong> below to confirm
+            </label>
             <Input
+              id="delete-confirm"
               autoFocus
               value={confirmationText}
               onChange={(e) => setConfirmationText(e.currentTarget.value)}
               placeholder="Delete account"
+              className="bg-transparent"
             />
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
 
-            <button
-              type="button"
-              onClick={() => {
-                setError("");
-                setConfirmationText("");
-                setShowRemove(false);
-              }}
-              disabled={loading}
-            >
-              Cancel
-            </button>
-            <Button
-              loading={loading}
-              disabled={loading || confirmationText !== "Delete account"}
-              className="w-auto"
-            >
-              Delete
-            </Button>
+            <div className="flex gap-4 mt-2 justify-end">
+              <Button
+                onClick={() => {
+                  setError("");
+                  setConfirmationText("");
+                  setShowRemove(false);
+                }}
+                variant="secondary"
+                disabled={loading}
+              >
+                Cancel
+              </Button>
+              <Button
+                loading={loading}
+                disabled={loading || confirmationText !== "Delete account"}
+              >
+                Delete
+              </Button>
+            </div>
           </div>
         )}
       </div>
