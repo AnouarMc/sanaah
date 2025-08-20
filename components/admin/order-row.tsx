@@ -6,6 +6,7 @@ import { useOnClickOutside } from "usehooks-ts";
 import { useState, useRef, RefObject } from "react";
 import { updateOrderStatus } from "@/actions/admin/order";
 import toast from "react-hot-toast";
+import { cn } from "@/lib/utils";
 
 interface Props {
   order: Omit<Order, "createdAt" | "updatedAt">;
@@ -47,7 +48,20 @@ const OrderRow = ({ order }: Props) => {
         <div className="text-sm font-medium text-gray-900">{order.id}</div>
         <div className="text-sm">{order.customerPhone}</div>
         <div className="text-sm">{order.total} USD</div>
-        <div className="text-sm">{currentStatus}</div>
+
+        <div
+          className={cn(
+            "text-white font-medium text-xs px-1 py-0.5 max-w-max",
+            {
+              "bg-amber-600": currentStatus === OrderStatus.PENDING,
+              "bg-green-600": currentStatus === OrderStatus.SHIPPED,
+              "bg-red-600": currentStatus === OrderStatus.CANCELED,
+              "bg-blue-600": currentStatus === OrderStatus.REFUNDED,
+            }
+          )}
+        >
+          {currentStatus}
+        </div>
 
         <div className="relative flex justify-end" ref={dropdownRef}>
           <button

@@ -25,6 +25,7 @@ export default function Carousel({ name, images }: Props) {
                   alt={name}
                   fill
                   className="object-cover"
+                  sizes="120px"
                 />
               </div>
             </a>
@@ -32,7 +33,14 @@ export default function Carousel({ name, images }: Props) {
         >
           {images.map((image, index) => (
             <div key={index} className="relative w-full aspect-[4/3]">
-              <Image src={image} alt={name} fill className="object-cover" />
+              <Image
+                src={image}
+                alt={name}
+                fill
+                priority
+                className="object-cover"
+                sizes="(min-width: 1024px) 60vw, 100vw"
+              />
             </div>
           ))}
         </Slider>
@@ -45,7 +53,14 @@ export default function Carousel({ name, images }: Props) {
               key={index}
               className="relative w-full aspect-square max-h-[520px]"
             >
-              <Image src={image} alt={name} fill className="object-cover" />
+              <Image
+                src={image}
+                alt={name}
+                fill
+                priority
+                className="object-cover"
+                sizes="95vw"
+              />
             </div>
           ))}
         </Slider>

@@ -111,7 +111,7 @@ export const createCheckoutSession = async ({
         },
       ],
 
-      success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/orders`,
+      success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/customer/orders?postcheckout`,
       cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/cart`,
     });
     return {

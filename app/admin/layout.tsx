@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Logo2 } from "@/components/icons/logo";
-import { Menu, Package, Tag } from "lucide-react";
+import { Group, Menu, Package, Palette, Ruler, Tag } from "lucide-react";
 
 export default function AdminLayout({
   children,
@@ -58,7 +58,7 @@ export default function AdminLayout({
             className="flex items-center gap-2"
             onClick={() => setOpen(false)}
           >
-            <Package size={16} /> Categories
+            <Group size={16} /> Categories
           </Link>
 
           <Link
@@ -66,7 +66,7 @@ export default function AdminLayout({
             className="flex items-center gap-2"
             onClick={() => setOpen(false)}
           >
-            <Package size={16} /> Colors
+            <Palette size={16} /> Colors
           </Link>
 
           <Link
@@ -74,7 +74,7 @@ export default function AdminLayout({
             className="flex items-center gap-2"
             onClick={() => setOpen(false)}
           >
-            <Package size={16} /> Sizes
+            <Ruler size={16} /> Sizes
           </Link>
         </div>
       </div>

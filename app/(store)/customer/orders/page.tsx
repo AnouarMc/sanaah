@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { getOrders } from "@/actions/order";
 import { OrderStatus } from "@prisma/client";
 import type { OrderItem } from "@/actions/order";
+import ClearCartOnPostCheckout from "@/components/store/clear-cart";
 
 export default async function OrdersPage() {
   const orderItems = await getOrders();
@@ -40,6 +41,8 @@ export default async function OrdersPage() {
           )}
         </div>
       </div>
+
+      <ClearCartOnPostCheckout />
     </div>
   );
 }

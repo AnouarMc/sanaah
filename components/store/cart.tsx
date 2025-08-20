@@ -125,7 +125,7 @@ const Cart = ({ session }: { session: Session | null }) => {
                 <div className="uppercase grid grid-cols-[1fr_2fr]">
                   <span className="text-sm">Total</span>
                   <p className="text-sm font-bold">
-                    ${product.price * product.quantity}
+                    ${product.discountPrice || product.price * product.quantity}
                   </p>
                 </div>
               </div>
@@ -181,6 +181,7 @@ const Cart = ({ session }: { session: Session | null }) => {
               loading={loading}
               disabled={loading}
               onClick={() => handleCheckout()}
+              className="w-full"
             >
               Checkout
             </Button>
