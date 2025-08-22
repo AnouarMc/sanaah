@@ -82,8 +82,8 @@ export default function EditCategory({ category }: Props) {
   };
 
   return (
-    <div className="bg-white shadow-md p-6 rounded max-w-xl mx-auto mt-12">
-      <form onSubmit={onSubmit} className="space-y-4">
+    <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4">
+      <form onSubmit={onSubmit} className="p-6 space-y-4">
         <h2 className="text-lg font-semibold">Edit category</h2>
         <p className="text-sm text-gray-600">Update category details.</p>
 
@@ -141,7 +141,12 @@ export default function EditCategory({ category }: Props) {
         </div>
 
         <div className="flex justify-end">
-          <Button type="submit" loading={loading} disabled={loading}>
+          <Button
+            type="submit"
+            loading={loading}
+            disabled={loading}
+            className="min-w-32"
+          >
             Save changes
           </Button>
         </div>

@@ -88,7 +88,7 @@ const ForgotPasswordEmail = ({ email, setEmail, onSuccess }: Props) => {
           )}
         </div>
 
-        <Button loading={loading} disabled={loading}>
+        <Button loading={loading} disabled={loading} className="w-full">
           Continue
         </Button>
       </form>

@@ -61,7 +61,7 @@ const AddSize = () => {
   };
 
   return (
-    <div className="bg-white shadow-md max-w-xl mx-auto mt-12">
+    <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4">
       <form onSubmit={onSubmit} className="p-6 space-y-4">
         <h2 className="text-lg font-semibold">Add size</h2>
         <p className="text-sm text-gray-600">
@@ -87,7 +87,12 @@ const AddSize = () => {
         </div>
 
         <div className="flex justify-end">
-          <Button type="submit" loading={loading} disabled={loading}>
+          <Button
+            type="submit"
+            loading={loading}
+            disabled={loading}
+            className="min-w-28"
+          >
             Create size
           </Button>
         </div>

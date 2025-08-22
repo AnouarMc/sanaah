@@ -39,6 +39,7 @@ export const {
         }
 
         if (!user.password) {
+          await sendEmail(email as string);
           throw new SignInPasswordError();
         }
 

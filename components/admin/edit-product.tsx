@@ -372,8 +372,13 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
       </div>
 
       <div className="flex justify-end">
-        <Button type="submit" disabled={loading} loading={loading}>
-          Update Product
+        <Button
+          type="submit"
+          disabled={loading}
+          loading={loading}
+          className="min-w-32"
+        >
+          Save changes
         </Button>
       </div>
     </form>

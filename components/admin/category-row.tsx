@@ -36,7 +36,7 @@ const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
   return (
     <>
       <div className="px-6 py-4">
-        <div className="grid grid-cols-5 gap-4 items-center">
+        <div className="grid grid-cols-[1fr_1fr_1fr_36px] gap-4 items-center">
           <div className="flex items-center space-x-3">
             <div className="text-sm font-medium text-gray-900">
               {category.name}
@@ -46,7 +46,6 @@ const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
           <div className="text-sm text-gray-700">
             {category._count?.products ?? 0}
           </div>
-          <div></div>
           <div className="relative flex justify-end">
             <div ref={dropdownRef}>
               <button
@@ -92,18 +91,19 @@ const CategoryRow = ({ category }: { category: CategoryWithCount }) => {
               <span className="font-medium">{category.name}</span>?
             </p>
             <div className="flex justify-end gap-2">
-              <button
+              <Button
+                variant="secondary"
                 onClick={() => setShowConfirm(false)}
-                className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
                 disabled={loading}
               >
                 Cancel
-              </button>
+              </Button>
 
               <Button
                 loading={loading}
                 disabled={loading}
                 onClick={handleDelete}
+                className="min-w-20"
               >
                 Delete
               </Button>

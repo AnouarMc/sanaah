@@ -12,7 +12,7 @@ interface Props {
 
 const AuthCard = ({ title, subtitle, children, footer }: Props) => {
   return (
-    <div className="min-h-screen flex items-center">
+    <div className="min-h-screen flex items-center py-12 px-2">
       <div className="rounded-md border border-black/20 bg-white w-[360px] max-w-full mx-auto shadow-xl">
         <div className="flex flex-col space-y-1.5 p-6 text-center">
           <Link href="/">

@@ -169,7 +169,7 @@ export default function SignupForm({
           )}
         </div>
 
-        <Button loading={loading} disabled={disabled}>
+        <Button loading={loading} disabled={disabled} className="w-full">
           Continue
         </Button>
 

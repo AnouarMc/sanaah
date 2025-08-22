@@ -6,7 +6,7 @@ import EmailTemplate, {
 import * as nodemailer from "nodemailer";
 import { getUserByEmail } from "@/db/user";
 
-export const sendEmail = async (email: string, code: string) => {
+export const sendEmail = async (email: string, code?: string) => {
   const user = await getUserByEmail(email);
 
   const transporter = nodemailer.createTransport({
@@ -22,7 +22,7 @@ export const sendEmail = async (email: string, code: string) => {
   const from = `"${process.env.USER_NAME}" ${process.env.USER_EMAIL}`;
   const to = email;
 
-  if (!user || user.password) {
+  if (code) {
     const subject = `${code} is your verification code`;
     const html = EmailTemplate({
       title: "Verification code",

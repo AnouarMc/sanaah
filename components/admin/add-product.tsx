@@ -357,7 +357,12 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
       </div>
 
       <div className="flex justify-end">
-        <Button type="submit" disabled={loading} loading={loading}>
+        <Button
+          type="submit"
+          disabled={loading}
+          loading={loading}
+          className="min-w-32"
+        >
           Create Product
         </Button>
       </div>
