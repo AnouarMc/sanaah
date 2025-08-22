@@ -40,15 +40,17 @@ const DeleteUser = () => {
           Delete Account
         </h2>
       </div>
-      <div className="grow overflow-hidden flex">
+      <div className="grow overflow-hidden">
         {!showRemove && (
-          <Button
-            onClick={() => setShowRemove(true)}
-            className="ml-auto"
-            variant="secondary"
-          >
-            Delete Account
-          </Button>
+          <div className="flex">
+            <Button
+              onClick={() => setShowRemove(true)}
+              className="ml-auto"
+              variant="secondary"
+            >
+              Delete Account
+            </Button>
+          </div>
         )}
 
         {showRemove && (

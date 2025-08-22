@@ -39,12 +39,8 @@ const UpdateName = ({ user }: { user?: User }) => {
 
       <div className="grow overflow-hidden">
         {!showUpdate ? (
-          <div
-            className={cn(
-              "flex items-center gap-x-4 transition-opacity duration-300"
-            )}
-          >
-            <div className="size-12 rounded-full bg-primary flex justify-center items-center text-white">
+          <div className="flex items-center gap-x-4 transition-opacity duration-300 mt-4 md:mt-0">
+            <div className="size-10 shrink-0 rounded-full bg-primary flex justify-center items-center text-white">
               {user?.name?.[0]?.toUpperCase() || user?.email?.[0].toUpperCase()}
             </div>
             <div className="text-ellipsis overflow-hidden whitespace-nowrap flex-shrink">
@@ -80,7 +76,12 @@ const UpdateName = ({ user }: { user?: User }) => {
               >
                 Cancel
               </Button>
-              <Button onClick={handleSave} loading={loading} disabled={loading}>
+              <Button
+                onClick={handleSave}
+                loading={loading}
+                disabled={loading}
+                className="min-w-16"
+              >
                 Save
               </Button>
             </div>

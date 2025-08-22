@@ -51,7 +51,7 @@ const UpdatePassword = () => {
 
       <div className="grow overflow-hidden">
         {!showUpdate ? (
-          <div className="flex items-center gap-x-4 transition-opacity duration-300">
+          <div className="flex items-center gap-x-4 transition-opacity duration-300 mt-4 md:mt-0">
             <div className="text-ellipsis overflow-hidden whitespace-nowrap">
               ••••••••
             </div>
@@ -109,9 +109,9 @@ const UpdatePassword = () => {
               </Button>
               <Button
                 onClick={handleSave}
-                className="w-auto"
                 loading={loading}
                 disabled={loading}
+                className="min-w-16"
               >
                 Save
               </Button>

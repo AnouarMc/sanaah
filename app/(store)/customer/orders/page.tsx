@@ -1,46 +1,33 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { ArrowLeft } from "lucide-react";
 import { getOrders } from "@/actions/order";
 import { OrderStatus } from "@prisma/client";
 import type { OrderItem } from "@/actions/order";
 import ClearCartOnPostCheckout from "@/components/store/clear-cart";
+import EmptyStateIcon from "@/components/icons/empty-state-icon";
 
 export default async function OrdersPage() {
   const orderItems = await getOrders();
 
   return (
-    <div>
-      <div className="md:hidden">
-        <div className="flex gap-2 items-center">
-          <Link href="/customer">
-            <ArrowLeft size={18} />
-          </Link>
-          <span>Your Orders</span>
+    <div className="p-4 space-y-4">
+      <h1 className="font-semibold text-gray-900">Orders</h1>
+      <div className="w-full border-b" />
+      {orderItems.length === 0 && (
+        <div className="flex flex-col items-center py-12">
+          <EmptyStateIcon />
+          <p className="font-medium">Your orders will show here</p>
         </div>
-        <div className="space-y-4 mt-4">
-          {orderItems.length === 0 ? (
-            <p>No orders found.</p>
-          ) : (
-            orderItems.map((item) => <OrderItem key={item.id} item={item} />)
-          )}
-        </div>
-      </div>
+      )}
 
-      <div className="hidden md:block">
-        <div className="border-b border-gray-300 px-4 py-2">
-          <h1 className="text-xl font-medium">Your Orders</h1>
-        </div>
-
+      {orderItems.length !== 0 && (
         <div className="p-4 space-y-4">
-          {orderItems.length === 0 ? (
-            <p>No orders found.</p>
-          ) : (
-            orderItems.map((item) => <OrderItem key={item.id} item={item} />)
-          )}
+          {orderItems.map((item) => (
+            <OrderItem key={item.id} item={item} />
+          ))}
         </div>
-      </div>
+      )}
 
       <ClearCartOnPostCheckout />
     </div>

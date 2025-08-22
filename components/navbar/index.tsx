@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCategories } from "@/db/category";
-import { Logo2 } from "@/components/icons/logo";
+import Logo, { Logo2 } from "@/components/icons/logo";
 import CartLink from "@/components/navbar/cart-link";
 import MobileNavbar from "@/components/navbar/mobile-navbar";
 import UserButton from "./user-button";
@@ -13,7 +13,8 @@ const Navbar = async () => {
   return (
     <nav className="flex items-center justify-between h-28 lg:h-36 text-xs uppercase">
       <Link href="/">
-        <Logo2 className="w-40" />
+        <Logo className="w-12 md:hidden" />
+        <Logo2 className="w-40 hidden md:block" />
       </Link>
 
       <MobileNavbar categories={categories} user={user} />
