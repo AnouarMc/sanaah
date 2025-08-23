@@ -7,9 +7,12 @@ import { ColorSchema } from "@/schemas";
 import { FormEvent, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { modifyColor } from "@/actions/admin/color";
 import { ColorPicker } from "@/components/ui/color-picker";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { cn } from "@/lib/utils";
 
 interface Props {
   color: Omit<Color, "createdAt" | "updatedAt">;
@@ -17,7 +20,8 @@ interface Props {
 
 const EditColor = ({ color }: Props) => {
   const [name, setName] = useState(color.name);
-  const [value, setValue] = useState(color.value);
+  const [value, setValue] = useState(color.value ?? "#000000");
+  const [ignoreValue, setIgnoreValue] = useState(!color.value);
 
   const [errors, setErrors] = useState<{ name?: string; value?: string }>({});
   const [loading, setLoading] = useState(false);
@@ -54,7 +58,7 @@ const EditColor = ({ color }: Props) => {
       const { success, fieldErrors, error } = await modifyColor({
         id: color.id,
         name,
-        value,
+        value: ignoreValue ? null : value,
       });
 
       if (success) {
@@ -98,19 +102,31 @@ const EditColor = ({ color }: Props) => {
           )}
         </div>
 
-        <div>
-          <label htmlFor="value" className="text-sm font-medium">
-            Value
-          </label>
-          <ColorPicker
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            loading={loading}
-            disabled={loading}
-          />
-          {errors.value && (
-            <p className="text-xs mt-1 text-red-600">{errors.value}</p>
-          )}
+        <div className="flex justify-between">
+          <div className={cn({ "opacity-50": ignoreValue })}>
+            <label htmlFor="value" className="text-sm font-medium">
+              Value
+            </label>
+            <ColorPicker
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              loading={loading}
+              disabled={loading || ignoreValue}
+            />
+            {errors.value && (
+              <p className="text-xs mt-1 text-red-600">{errors.value}</p>
+            )}
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <Switch
+              id="ignore-value"
+              checked={ignoreValue}
+              onCheckedChange={(checked) => setIgnoreValue(checked)}
+              disabled={loading}
+            />
+            <Label htmlFor="ignore-value">Ignore value</Label>
+          </div>
         </div>
 
         <div className="flex justify-end">

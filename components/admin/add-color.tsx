@@ -5,13 +5,17 @@ import toast from "react-hot-toast";
 import { ColorSchema } from "@/schemas";
 import { useState, FormEvent } from "react";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { addColor } from "@/actions/admin/color";
 import { ColorPicker } from "@/components/ui/color-picker";
+import { cn } from "@/lib/utils";
 
 export default function AddColor() {
   const [name, setName] = useState("");
   const [value, setValue] = useState("#000000");
+  const [ignoreValue, setIgnoreValue] = useState(false);
 
   const [errors, setErrors] = useState<{ name?: string; value?: string }>({});
   const [loading, setLoading] = useState(false);
@@ -45,7 +49,10 @@ export default function AddColor() {
 
     setLoading(true);
     try {
-      const { success, fieldErrors, error } = await addColor({ name, value });
+      const { success, fieldErrors, error } = await addColor({
+        name,
+        value: ignoreValue ? undefined : value,
+      });
       if (success) {
         toast.success("Color created");
         setName("");
@@ -90,19 +97,31 @@ export default function AddColor() {
           )}
         </div>
 
-        <div>
-          <label htmlFor="value" className="text-sm font-medium">
-            Value
-          </label>
-          <ColorPicker
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            loading={loading}
-            disabled={loading}
-          />
-          {errors.value && (
-            <p className="text-xs mt-1 text-red-600">{errors.value}</p>
-          )}
+        <div className="flex justify-between">
+          <div className={cn({ "opacity-50": ignoreValue })}>
+            <label htmlFor="value" className="text-sm font-medium">
+              Value
+            </label>
+            <ColorPicker
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              loading={loading}
+              disabled={loading || ignoreValue}
+            />
+            {errors.value && (
+              <p className="text-xs mt-1 text-red-600">{errors.value}</p>
+            )}
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <Switch
+              id="ignore-value"
+              checked={ignoreValue}
+              onCheckedChange={(checked) => setIgnoreValue(checked)}
+              disabled={loading}
+            />
+            <Label htmlFor="ignore-value">Ignore value</Label>
+          </div>
         </div>
 
         <div className="flex justify-end">

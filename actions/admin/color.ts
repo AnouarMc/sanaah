@@ -65,7 +65,7 @@ export const addColor = async (params: Prisma.ColorCreateInput) => {
         success: false,
         fieldErrors: {
           name: errors.properties?.name?.errors?.[0],
-          slug: errors.properties?.value?.errors?.[0],
+          value: errors.properties?.value?.errors?.[0],
         },
       };
     }
@@ -75,13 +75,14 @@ export const addColor = async (params: Prisma.ColorCreateInput) => {
       return {
         success: false,
         fieldErrors: {
-          ...(existing.name.toLowerCase() ===
-            params.name.toLocaleLowerCase() && {
+          ...(existing.name.toLowerCase() === params.name.toLowerCase() && {
             name: "A color with this name already exists",
           }),
-          ...(existing.value.toLowerCase() === params.value.toLowerCase() && {
-            value: "This value is already in use",
-          }),
+          ...(params.value &&
+            existing.value &&
+            existing.value.toLowerCase() === params.value.toLowerCase() && {
+              value: "This value is already in use",
+            }),
         },
       };
     }
@@ -114,24 +115,29 @@ export const modifyColor = async (params: Prisma.ColorCreateInput) => {
         success: false,
         fieldErrors: {
           name: errors.properties?.name?.errors?.[0],
-          slug: errors.properties?.value?.errors?.[0],
+          value: errors.properties?.value?.errors?.[0],
         },
       };
     }
 
     const existing = await getColor(params);
     if (existing && existing.id !== params.id) {
-      return {
-        success: false,
-        fieldErrors: {
-          ...(existing.name.toLowerCase() === params.name.toLowerCase() && {
-            name: "A color with this name already exists",
-          }),
-          ...(existing.value.toLowerCase() === params.value.toLowerCase() && {
-            value: "This value is already in use",
-          }),
-        },
-      };
+      const fieldErrors: Record<string, string> = {};
+
+      if (existing.name.toLowerCase() === params.name.toLowerCase()) {
+        fieldErrors.name = "A color with this name already exists";
+      }
+
+      if (
+        params.value &&
+        existing.value?.toLowerCase() === params.value.toLowerCase()
+      ) {
+        fieldErrors.value = "This value is already in use";
+      }
+
+      if (Object.keys(fieldErrors).length > 0) {
+        return { success: false, fieldErrors };
+      }
     }
 
     await updateColor(params);
