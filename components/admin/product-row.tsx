@@ -38,8 +38,8 @@ export default function ProductRow({ product }: { product: ProductWithMeta }) {
   return (
     <>
       <div className="px-6 py-4">
-        <div className="grid grid-cols-5 gap-4 items-center">
-          <div className="flex items-center space-x-3">
+        <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(200px,1fr)_1fr_1fr_1fr_36px] sm:items-center sm:gap-4">
+          <div className="flex items-center gap-3">
             <Image
               width={40}
               height={40}
@@ -51,6 +51,7 @@ export default function ProductRow({ product }: { product: ProductWithMeta }) {
               {product.name}
             </span>
           </div>
+
           <div>
             <span
               className={cn(
@@ -63,7 +64,14 @@ export default function ProductRow({ product }: { product: ProductWithMeta }) {
               {product.status}
             </span>
           </div>
-          <div className="text-sm">{product.inventory} in stock</div>
+          <div
+            className={cn(
+              "text-sm",
+              product.inventory === 0 ? "text-red-600" : "text-gray-900"
+            )}
+          >
+            {product.inventory} in stock
+          </div>
           <div className="text-sm text-gray-900">{product.category}</div>
           <div className="relative flex justify-end">
             <div ref={dropdownRef}>

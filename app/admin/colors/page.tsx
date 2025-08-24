@@ -18,7 +18,7 @@ export default async function ColorsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mx-6 mt-4">
+      <div className="flex items-center justify-between mx-6">
         <div className="flex items-center gap-2">
           <Palette size={16} />
           <h1 className="font-semibold text-gray-900">Colors</h1>

@@ -115,7 +115,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrors({});
-
+    debugger;
     const result = ProductSchema.safeParse({
       name,
       description,
@@ -137,7 +137,6 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
 
     const variantsValidation = VariantsSchema.safeParse(variants);
     if (!variantsValidation.success) {
-      console.log(variantsValidation.error);
       setErrors((prev) => ({
         ...prev,
         variants: "Invalid variants",
@@ -151,7 +150,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
         name,
         slug,
         description,
-        images: [],
+        images,
         category: { connect: { id: categoryId } },
         variants,
       });
@@ -182,9 +181,9 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="max-w-5xl mx-auto mt-12 space-y-6">
-      <div className="bg-white shadow-md rounded p-6 space-y-4">
-        <h2 className="text-lg font-semibold">Product Details</h2>
+    <form onSubmit={onSubmit} className="">
+      <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4 p-6 space-y-4">
+        <h2 className="text-lg font-semibold">Add product details</h2>
 
         <div>
           <label htmlFor="name" className="text-sm font-medium">
@@ -244,7 +243,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
             onChange={(e) => setDescription(e.target.value)}
             onBlur={() => validateField("description", description)}
             disabled={loading}
-            className="mt-2"
+            className="mt-2 h-32 [scrollbar-width:thin]"
           />
           {errors.description && (
             <p className="text-xs text-red-600">{errors.description}</p>
@@ -258,7 +257,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
           )}
         </div>
 
-        <div>
+        <div className="relative">
           <label htmlFor="category" className="text-sm font-medium">
             Category
           </label>
@@ -277,22 +276,26 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
         </div>
       </div>
 
-      <div className="bg-white shadow-md rounded p-6 space-y-4">
+      <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4 p-6 space-y-4">
         <h2 className="text-lg font-semibold">Variants</h2>
 
-        <TagInput
-          options={colors.map((c) => ({ label: c.name, value: c.id }))}
-          value={selectedColors}
-          onChange={setSelectedColors}
-          placeholder="Select colors..."
-        />
+        <div>
+          <TagInput
+            options={colors.map((c) => ({ label: c.name, value: c.id }))}
+            value={selectedColors}
+            onChange={setSelectedColors}
+            placeholder="Select colors..."
+          />
+        </div>
 
-        <TagInput
-          options={sizes.map((s) => ({ label: s.name, value: s.id }))}
-          value={selectedSizes}
-          onChange={setSelectedSizes}
-          placeholder="Select sizes..."
-        />
+        <div>
+          <TagInput
+            options={sizes.map((s) => ({ label: s.name, value: s.id }))}
+            value={selectedSizes}
+            onChange={setSelectedSizes}
+            placeholder="Select sizes..."
+          />
+        </div>
 
         {errors.variants && (
           <p className="text-sm text-red-600">{errors.variants}</p>
@@ -354,17 +357,17 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
             </table>
           </div>
         )}
-      </div>
 
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          disabled={loading}
-          loading={loading}
-          className="min-w-32"
-        >
-          Create Product
-        </Button>
+        <div className="flex justify-end">
+          <Button
+            type="submit"
+            disabled={loading}
+            loading={loading}
+            className="min-w-32"
+          >
+            Create Product
+          </Button>
+        </div>
       </div>
     </form>
   );

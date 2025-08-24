@@ -18,7 +18,7 @@ export default async function CategoriesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mx-6 mt-4">
+      <div className="flex items-center justify-between mx-6">
         <div className="flex items-center gap-2">
           <Group size={16} />
           <h1 className="font-semibold text-gray-900">Categories</h1>
@@ -31,7 +31,7 @@ export default async function CategoriesPage() {
         </Link>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-300 mx-6 my-4">
+      <div className="bg-white rounded-xl border border-gray-300 mx-6 mt-4">
         {categories.length === 0 && (
           <div className="flex flex-col items-center py-12">
             <EmptyStateIcon />

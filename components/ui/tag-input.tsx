@@ -96,7 +96,6 @@ export default function TagInput({
   };
 
   const handleInputBlur = (e: React.FocusEvent) => {
-    // Delay closing to allow clicking on options
     setTimeout(() => {
       if (!containerRef.current?.contains(document.activeElement)) {
         setIsOpen(false);
@@ -107,7 +106,7 @@ export default function TagInput({
 
   return (
     <div ref={containerRef} className={cn("relative w-full", className)}>
-      <div className="flex min-h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+      <div className="flex min-h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
         <div className="flex flex-wrap gap-1 flex-1 items-center">
           {selectedTags.map((tagValue) => {
             const opt = options.find((o) => o.value === tagValue);

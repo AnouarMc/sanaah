@@ -67,7 +67,7 @@ export default function AdminLayout({
         </div>
       </div>
 
-      <div className="md:pl-60 h-[calc(100%-56px)] overflow-y-auto [scrollbar-width:thin]">
+      <div className="md:pl-60 h-[calc(100%-56px)] overflow-y-auto [scrollbar-width:thin] pt-4 pb-8">
         {children}
       </div>
     </div>

@@ -18,7 +18,7 @@ export default async function SizesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mx-6 mt-4">
+      <div className="flex items-center justify-between mx-6">
         <div className="flex items-center gap-2">
           <Ruler size={16} />
           <h1 className="font-semibold text-gray-900">Sizes</h1>
@@ -39,8 +39,8 @@ export default async function SizesPage() {
         )}
 
         {sizes.length !== 0 && (
-          <div className="bg-white rounded-lg border border-gray-200">
-            <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+          <>
+            <div className="px-6 py-4 bg-gray-50 rounded-t-xl border-b border-gray-200">
               <div className="grid grid-cols-[1fr_36px] gap-4 text-xs font-medium text-gray-500 uppercase tracking-wider">
                 <div>Name</div>
                 <div></div>
@@ -52,7 +52,7 @@ export default async function SizesPage() {
                 <SizeRow key={size.id} size={size} />
               ))}
             </div>
-          </div>
+          </>
         )}
       </div>
     </div>

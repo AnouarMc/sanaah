@@ -1,6 +1,7 @@
 "use client";
 
 import { z } from "zod";
+import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
 import { ColorSchema } from "@/schemas";
 import { useState, FormEvent } from "react";
@@ -10,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { addColor } from "@/actions/admin/color";
 import { ColorPicker } from "@/components/ui/color-picker";
-import { cn } from "@/lib/utils";
 
 export default function AddColor() {
   const [name, setName] = useState("");
@@ -113,7 +113,7 @@ export default function AddColor() {
             )}
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 relative">
             <Switch
               id="ignore-value"
               checked={ignoreValue}

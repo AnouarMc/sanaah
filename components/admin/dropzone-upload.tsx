@@ -72,7 +72,7 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
       <div
         {...getRootProps()}
         className={[
-          "w-full max-w-xl rounded-2xl border-2 border-dashed p-8 text-center transition",
+          "w-full max-w-xl rounded-md border-2 border-dashed p-8 text-center transition",
           isDragActive ? "border-blue-500 bg-blue-50" : "border-gray-300",
           isUploading ? "opacity-75" : "",
         ].join(" ")}
@@ -80,8 +80,8 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
         <input {...getInputProps()} />
         <p className="text-sm text-gray-700">
           {isDragActive
-            ? "Drop the files here…"
-            : "Drag & drop files here, or click to select"}
+            ? "Drop the images here…"
+            : "Drag & drop images here, or click to select"}
         </p>
         {routeConfig && (
           <p className="mt-1 text-xs text-gray-400">
@@ -95,16 +95,13 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
           {previews.map((p, i) => (
             <div
               key={`${p.file.name}-${i}`}
-              className="relative aspect-square overflow-hidden rounded-xl border"
+              className="relative aspect-square overflow-hidden rounded-xl border mt-2"
             >
               <img
                 src={p.url}
                 alt={p.file.name}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-black/40 px-2 py-1 text-[10px] text-white">
-                {p.file.name}
-              </div>
               {isUploading && (
                 <div className="absolute inset-0 bg-white/50 backdrop-blur-[1px] flex justify-center items-center">
                   <Loader2 className="animate-spin" size={24} />

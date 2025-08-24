@@ -68,35 +68,37 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="grid md:grid-cols-2 gap-32 my-12">
-      <div className="space-y-8">
-        <div>
-          <h1 className="text-4xl md:text-5xl font-light text-primary mb-4">
-            Get in Touch
-          </h1>
-          <h2 className="text-xl text-primary mb-6">
-            I'd like to hear from you!
-          </h2>
-          <p className="text-gray-600">
-            If you have any inquiries or just want to say hi, please use the
-            contact form!
-          </p>
-        </div>
+    <div className="grid md:grid-cols-2 gap-y-12 gap-x-4 lg:gap-x-24 my-12">
+      <div className="flex items-center">
+        <div className="space-y-8">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-light text-primary mb-4">
+              Get in Touch
+            </h1>
+            <h2 className="text-xl text-primary mb-6">
+              I'd like to hear from you!
+            </h2>
+            <p className="text-gray-600">
+              If you have any inquiries or just want to say hi, please use the
+              contact form!
+            </p>
+          </div>
 
-        <div className="space-y-6">
-          <div className="flex items-center gap-3">
-            <Mail className="w-5 h-5 text-gray-600" />
-            <a
-              href="mailto:mchichou.anouar@gmail.com"
-              className="text-gray-600 hover:text-amber-800 transition-colors underline"
-            >
-              mchichou.anouar@gmail.com
-            </a>
+          <div className="space-y-6">
+            <div className="flex items-center gap-3">
+              <Mail className="w-5 h-5 text-gray-600" />
+              <a
+                href="mailto:mchichou.anouar@gmail.com"
+                className="text-gray-600 hover:text-amber-800 transition-colors underline"
+              >
+                mchichou.anouar@gmail.com
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-6 bg-white p-8 rounded-md border">
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -170,7 +172,12 @@ const ContactForm = () => {
             )}
           </div>
 
-          <Button type="submit" disabled={loading} loading={loading}>
+          <Button
+            type="submit"
+            disabled={loading}
+            loading={loading}
+            className="min-w-16"
+          >
             Send
           </Button>
         </form>
