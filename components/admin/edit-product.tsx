@@ -20,6 +20,7 @@ import { useState, useEffect, FormEvent } from "react";
 import { modifyProduct } from "@/actions/admin/product";
 import { ProductSchema, VariantsSchema } from "@/schemas";
 import DropzoneUpload from "@/components/admin/dropzone-upload";
+import { useRouter } from "next/navigation";
 
 interface Props {
   categories: Omit<Category, "createdAt" | "updatedAt">[];
@@ -43,6 +44,7 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
   );
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const [variants, setVariants] = useState<
     {
@@ -182,6 +184,7 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
         setSelectedSizes([]);
         setVariants([]);
         setErrors({});
+        router.push("/admin");
       } else {
         if (fieldErrors) {
           setErrors(fieldErrors);
@@ -197,9 +200,9 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
   };
 
   return (
-    <form onSubmit={onSubmit} className="max-w-5xl mx-auto mt-12 space-y-6">
-      <div className="bg-white shadow-md rounded p-6 space-y-4">
-        <h2 className="text-lg font-semibold">Edit Product</h2>
+    <form onSubmit={onSubmit}>
+      <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4 p-6 space-y-4">
+        <h2 className="text-lg font-semibold">Edit product details</h2>
 
         <div>
           <label htmlFor="name" className="text-sm font-medium">
@@ -273,7 +276,7 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
           )}
         </div>
 
-        <div>
+        <div className="relative">
           <label htmlFor="category" className="text-sm font-medium">
             Category
           </label>
@@ -292,7 +295,7 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
         </div>
       </div>
 
-      <div className="bg-white shadow-md rounded p-6 space-y-4">
+      <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4 p-6 space-y-4">
         <h2 className="text-lg font-semibold">Variants</h2>
 
         <TagInput
@@ -324,7 +327,7 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
                   <th className="px-4 py-2 border-b">Stock</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="text-sm">
                 {variants.map((v, i) => {
                   const colorName = colors.find(
                     (c) => c.id === v.colorId
@@ -369,17 +372,17 @@ const EditProduct = ({ categories, colors, sizes, product }: Props) => {
             </table>
           </div>
         )}
-      </div>
 
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          disabled={loading}
-          loading={loading}
-          className="min-w-32"
-        >
-          Save changes
-        </Button>
+        <div className="flex justify-end">
+          <Button
+            type="submit"
+            disabled={loading}
+            loading={loading}
+            className="min-w-32"
+          >
+            Save changes
+          </Button>
+        </div>
       </div>
     </form>
   );

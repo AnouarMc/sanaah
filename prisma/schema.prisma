@@ -77,8 +77,10 @@ enum OrderStatus {
 
 model Order {
   id            String @id @default(uuid())
+  orderNumber   Int    @unique @default(autoincrement())
   userId        String
   address       Json
+  customerName  String
   customerPhone String
   paymentIntent String
   orderSubtotal Int

@@ -11,8 +11,8 @@ export default async function OrdersPage() {
   const orderItems = await getOrders();
 
   return (
-    <div className="p-4 space-y-4">
-      <h1 className="font-semibold text-gray-900">Orders</h1>
+    <div>
+      <h1 className="font-semibold text-gray-900 p-4">Orders</h1>
       <div className="w-full border-b" />
       {orderItems.length === 0 && (
         <div className="flex flex-col items-center py-12">
@@ -22,7 +22,7 @@ export default async function OrdersPage() {
       )}
 
       {orderItems.length !== 0 && (
-        <div className="p-4 space-y-4">
+        <div className="pt-4 pb-8 px-4 space-y-4">
           {orderItems.map((item) => (
             <OrderItem key={item.id} item={item} />
           ))}
@@ -36,7 +36,7 @@ export default async function OrdersPage() {
 
 const OrderItem = ({ item }: { item: OrderItem }) => {
   return (
-    <div className="border border-gray-300 p-4">
+    <div className="border border-gray-300 p-4 rounded-md">
       <article className="flex gap-4">
         <div>
           <Image
@@ -60,12 +60,15 @@ const OrderItem = ({ item }: { item: OrderItem }) => {
 
           <div>
             <span
-              className={cn("text-white font-medium text-xs px-1 py-0.5", {
-                "bg-amber-600": item.order.status === OrderStatus.PENDING,
-                "bg-green-600": item.order.status === OrderStatus.SHIPPED,
-                "bg-red-600": item.order.status === OrderStatus.CANCELED,
-                "bg-blue-600": item.order.status === OrderStatus.REFUNDED,
-              })}
+              className={cn(
+                "text-white font-medium rounded-xs text-xs px-1 py-0.5",
+                {
+                  "bg-amber-600": item.order.status === OrderStatus.PENDING,
+                  "bg-green-600": item.order.status === OrderStatus.SHIPPED,
+                  "bg-red-600": item.order.status === OrderStatus.CANCELED,
+                  "bg-blue-600": item.order.status === OrderStatus.REFUNDED,
+                }
+              )}
             >
               {item.order.status}
             </span>

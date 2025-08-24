@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       const session = event.data.object as Stripe.Checkout.Session;
 
       const { userId } = session.metadata || {};
-      const { address, phone } = session.customer_details || {};
+      const { address, phone, name } = session.customer_details || {};
       const deliveryPrice = session.shipping_cost?.amount_total! / 100;
       const paymentIntent = session.payment_intent as string;
       const subtotal = session.amount_subtotal! / 100;
@@ -65,6 +65,7 @@ export async function POST(request: Request) {
         user: { connect: { id: userId } },
         address: JSON.parse(JSON.stringify(address)),
         customerPhone: phone || "",
+        customerName: name || "",
         paymentIntent,
         orderSubtotal: subtotal,
         deliveryPrice,

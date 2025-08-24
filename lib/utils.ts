@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { twMerge } from "tailwind-merge";
 import { clsx, type ClassValue } from "clsx";
 import { CartItem, DeliveryOption } from "@/types";
@@ -30,3 +31,17 @@ export function slugify(value: string) {
     .replace(/-+/g, "-") // collapse multiple -
     .replace(/^-|-$/g, ""); // trim - from start/end
 }
+
+export const formatOrderDate = (date: string | Date) => {
+  const d = dayjs(date);
+
+  if (d.isSame(dayjs(), "day")) {
+    return `Today at ${d.format("h:mm a")}`;
+  }
+
+  if (d.isSame(dayjs().subtract(1, "day"), "day")) {
+    return `Yesterday at ${d.format("h:mm a")}`;
+  }
+
+  return d.format("MMM D [at] h:mm a");
+};

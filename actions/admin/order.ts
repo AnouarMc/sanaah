@@ -1,11 +1,14 @@
 "use server";
 
 import { auth } from "@/auth";
-import { prisma } from "@/db";
 import { UnknownError } from "@/types";
-import { Role } from "@prisma/client";
+import { updateOrderStatus } from "@/db/order";
+import { OrderStatus, Role } from "@prisma/client";
 
-export const updateOrderStatus = async (orderId: string, status: string) => {
+export const modifyOrderStatus = async (
+  orderId: string,
+  status: OrderStatus
+) => {
   try {
     const user = (await auth())?.user;
     if (user?.role !== Role.ADMIN) {
@@ -14,8 +17,8 @@ export const updateOrderStatus = async (orderId: string, status: string) => {
         error: { message: "Unauthorized action" },
       };
     }
+    updateOrderStatus(orderId, status);
     return { success: true };
-    //update status
   } catch (error) {
     console.error(error);
     return {

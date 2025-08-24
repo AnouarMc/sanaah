@@ -24,7 +24,7 @@ export default function Carousel({ name, images }: Props) {
                   src={images[i]}
                   alt={name}
                   fill
-                  className="object-cover"
+                  className="object-cover rounded-xs"
                   sizes="120px"
                 />
               </div>
@@ -38,7 +38,7 @@ export default function Carousel({ name, images }: Props) {
                 alt={name}
                 fill
                 priority
-                className="object-cover"
+                className="object-cover rounded-md"
                 sizes="(min-width: 1024px) 60vw, 100vw"
               />
             </div>

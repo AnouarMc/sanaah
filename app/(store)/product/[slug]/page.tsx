@@ -16,7 +16,7 @@ export default async function ProductPage({ params }: Props) {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 mb-16">
       <div className="lg:col-span-3">
         <Carousel images={product.images} name={product.name} />
       </div>

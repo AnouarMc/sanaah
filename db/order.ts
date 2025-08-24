@@ -1,12 +1,12 @@
 import { prisma } from "@/db";
-import { Prisma } from "@prisma/client";
+import { OrderStatus, Prisma } from "@prisma/client";
 
 type CreateOrderParams = Omit<Prisma.OrderCreateInput, "orderItems"> & {
   orderItems: Prisma.OrderItemCreateWithoutOrderInput[];
 };
 
 export const createOrder = async (orderData: CreateOrderParams) => {
-  return await prisma.order.create({
+  await prisma.order.create({
     data: {
       ...orderData,
       orderItems: {
@@ -14,10 +14,39 @@ export const createOrder = async (orderData: CreateOrderParams) => {
       },
     },
   });
+
+  for (const item of orderData.orderItems) {
+    await prisma.productVariant.update({
+      where: { id: item.variant.connect?.id },
+      data: {
+        stock: { decrement: item.quantity },
+      },
+    });
+  }
 };
 
+export type OrderWithItemCount = Awaited<ReturnType<typeof getOrders>>[number];
 export const getOrders = async () => {
   return await prisma.order.findMany({
     orderBy: [{ createdAt: "desc" }],
+    select: {
+      id: true,
+      orderNumber: true,
+      customerName: true,
+      customerPhone: true,
+      total: true,
+      status: true,
+      createdAt: true,
+      _count: {
+        select: { orderItems: true },
+      },
+    },
+  });
+};
+
+export const updateOrderStatus = async (id: string, status: OrderStatus) => {
+  await prisma.order.update({
+    data: { status },
+    where: { id },
   });
 };

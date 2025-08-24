@@ -66,7 +66,7 @@ export default function CustomerLayout({
         />
       )}
 
-      <div className="bg-white grow p-4 relative z-0">{children}</div>
+      <div className="bg-white grow relative z-0">{children}</div>
     </div>
   );
 }

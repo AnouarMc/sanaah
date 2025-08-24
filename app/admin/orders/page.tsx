@@ -33,13 +33,15 @@ export default async function OrdersPage() {
         )}
 
         {orders.length !== 0 && (
-          <div className="bg-white rounded-lg border border-gray-200">
-            <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-              <div className="grid grid-cols-5 gap-4 text-xs font-medium text-gray-500 uppercase tracking-wider">
-                <div>Order ID</div>
-                <div>Phone</div>
+          <div>
+            <div className="px-6 py-4 bg-gray-50 rounded-t-xl border-b hidden sm:block">
+              <div className="grid grid-cols-[repeat(6,1fr)_36px] gap-4 text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div>Order</div>
+                <div>Date</div>
+                <div>Customer</div>
                 <div>Total</div>
                 <div>Status</div>
+                <div>Items</div>
                 <div></div>
               </div>
             </div>

@@ -31,14 +31,14 @@ export default async function ShopPage({ params }: props) {
               <Image
                 src={mainImage}
                 alt="Product Image"
-                className="duration-300 ease-in-out hover:opacity-100 lg:hover:opacity-0"
+                className="duration-300 ease-in-out hover:opacity-100 lg:hover:opacity-0 rounded-md"
                 fill
               />
               {hoverImage && (
                 <Image
                   src={hoverImage}
                   alt="Product Image"
-                  className="absolute left-0 top-0 z-[-1] hidden lg:inline"
+                  className="absolute left-0 top-0 z-[-1] hidden lg:inline rounded-md"
                   fill
                 />
               )}
@@ -47,9 +47,13 @@ export default async function ShopPage({ params }: props) {
                 {availableColors.map((color) => (
                   <div
                     key={color.name}
-                    style={{ backgroundColor: color.value }}
-                    className="border border-black h-2 w-2"
-                  />
+                    className="border border-black h-3 w-3 relative overflow-hidden"
+                    style={color.value ? { backgroundColor: color.value } : {}}
+                  >
+                    {!color.value && (
+                      <div className="absolute w-full h-[1px] bg-black rotate-45 top-1/2 left-0" />
+                    )}
+                  </div>
                 ))}
               </div>
             </Link>

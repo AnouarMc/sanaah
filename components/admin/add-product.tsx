@@ -181,7 +181,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="">
+    <form onSubmit={onSubmit}>
       <div className="bg-white rounded-xl border border-gray-300 max-w-xl mx-auto mt-4 p-6 space-y-4">
         <h2 className="text-lg font-semibold">Add product details</h2>
 
@@ -312,7 +312,7 @@ export default function AddProduct({ categories, colors, sizes }: Props) {
                   <th className="px-4 py-2 border-b">Stock</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="text-sm">
                 {Object.entries(variants).map(([id, v]) => {
                   const colorName = colors.find(
                     (c) => c.id === v.colorId
