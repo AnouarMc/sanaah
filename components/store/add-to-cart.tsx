@@ -44,6 +44,7 @@ const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
       color: selectedColor,
       imageUrl: images[0],
       quantity: 1,
+      stock: selectedVariant.stock,
     };
 
     const updatedItems = [...cart];
@@ -74,7 +75,7 @@ const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
             <div
               key={size}
               onClick={() => setSelectedSize(size)}
-              className={`cursor-pointer whitespace-nowrap text-sm font-semibold uppercase px-3 py-1 border ${
+              className={`cursor-pointer whitespace-nowrap rounded-xs text-sm font-semibold uppercase px-3 py-1 border ${
                 selectedSize === size ? "border-black" : "border-gray-300"
               }`}
             >
@@ -87,18 +88,28 @@ const AddToCart = ({ product: { name, images, productVariants } }: Props) => {
       <div>
         <div className="text-sm text-gray-600 uppercase">Color</div>
         <div className="flex gap-4 mt-4">
-          {colors.map((color) => (
-            <div
-              key={color.name}
-              onClick={() => setSelectedColor(color.name)}
-              className={`cursor-pointer size-4 border-b pb-4 ${
-                selectedColor === color.name
-                  ? "border-black"
-                  : "border-transparent"
-              }`}
-              style={{ backgroundColor: color.value }}
-            />
-          ))}
+          {colors.map(({ name, value }) =>
+            value ? (
+              <div
+                key={name}
+                onClick={() => setSelectedColor(name)}
+                className={`cursor-pointer size-4 border-b pb-4 ${
+                  selectedColor === name ? "border-black" : "border-transparent"
+                }`}
+                style={{ backgroundColor: value }}
+              />
+            ) : (
+              <div
+                key={name}
+                onClick={() => setSelectedColor(name)}
+                className={`text-xs cursor-pointer border-b ${
+                  selectedColor === name ? "border-black" : "border-transparent"
+                }`}
+              >
+                {name}
+              </div>
+            )
+          )}
         </div>
       </div>
 

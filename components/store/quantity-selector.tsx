@@ -4,10 +4,11 @@ import { Minus, Plus } from "lucide-react";
 
 interface Props {
   quantity: number;
+  maxValue: number;
   onChange: (newQuantity: number) => void;
 }
 
-const QuantitySelector = ({ quantity, onChange }: Props) => {
+const QuantitySelector = ({ quantity, maxValue, onChange }: Props) => {
   return (
     <div className="flex items-center gap-2">
       <button
@@ -18,7 +19,7 @@ const QuantitySelector = ({ quantity, onChange }: Props) => {
       </button>
       <span className="px-2 text-sm font-bold">{quantity}</span>
       <button
-        onClick={() => onChange(quantity + 1)}
+        onClick={() => onChange(Math.min(quantity + 1, maxValue))}
         className="cursor-pointer p-1"
       >
         <Plus size={20} />

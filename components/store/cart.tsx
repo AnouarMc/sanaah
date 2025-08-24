@@ -111,6 +111,7 @@ const Cart = ({ session }: { session: Session | null }) => {
                   <span className="text-sm font-bold">{product.size}</span>
                   <span className="text-xs text-gray-600">Quantity</span>
                   <QuantitySelector
+                    maxValue={product.stock}
                     quantity={product.quantity}
                     onChange={(newQty) => {
                       setCartItems(

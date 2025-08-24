@@ -41,6 +41,7 @@ export interface CartItem {
   color: string;
   imageUrl: string;
   quantity: number;
+  stock: number;
 }
 
 export interface CartState {
