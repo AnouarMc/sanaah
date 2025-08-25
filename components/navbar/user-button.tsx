@@ -32,7 +32,7 @@ const UserButton = ({ user }: { user?: User }) => {
             <div className="p-4 w-full flex border-b border-gray-300">
               <Link
                 href="/sign-in"
-                className="text-center cursor-pointer text-sm font-medium bg-primary hover:bg-primary/95 transition text-white py-2 w-full"
+                className="text-center rounded-md cursor-pointer text-sm font-medium bg-primary hover:bg-primary/95 transition text-white py-2 w-full"
                 onClick={() => setOpen(false)}
               >
                 Sign in
@@ -59,7 +59,7 @@ const UserButton = ({ user }: { user?: User }) => {
           {user && (
             <div className="p-2 w-full flex justify-center border-t border-gray-300">
               <button
-                className="cursor-pointer uppercase hover:bg-primary/15 transition font-medium px-4 py-2 text-center text-primary"
+                className="cursor-pointer rounded-md uppercase hover:bg-primary/15 transition font-medium px-4 py-2 text-center text-primary"
                 onClick={() => handleSignout()}
               >
                 Sign out

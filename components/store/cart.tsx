@@ -8,6 +8,7 @@ import { Session } from "next-auth";
 import getStripe from "@/lib/stripe";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ShoppingCart } from "lucide-react";
 import { getDeliveryPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { CartItem, DeliveryOption } from "@/types";
@@ -197,9 +198,15 @@ export default Cart;
 
 const EmptyCart = () => {
   return (
-    <div className="flex flex-col items-center justify-center">
-      <h1 className="uppercase">Your cart is empty</h1>
-      <Link href="/shop/all">Continue Shopping</Link>
+    <div className="flex flex-col gap-4 items-center justify-center mt-12">
+      <ShoppingCart size={64} />
+      <h1 className="text-xl text-gray-600">Your cart is empty</h1>
+      <Link
+        href="/shop/all"
+        className="bg-primary text-white rounded-md font-medium px-4 py-2"
+      >
+        Continue Shopping
+      </Link>
     </div>
   );
 };

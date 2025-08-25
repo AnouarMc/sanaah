@@ -5,7 +5,16 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { Logo2 } from "@/components/icons/logo";
-import { Group, Menu, Package, Palette, Ruler, Tag } from "lucide-react";
+import {
+  Group,
+  LogOut,
+  Menu,
+  Package,
+  Palette,
+  Ruler,
+  Tag,
+} from "lucide-react";
+import { signOut } from "next-auth/react";
 
 const links = [
   { href: "/admin/orders", label: "Orders", icon: Package },
@@ -48,7 +57,7 @@ export default function AdminLayout({
           { "translate-x-0": open }
         )}
       >
-        <div className="flex flex-col px-2 py-4">
+        <div className="flex flex-col gap-1 px-2 py-4">
           {links.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
@@ -64,6 +73,14 @@ export default function AdminLayout({
               <Icon size={16} /> {label}
             </Link>
           ))}
+
+          <button
+            className="cursor-pointer flex items-center gap-2 font-semibold text-sm rounded-sm py-1 px-2 mx-2 transition hover:bg-gray-300 text-gray-900"
+            onClick={() => signOut()}
+          >
+            <LogOut size={16} />
+            Sign out
+          </button>
         </div>
       </div>
 
