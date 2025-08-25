@@ -1,44 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import toast from "react-hot-toast";
-import { MoreVertical } from "lucide-react";
 import { OrderStatus } from "@prisma/client";
-import { useOnClickOutside } from "usehooks-ts";
 import { OrderWithItemCount } from "@/db/order";
 import { cn, formatOrderDate } from "@/lib/utils";
-import { useState, useRef, RefObject } from "react";
-import { modifyOrderStatus } from "@/actions/admin/order";
-
-const statuses: OrderStatus[] = ["PENDING", "SHIPPED", "CANCELED", "REFUNDED"];
+import OrderStatusSelect from "@/components/admin/order-status-select";
+import { useState } from "react";
 
 const OrderRow = ({ order }: { order: OrderWithItemCount }) => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [currentStatus, setCurrentStatus] = useState(order.status);
-
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  useOnClickOutside(dropdownRef as RefObject<HTMLDivElement>, () =>
-    setDropdownOpen(false)
-  );
-
-  const handleStatusChange = async (status: OrderStatus) => {
-    try {
-      setLoading(true);
-      const { success, error } = await modifyOrderStatus(order.id, status);
-      if (success) {
-        setCurrentStatus(status);
-        toast.success(`Order marked as ${status}`);
-      } else if (error) {
-        toast.error(error.message);
-      }
-    } catch {
-      toast.error("Something went wrong.");
-    } finally {
-      setLoading(false);
-      setDropdownOpen(false);
-    }
-  };
 
   return (
     <Link
@@ -54,60 +24,25 @@ const OrderRow = ({ order }: { order: OrderWithItemCount }) => {
         </div>
         <div>{order.customerName}</div>
         <div>${order.total}</div>
-
         <div
           className={cn(
             "text-white font-medium text-xs rounded-xs px-1 py-0.5 max-w-max",
             {
-              "bg-amber-600": currentStatus === OrderStatus.PENDING,
-              "bg-green-600": currentStatus === OrderStatus.SHIPPED,
-              "bg-red-600": currentStatus === OrderStatus.CANCELED,
-              "bg-blue-600": currentStatus === OrderStatus.REFUNDED,
+              "bg-amber-600": order.status === OrderStatus.PENDING,
+              "bg-green-600": order.status === OrderStatus.SHIPPED,
+              "bg-red-600": order.status === OrderStatus.CANCELED,
+              "bg-blue-600": order.status === OrderStatus.REFUNDED,
             }
           )}
         >
-          {currentStatus}
+          {order.status}
         </div>
-
         <div>
           {order._count.orderItems}{" "}
           {order._count.orderItems > 1 ? "Items" : "Item"}
         </div>
-
-        <div
-          className="flex justify-end absolute sm:static top-4 right-4"
-          ref={dropdownRef}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            className="p-2 rounded hover:bg-gray-100"
-            onClick={(e) => {
-              e.preventDefault();
-              setDropdownOpen((prev) => !prev);
-            }}
-            disabled={loading}
-          >
-            <MoreVertical size={18} />
-          </button>
-
-          {dropdownOpen && (
-            <div className="absolute right-0 top-full mt-2 w-40 bg-white border border-gray-200 rounded shadow-md z-10">
-              {statuses.map((status) => (
-                <button
-                  key={status}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    handleStatusChange(status);
-                  }}
-                  className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
-                  disabled={loading || status === currentStatus}
-                >
-                  {status}
-                </button>
-              ))}
-            </div>
-          )}
+        <div className="absolute top-4 right-4 sm:static">
+          <OrderStatusSelect id={order.id} currentStatus={currentStatus} />
         </div>
       </div>
     </Link>

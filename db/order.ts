@@ -44,6 +44,19 @@ export const getOrders = async () => {
   });
 };
 
+export const getOrderById = async (id: string) => {
+  return await prisma.order.findUnique({
+    where: { id },
+    include: {
+      orderItems: {
+        include: {
+          variant: { include: { product: { include: { category: true } } } },
+        },
+      },
+    },
+  });
+};
+
 export const updateOrderStatus = async (id: string, status: OrderStatus) => {
   await prisma.order.update({
     data: { status },
