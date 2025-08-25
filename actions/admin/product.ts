@@ -3,8 +3,8 @@
 import {
   createProduct,
   getProductBySlug,
-  removeProduct,
   updateProduct,
+  updateProductArchive,
 } from "@/db/product";
 import z from "zod";
 import { auth } from "@/auth";
@@ -13,7 +13,10 @@ import { revalidatePath } from "next/cache";
 import { Prisma, Role } from "@prisma/client";
 import { ProductSchema, VariantsSchema } from "@/schemas";
 
-export const deleteProduct = async (productId: string) => {
+export const toggleProductArchive = async (
+  productId: string,
+  archived: boolean
+) => {
   try {
     const user = (await auth())?.user;
     if (user?.role !== Role.ADMIN) {
@@ -22,7 +25,7 @@ export const deleteProduct = async (productId: string) => {
         error: { message: "Unauthorized action" },
       };
     }
-    await removeProduct(productId);
+    await updateProductArchive(productId, archived);
     revalidatePath("/admin");
     return { success: true };
   } catch (error) {

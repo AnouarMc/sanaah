@@ -81,16 +81,20 @@ export async function getAdminProducts() {
       name: product.name,
       images: product.images,
       slug: product.slug,
-      status: product.archived ? "Archived" : "Active",
+      archived: product.archived,
       inventory,
       category: product.category.name,
     };
   });
 }
 
-export const removeProduct = async (productId: string) => {
-  await prisma.product.delete({
+export const updateProductArchive = async (
+  productId: string,
+  archived: boolean
+) => {
+  await prisma.product.update({
     where: { id: productId },
+    data: { archived },
   });
 };
 

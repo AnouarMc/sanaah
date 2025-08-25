@@ -22,9 +22,9 @@ export default function AdminProducts({
     if (activeView === "All") {
       setFiltered(products);
     } else if (activeView === "Active") {
-      setFiltered(products.filter((p) => p.status === "Active"));
+      setFiltered(products.filter((p) => !p.archived));
     } else if (activeView === "Archived") {
-      setFiltered(products.filter((p) => p.status === "Archived"));
+      setFiltered(products.filter((p) => p.archived));
     }
   }, [activeView, products]);
 
