@@ -4,12 +4,13 @@ import {
   generateClientDropzoneAccept,
   generatePermittedFileTypes,
 } from "uploadthing/client";
-import { Loader2 } from "lucide-react";
+import Image from "next/image";
+import { Loader2, X } from "lucide-react";
 import { useDropzone } from "@uploadthing/react";
 import { useUploadThing } from "@/lib/uploadthing";
 import { useCallback, useEffect, useState } from "react";
 
-type Preview = { file: File; url: string };
+type Preview = { file: File; url: string; uploading: boolean };
 
 interface Props {
   images: string[];
@@ -23,11 +24,14 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
     "imageUploader",
     {
       onClientUploadComplete: (res) => {
-        const urls = res.map((f) => f.ufsUrl);
-        setImages(urls);
+        const urls: string[] = res.map((f) => f.ufsUrl);
         setPreviews((prev) =>
-          prev.map((p, i) => ({ ...p, url: urls[i] ?? p.url }))
+          prev.map((p) => {
+            const match = urls.find((u) => u.includes(p.file.name));
+            return match ? { ...p, url: match, uploading: false } : p;
+          })
         );
+        setImages([...images, ...urls]);
       },
     }
   );
@@ -37,6 +41,7 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
       images.map((url, i) => ({
         file: new File([], `image-${i}`),
         url,
+        uploading: false,
       }))
     );
   }, [images]);
@@ -46,8 +51,9 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
       const next = accepted.map((file) => ({
         file,
         url: URL.createObjectURL(file),
+        uploading: true,
       }));
-      setPreviews(next);
+      setPreviews((prev) => [...prev, ...next]);
       startUpload(accepted);
     },
     [startUpload]
@@ -66,6 +72,11 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
     ),
     multiple: true,
   });
+
+  const handleRemove = (index: number) => {
+    setPreviews((prev) => prev.filter((_, i) => i !== index));
+    setImages(images.filter((_, i) => i !== index));
+  };
 
   return (
     <main>
@@ -97,12 +108,22 @@ const DropzoneUpload = ({ images, setImages }: Props) => {
               key={`${p.file.name}-${i}`}
               className="relative aspect-square overflow-hidden rounded-xl border mt-2"
             >
-              <img
+              <Image
                 src={p.url}
                 alt={p.file.name}
                 className="h-full w-full object-cover"
+                width={120}
+                height={120}
               />
-              {isUploading && (
+
+              <button
+                onClick={() => handleRemove(i)}
+                className="absolute top-2 right-2 bg-black/50 hover:bg-black/70 text-white rounded-full p-1"
+              >
+                <X size={16} />
+              </button>
+
+              {p.uploading && (
                 <div className="absolute inset-0 bg-white/50 backdrop-blur-[1px] flex justify-center items-center">
                   <Loader2 className="animate-spin" size={24} />
                 </div>
